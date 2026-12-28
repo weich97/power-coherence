@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "purpose": "evaluation-mask correction, not retuning",
+  "original_protocol_sha256": "b703839b7950cadda0ba52eca61fad8320a66b9abc11a7aa8cb79a6c8c97b468",
+  "script_sha256": "8cefac6acc4568a8640b7a9dd5fe2d0979bda010bf16b56cbed81a6a55819c0d",
+  "seeds": [
+    17,
+    23,
+    41,
+    59,
+    83,
+    101,
+    131,
+    167
+  ],
+  "original_results": {
+    "17": "ca673bcea7425c8a8cb8fd56a703331fdcfa27887079bc5ff015fd6f80f34895",
+    "23": "ff972c8ae8a376d711531c242d12d11db958f15b647c0e8a605499fc45763721",
+    "41": "c478ba7c6a678d5d7e0cc2c94ed7dd51c99f2d2ef8e391ffbf876e8d5a2c5a28",
+    "59": "7ab0c2283fe72798556ced0bf2b0d0953e1dac9b4a3d0f3e29854b63464e94bd",
+    "83": "752039fd28933f54f490875a31015917ea8275f5be52e78f80fab1918c9bf933",
+    "101": "d700f3013fa0f649951afb26ccdaddbf00ad88f295a355a7c0ed87ffb5946de3",
+    "131": "d398595ca5cac2228fc3a1e6aadcc6d9468839e0dfe88ec387e81f9357bfedf1",
+    "167": "92e1ae1037f532b03c03b6291d9191685fe6f4f3750c17ca96b6b392530f63b5"
+  },
+  "observation_check": "exact tensor digest",
+  "replay_absolute_tolerance": 1e-07,
+  "independent_residual_absolute_tolerance": 1e-06,
+  "change": "Gridless-CF csm_rel_error only, from off-diagonal to full-matrix best-scaled residual",
+  "unchanged": "all fitting settings, all observations, all source maps, all other method scores, original runtimes"
+}

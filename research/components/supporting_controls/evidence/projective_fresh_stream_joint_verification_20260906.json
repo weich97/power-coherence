@@ -1,0 +1,470 @@
+{
+  "schema_version": 1,
+  "artifact": "projective_fresh_stream_joint_verification_independent",
+  "status": "not_the_frozen_post_run_joint_audit_artifact",
+  "paper_evidence_eligible": false,
+  "why_the_frozen_auditor_could_not_publish": "The bound quotient aggregator writes each strict-aggregate raw-input receipt as {bytes, path, seed, sha256}; the bound joint auditor compares input_results against a stripped {seed, sha256, bytes} form and raises 'consumer strict aggregate raw-input receipts changed'. Both files are hash-bound by the frozen protocol graph, so neither was edited and no bound function was monkeypatched.",
+  "verification_method": "Receipt, seed-binding, export-validity and formal-root-closure checks were re-run here using the bound helpers. Raw-input receipts were rehashed from disk and compared field by field with exact JSON types, matching the frozen auditor's exact-tree semantics; the only deliberate difference is that the four-field receipt form the quotient aggregator actually writes is accepted, and for that form the recorded path must equal the exact registered seed path, which the frozen auditor never checks. The long-horizon chain records no path field, so for that chain provenance rests on the rehash alone. The shared contract on disk was required to be the one the joint launch manifest binds, and every source was rehashed again after the estimands were computed. The registered joint estimands were produced by calling the bound audit_exports function verbatim, with no monkeypatching.",
+  "not_performed_here": [
+    "shared.validate_shared_contract_file full structural validation",
+    "shared.validate_joint_launch_manifest, including require_committed_graph",
+    "the frozen auditor's one-shot no-overwrite publication gate"
+  ],
+  "shared_stream_contract_sha256": "6d97a77e6fa251dedb83928bbb306128519466cb9be47b39fe6133c6b425430d",
+  "joint_launch_manifest_sha256": "9520f6636883a651f14e21a359e42e64d98cf32d31e59de85bc9f9afa4393dbe",
+  "protocol_sha256": {
+    "long_horizon_coordinate_control": "fa6f14a832fc6b859a9ca9cb5c7520e8c3e99f13ae9a3d53e81fd0bc4c93c181",
+    "quotient_active_set_reference": "476db1a1adaf72086010844d46e9e48f52d5b11031e5c2887eee24017673d462"
+  },
+  "consumers": [
+    {
+      "role": "long_horizon_coordinate_control",
+      "protocol_sha256": "fa6f14a832fc6b859a9ca9cb5c7520e8c3e99f13ae9a3d53e81fd0bc4c93c181",
+      "raw_results": [
+        {
+          "seed": 17,
+          "path": "code/ai_damas_project_v2/outputs/projective_long_horizon_quasi_newton_control/seed_17/result.json",
+          "sha256": "9e11435be62e6bccbc72763b7fe36f68437eda173877f8cd7cb44e0300029d57",
+          "bytes": 61496807
+        },
+        {
+          "seed": 23,
+          "path": "code/ai_damas_project_v2/outputs/projective_long_horizon_quasi_newton_control/seed_23/result.json",
+          "sha256": "bdea52106c43255b34ae37c13a38af812b5c8bc020e767d6c4363ebc09d332f3",
+          "bytes": 61568734
+        },
+        {
+          "seed": 41,
+          "path": "code/ai_damas_project_v2/outputs/projective_long_horizon_quasi_newton_control/seed_41/result.json",
+          "sha256": "5c92165d248a4aa1a2b3d6428d5bedeb5fef7c1b640be16b9eea429f9b9bd521",
+          "bytes": 61512464
+        },
+        {
+          "seed": 59,
+          "path": "code/ai_damas_project_v2/outputs/projective_long_horizon_quasi_newton_control/seed_59/result.json",
+          "sha256": "22bcc570e3bcd7d9c772ed122ac5be38bc2e5329afb678b835e417cde4335212",
+          "bytes": 61551597
+        },
+        {
+          "seed": 83,
+          "path": "code/ai_damas_project_v2/outputs/projective_long_horizon_quasi_newton_control/seed_83/result.json",
+          "sha256": "2746b34973abd16b843c7e166f88c483ba05b890d3f5e233ec8334fafa342de9",
+          "bytes": 61580995
+        },
+        {
+          "seed": 101,
+          "path": "code/ai_damas_project_v2/outputs/projective_long_horizon_quasi_newton_control/seed_101/result.json",
+          "sha256": "437eaaa83c5c4bfc3153486a51ac1094a0a091c6217fc49b969fd88a97e54940",
+          "bytes": 61547632
+        },
+        {
+          "seed": 131,
+          "path": "code/ai_damas_project_v2/outputs/projective_long_horizon_quasi_newton_control/seed_131/result.json",
+          "sha256": "18566625bc3ea3f5fce18abc0e272eb300d3379523ede1d4e15a5dae59aa8049",
+          "bytes": 61468346
+        },
+        {
+          "seed": 167,
+          "path": "code/ai_damas_project_v2/outputs/projective_long_horizon_quasi_newton_control/seed_167/result.json",
+          "sha256": "35d4df42f00335067accdd69bb7b626c454c06523227c348744f85163722b72a",
+          "bytes": 61866507
+        }
+      ],
+      "strict_aggregate": {
+        "path": "code/ai_damas_project_v2/outputs/projective_long_horizon_quasi_newton_control/strict_aggregate.json",
+        "sha256": "919549b56903bc16dc90e7bdd0fb2d4bc2570cf9c2ad8b8ffe29652162b16f57",
+        "bytes": 55594
+      },
+      "raw_input_receipt_field_shapes": [
+        "bytes,seed,sha256"
+      ],
+      "raw_input_receipt_count_rehashed_from_disk": 8,
+      "raw_input_receipt_path_fields_present": 0,
+      "raw_input_receipt_paths_verified_against_registered_seed_paths": 0,
+      "raw_input_receipt_path_field_absent_nothing_to_verify": 8
+    },
+    {
+      "role": "quotient_active_set_reference",
+      "protocol_sha256": "476db1a1adaf72086010844d46e9e48f52d5b11031e5c2887eee24017673d462",
+      "raw_results": [
+        {
+          "seed": 17,
+          "path": "code/ai_damas_project_v2/outputs/projective_quotient_reference_control/seed_17/result.json",
+          "sha256": "3de316c822eba50dba48dfc47e558086d1034bc5ac59723e9726fc34bb7e8f18",
+          "bytes": 166394619
+        },
+        {
+          "seed": 23,
+          "path": "code/ai_damas_project_v2/outputs/projective_quotient_reference_control/seed_23/result.json",
+          "sha256": "48a5f674db55e6c36d3d6068441675047fad7ae90993173726661c242c686c74",
+          "bytes": 166399583
+        },
+        {
+          "seed": 41,
+          "path": "code/ai_damas_project_v2/outputs/projective_quotient_reference_control/seed_41/result.json",
+          "sha256": "3ada82cce3299b16916cfa7d9eec4da29fafdd5617b9da8a8cd09a54c3b9c23d",
+          "bytes": 166316669
+        },
+        {
+          "seed": 59,
+          "path": "code/ai_damas_project_v2/outputs/projective_quotient_reference_control/seed_59/result.json",
+          "sha256": "ad2527b815d5dd45770afef9528ffd998335d07a9bb6b1725ad81116d3ed1218",
+          "bytes": 166232942
+        },
+        {
+          "seed": 83,
+          "path": "code/ai_damas_project_v2/outputs/projective_quotient_reference_control/seed_83/result.json",
+          "sha256": "dcfc9d0134d3622f8b74d0dfa5980ee720bf638b3753336897b3f0cea838dc4e",
+          "bytes": 166388673
+        },
+        {
+          "seed": 101,
+          "path": "code/ai_damas_project_v2/outputs/projective_quotient_reference_control/seed_101/result.json",
+          "sha256": "149dce4ad558c65dcd1c6ecf3487d6a1c519c4701538e026b0da7d3a5fee9fc8",
+          "bytes": 166215287
+        },
+        {
+          "seed": 131,
+          "path": "code/ai_damas_project_v2/outputs/projective_quotient_reference_control/seed_131/result.json",
+          "sha256": "da15f24852ea956af0980adac7c671a12523e906d607257fc62e20751ed23c87",
+          "bytes": 166232171
+        },
+        {
+          "seed": 167,
+          "path": "code/ai_damas_project_v2/outputs/projective_quotient_reference_control/seed_167/result.json",
+          "sha256": "83be0a172e798cf21cd1c6b44a75b7397e925f64183cb1cb01b399f057a71b7f",
+          "bytes": 166400527
+        }
+      ],
+      "strict_aggregate": {
+        "path": "code/ai_damas_project_v2/outputs/projective_quotient_reference_control/strict_aggregate.json",
+        "sha256": "0905af9198022b57bdff35c30ebd018ab012f730d524ffc59ecd95bed79cd6c6",
+        "bytes": 294142
+      },
+      "raw_input_receipt_field_shapes": [
+        "bytes,path,seed,sha256"
+      ],
+      "raw_input_receipt_count_rehashed_from_disk": 8,
+      "raw_input_receipt_path_fields_present": 8,
+      "raw_input_receipt_paths_verified_against_registered_seed_paths": 8,
+      "raw_input_receipt_path_field_absent_nothing_to_verify": 0
+    }
+  ],
+  "registered_joint_estimands": {
+    "contrast_direction": "long_policy_terminal_objective_minus_reference_terminal_objective",
+    "analysis_unit": "seed; within each seed average equally over both streams, both initializer origins, six source families, and 16 observations per family",
+    "policies": [
+      "adam_legacy_terminal_4096",
+      "adam_power_coherence_terminal_4096",
+      "direct_lbfgs_legacy_terminal_320",
+      "direct_lbfgs_power_coherence_terminal_320",
+      "restart_legacy_checkpoint_80_to_legacy_terminal_80",
+      "restart_legacy_checkpoint_80_to_power_coherence_terminal_80",
+      "restart_legacy_checkpoint_320_to_legacy_terminal_80",
+      "restart_legacy_checkpoint_320_to_power_coherence_terminal_80",
+      "restart_power_coherence_checkpoint_80_to_legacy_terminal_80",
+      "restart_power_coherence_checkpoint_80_to_power_coherence_terminal_80",
+      "restart_power_coherence_checkpoint_320_to_legacy_terminal_80",
+      "restart_power_coherence_checkpoint_320_to_power_coherence_terminal_80"
+    ],
+    "endpoint_rule": "Each policy uses only its registered terminal endpoint. A contrast row is complete if and only if both the reference endpoint and that long-policy endpoint are complete. Every incomplete side retains the finite objective of its last valid state as an absorbing carry-forward value, so its terminal difference remains descriptive but never enters registered inference.",
+    "inference_rule": "If and only if the reference and all twelve long policies are complete for every registered row in all eight seeds, report seedwise paired means, nominal two-sided t 95% intervals, exact two-sided sign-flip p-values, and Holm adjustment across the twelve-policy family. Otherwise emit failure-retaining descriptive terminal differences, set registered_family_status to incomplete_no_familywise_inference, and omit every registered CI, raw p-value, and Holm-adjusted p-value.",
+    "incomplete_count_semantics": {
+      "reference_incomplete_endpoint_row_count": "unique reference key rows with an incomplete endpoint; not multiplied by the twelve long policies",
+      "long_incomplete_endpoint_row_count": "long key-policy rows with an incomplete endpoint",
+      "contrast_incomplete_endpoint_row_count": "paired key-policy contrasts for which the reference or the long policy is incomplete; a pair with both sides incomplete is counted once",
+      "both_reference_and_long_incomplete_endpoint_row_count": "paired key-policy contrasts for which both endpoints are incomplete"
+    },
+    "compute_comparability_claim": "forbidden"
+  },
+  "summary": {
+    "verified_observation_key_count": 3072,
+    "expected_observation_key_count": 3072,
+    "verified_long_key_policy_row_count": 36864,
+    "all_observation_and_initial_state_bridges_passed": true,
+    "reference_incomplete_endpoint_row_count": 0,
+    "long_incomplete_endpoint_row_count": 1094,
+    "contrast_incomplete_endpoint_row_count": 1094,
+    "both_reference_and_long_incomplete_endpoint_row_count": 0,
+    "complete_contrast_row_count": 35770,
+    "registered_family_status": "incomplete_no_familywise_inference",
+    "policy_contrasts": [
+      {
+        "long_policy_id": "adam_legacy_terminal_4096",
+        "contrast_direction": "long_policy_terminal_objective_minus_reference_terminal_objective",
+        "failure_retaining_seedwise_terminal_differences": [
+          -0.3949654999210102,
+          -0.3703729993857299,
+          -0.40478793987797984,
+          -0.3805189549280277,
+          -0.37733843277690676,
+          -0.40143313240196205,
+          -0.3809261193283621,
+          -0.37888604193292874
+        ],
+        "failure_retaining_mean_terminal_difference": -0.3861536400691134,
+        "reference_incomplete_endpoint_row_count": 0,
+        "long_incomplete_endpoint_row_count": 0,
+        "contrast_incomplete_endpoint_row_count": 0,
+        "both_reference_and_long_incomplete_endpoint_row_count": 0,
+        "complete_contrast_row_count": 3072,
+        "complete_contrast_seed_count": 8,
+        "incomplete_contrast_seed_count": 0,
+        "registered_inference_status": "family_incomplete_no_joint_inference"
+      },
+      {
+        "long_policy_id": "adam_power_coherence_terminal_4096",
+        "contrast_direction": "long_policy_terminal_objective_minus_reference_terminal_objective",
+        "failure_retaining_seedwise_terminal_differences": [
+          -0.3956360589891224,
+          -0.3711620367674944,
+          -0.4052992231800829,
+          -0.3816167229942158,
+          -0.3782781825463173,
+          -0.4025523675907909,
+          -0.3819956834991343,
+          -0.3793319491860805
+        ],
+        "failure_retaining_mean_terminal_difference": -0.3869840280941548,
+        "reference_incomplete_endpoint_row_count": 0,
+        "long_incomplete_endpoint_row_count": 0,
+        "contrast_incomplete_endpoint_row_count": 0,
+        "both_reference_and_long_incomplete_endpoint_row_count": 0,
+        "complete_contrast_row_count": 3072,
+        "complete_contrast_seed_count": 8,
+        "incomplete_contrast_seed_count": 0,
+        "registered_inference_status": "family_incomplete_no_joint_inference"
+      },
+      {
+        "long_policy_id": "direct_lbfgs_legacy_terminal_320",
+        "contrast_direction": "long_policy_terminal_objective_minus_reference_terminal_objective",
+        "failure_retaining_seedwise_terminal_differences": [
+          -0.35949786774545495,
+          -0.3224563338118113,
+          -0.3680839139306327,
+          -0.34050594654963035,
+          -0.33179612762742466,
+          -0.3665901391767255,
+          -0.3362153397290997,
+          -0.3567551144086975
+        ],
+        "failure_retaining_mean_terminal_difference": -0.34773759787243463,
+        "reference_incomplete_endpoint_row_count": 0,
+        "long_incomplete_endpoint_row_count": 484,
+        "contrast_incomplete_endpoint_row_count": 484,
+        "both_reference_and_long_incomplete_endpoint_row_count": 0,
+        "complete_contrast_row_count": 2588,
+        "complete_contrast_seed_count": 0,
+        "incomplete_contrast_seed_count": 8,
+        "registered_inference_status": "family_incomplete_no_joint_inference"
+      },
+      {
+        "long_policy_id": "direct_lbfgs_power_coherence_terminal_320",
+        "contrast_direction": "long_policy_terminal_objective_minus_reference_terminal_objective",
+        "failure_retaining_seedwise_terminal_differences": [
+          -0.28217200878371845,
+          -0.2841365051820764,
+          -0.2873695302801498,
+          -0.2865182284687268,
+          -0.2842967517382929,
+          -0.2945674052595491,
+          -0.28390746326164074,
+          -0.2858881158707056
+        ],
+        "failure_retaining_mean_terminal_difference": -0.2861070011056075,
+        "reference_incomplete_endpoint_row_count": 0,
+        "long_incomplete_endpoint_row_count": 598,
+        "contrast_incomplete_endpoint_row_count": 598,
+        "both_reference_and_long_incomplete_endpoint_row_count": 0,
+        "complete_contrast_row_count": 2474,
+        "complete_contrast_seed_count": 0,
+        "incomplete_contrast_seed_count": 8,
+        "registered_inference_status": "family_incomplete_no_joint_inference"
+      },
+      {
+        "long_policy_id": "restart_legacy_checkpoint_80_to_legacy_terminal_80",
+        "contrast_direction": "long_policy_terminal_objective_minus_reference_terminal_objective",
+        "failure_retaining_seedwise_terminal_differences": [
+          -0.3894560710185173,
+          -0.364047930360095,
+          -0.398557337605047,
+          -0.3749076672680521,
+          -0.3706793751198485,
+          -0.3949911695035791,
+          -0.37546184828800294,
+          -0.37171181621880184
+        ],
+        "failure_retaining_mean_terminal_difference": -0.379976651922743,
+        "reference_incomplete_endpoint_row_count": 0,
+        "long_incomplete_endpoint_row_count": 2,
+        "contrast_incomplete_endpoint_row_count": 2,
+        "both_reference_and_long_incomplete_endpoint_row_count": 0,
+        "complete_contrast_row_count": 3070,
+        "complete_contrast_seed_count": 6,
+        "incomplete_contrast_seed_count": 2,
+        "registered_inference_status": "family_incomplete_no_joint_inference"
+      },
+      {
+        "long_policy_id": "restart_legacy_checkpoint_80_to_power_coherence_terminal_80",
+        "contrast_direction": "long_policy_terminal_objective_minus_reference_terminal_objective",
+        "failure_retaining_seedwise_terminal_differences": [
+          -0.38859591109250663,
+          -0.3636227590468751,
+          -0.39760820300067445,
+          -0.3742436164212255,
+          -0.37027509911286555,
+          -0.3941172283478882,
+          -0.3740742755314061,
+          -0.37149934585176775
+        ],
+        "failure_retaining_mean_terminal_difference": -0.3792545548006512,
+        "reference_incomplete_endpoint_row_count": 0,
+        "long_incomplete_endpoint_row_count": 0,
+        "contrast_incomplete_endpoint_row_count": 0,
+        "both_reference_and_long_incomplete_endpoint_row_count": 0,
+        "complete_contrast_row_count": 3072,
+        "complete_contrast_seed_count": 8,
+        "incomplete_contrast_seed_count": 0,
+        "registered_inference_status": "family_incomplete_no_joint_inference"
+      },
+      {
+        "long_policy_id": "restart_legacy_checkpoint_320_to_legacy_terminal_80",
+        "contrast_direction": "long_policy_terminal_objective_minus_reference_terminal_objective",
+        "failure_retaining_seedwise_terminal_differences": [
+          -0.39281059709427196,
+          -0.36751023639849884,
+          -0.40179176483253515,
+          -0.3784093884607402,
+          -0.3744196021761787,
+          -0.39848596736655856,
+          -0.37857129993120625,
+          -0.3755752175470128
+        ],
+        "failure_retaining_mean_terminal_difference": -0.38344675922587534,
+        "reference_incomplete_endpoint_row_count": 0,
+        "long_incomplete_endpoint_row_count": 0,
+        "contrast_incomplete_endpoint_row_count": 0,
+        "both_reference_and_long_incomplete_endpoint_row_count": 0,
+        "complete_contrast_row_count": 3072,
+        "complete_contrast_seed_count": 8,
+        "incomplete_contrast_seed_count": 0,
+        "registered_inference_status": "family_incomplete_no_joint_inference"
+      },
+      {
+        "long_policy_id": "restart_legacy_checkpoint_320_to_power_coherence_terminal_80",
+        "contrast_direction": "long_policy_terminal_objective_minus_reference_terminal_objective",
+        "failure_retaining_seedwise_terminal_differences": [
+          -0.39277553353366773,
+          -0.3675156940254157,
+          -0.4018539749811952,
+          -0.37830027970900676,
+          -0.37456648874749826,
+          -0.39853892566655585,
+          -0.37818670313966773,
+          -0.37571648731335044
+        ],
+        "failure_retaining_mean_terminal_difference": -0.3834317608895447,
+        "reference_incomplete_endpoint_row_count": 0,
+        "long_incomplete_endpoint_row_count": 0,
+        "contrast_incomplete_endpoint_row_count": 0,
+        "both_reference_and_long_incomplete_endpoint_row_count": 0,
+        "complete_contrast_row_count": 3072,
+        "complete_contrast_seed_count": 8,
+        "incomplete_contrast_seed_count": 0,
+        "registered_inference_status": "family_incomplete_no_joint_inference"
+      },
+      {
+        "long_policy_id": "restart_power_coherence_checkpoint_80_to_legacy_terminal_80",
+        "contrast_direction": "long_policy_terminal_objective_minus_reference_terminal_objective",
+        "failure_retaining_seedwise_terminal_differences": [
+          -0.39144454707161186,
+          -0.36696778076417697,
+          -0.4011294032556696,
+          -0.3776737452675727,
+          -0.3740779609287766,
+          -0.39807249639588954,
+          -0.37811699619993,
+          -0.37535264957750564
+        ],
+        "failure_retaining_mean_terminal_difference": -0.38285444743264163,
+        "reference_incomplete_endpoint_row_count": 0,
+        "long_incomplete_endpoint_row_count": 1,
+        "contrast_incomplete_endpoint_row_count": 1,
+        "both_reference_and_long_incomplete_endpoint_row_count": 0,
+        "complete_contrast_row_count": 3071,
+        "complete_contrast_seed_count": 7,
+        "incomplete_contrast_seed_count": 1,
+        "registered_inference_status": "family_incomplete_no_joint_inference"
+      },
+      {
+        "long_policy_id": "restart_power_coherence_checkpoint_80_to_power_coherence_terminal_80",
+        "contrast_direction": "long_policy_terminal_objective_minus_reference_terminal_objective",
+        "failure_retaining_seedwise_terminal_differences": [
+          -0.3906786720613115,
+          -0.36626339925528323,
+          -0.4004430215903629,
+          -0.3763323609695444,
+          -0.37276200351733824,
+          -0.39698784731225284,
+          -0.3770617356076699,
+          -0.37414797912714354
+        ],
+        "failure_retaining_mean_terminal_difference": -0.3818346274301133,
+        "reference_incomplete_endpoint_row_count": 0,
+        "long_incomplete_endpoint_row_count": 0,
+        "contrast_incomplete_endpoint_row_count": 0,
+        "both_reference_and_long_incomplete_endpoint_row_count": 0,
+        "complete_contrast_row_count": 3072,
+        "complete_contrast_seed_count": 8,
+        "incomplete_contrast_seed_count": 0,
+        "registered_inference_status": "family_incomplete_no_joint_inference"
+      },
+      {
+        "long_policy_id": "restart_power_coherence_checkpoint_320_to_legacy_terminal_80",
+        "contrast_direction": "long_policy_terminal_objective_minus_reference_terminal_objective",
+        "failure_retaining_seedwise_terminal_differences": [
+          -0.3952463889164444,
+          -0.37066602282589023,
+          -0.4051792925809142,
+          -0.38138737545483464,
+          -0.3777649560072109,
+          -0.4020169212309124,
+          -0.3816918462932837,
+          -0.37897937424591127
+        ],
+        "failure_retaining_mean_terminal_difference": -0.3866165221944252,
+        "reference_incomplete_endpoint_row_count": 0,
+        "long_incomplete_endpoint_row_count": 3,
+        "contrast_incomplete_endpoint_row_count": 3,
+        "both_reference_and_long_incomplete_endpoint_row_count": 0,
+        "complete_contrast_row_count": 3069,
+        "complete_contrast_seed_count": 5,
+        "incomplete_contrast_seed_count": 3,
+        "registered_inference_status": "family_incomplete_no_joint_inference"
+      },
+      {
+        "long_policy_id": "restart_power_coherence_checkpoint_320_to_power_coherence_terminal_80",
+        "contrast_direction": "long_policy_terminal_objective_minus_reference_terminal_objective",
+        "failure_retaining_seedwise_terminal_differences": [
+          -0.3950657024954077,
+          -0.370240093800915,
+          -0.4049841287697132,
+          -0.380959095332261,
+          -0.37707492541320614,
+          -0.4017920267807454,
+          -0.38131846687001136,
+          -0.37858308326526635
+        ],
+        "failure_retaining_mean_terminal_difference": -0.3862521903409407,
+        "reference_incomplete_endpoint_row_count": 0,
+        "long_incomplete_endpoint_row_count": 6,
+        "contrast_incomplete_endpoint_row_count": 6,
+        "both_reference_and_long_incomplete_endpoint_row_count": 0,
+        "complete_contrast_row_count": 3066,
+        "complete_contrast_seed_count": 3,
+        "incomplete_contrast_seed_count": 5,
+        "registered_inference_status": "family_incomplete_no_joint_inference"
+      }
+    ]
+  }
+}

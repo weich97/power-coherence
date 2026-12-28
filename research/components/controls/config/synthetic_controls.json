@@ -1,0 +1,1407 @@
+{
+  "protocol": {
+    "schema_version": 1,
+    "status": "frozen_before_development",
+    "experiment": "pat_synthetic_controls_v1",
+    "scope": "Only the reviewed initialization, two-block-learning-rate and strengthened LowRank-CF controls. Spatial metrics are collected in these same runs.",
+    "rank": 6,
+    "updates": [
+      0,
+      20,
+      80
+    ],
+    "selection_update": 80,
+    "source_protocol_path": "config/training.json",
+    "trained_evaluation_manifest": "evidence/projective_rank6_trained_state_cache_manifest.json",
+    "development_model_root": "code/ai_damas_project_v2/outputs/pat_development_models_v1",
+    "development_seeds": [
+      7,
+      11,
+      13
+    ],
+    "evaluation_seeds": [
+      17,
+      23,
+      41,
+      59,
+      83,
+      101,
+      131,
+      167
+    ],
+    "development_stream": {
+      "name": "pat_development_circular",
+      "geometry": "circular",
+      "eval_seed_shift": 9410000,
+      "eval_per_case": 4
+    },
+    "evaluation_streams": [
+      {
+        "name": "pat_evaluation_circular",
+        "geometry": "circular",
+        "eval_seed_shift": 9420000,
+        "eval_per_case": 16
+      },
+      {
+        "name": "pat_evaluation_spiral",
+        "geometry": "spiral",
+        "eval_seed_shift": 9430000,
+        "eval_per_case": 16
+      }
+    ],
+    "source_families": [
+      "point",
+      "line",
+      "arc",
+      "coherent_line",
+      "coherent_arc",
+      "turbine_blade"
+    ],
+    "learning_rate_grid": [
+      0.0001,
+      0.0005,
+      0.002,
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.5,
+      1.0
+    ],
+    "studies": {
+      "initialization": {
+        "anchor_weight": 0.0,
+        "origins": [
+          "legacy_trained",
+          "power_coherence_trained",
+          "deterministic"
+        ],
+        "candidate_rule": "Nine equal-block rates for each parameterization. Select one shared rate per parameterization across both initialization types, weighting deterministic 1/2 and each CNN origin 1/4. This same selected rate is used for every origin, budget and evaluation geometry.",
+        "strategies": [
+          "scalar"
+        ]
+      },
+      "block_rates": {
+        "anchor_weight": 0.05,
+        "origins": [
+          "legacy_trained",
+          "power_coherence_trained"
+        ],
+        "candidate_rule": "The same 9 by 9 Cartesian grid for both parameterizations. Equal-block scalar candidates are the nine diagonal cells, so no extra scalar fitting is needed. Select scalar and two-block policies separately per parameterization, averaging both CNN origins equally.",
+        "strategies": [
+          "scalar",
+          "two_block"
+        ]
+      },
+      "lowrank": {
+        "model": "Pure S=LL*, not diagonal-plus-low-rank and not same-S0-equivalent to either refiner",
+        "rank": 6,
+        "updates": 80,
+        "candidate_rule": "Same nine rates, selected on development data by mean 80-update CSM residual. No source-map target in fitting or selection.",
+        "implementation": "Existing fit_low_rank_csm including random initialization and Adam on real/imaginary parameter components. Change only rank, update count and development-selected learning rate. Sparsity and TV remain zero.",
+        "random_seed_rule": "seed + eval_seed_shift + 1009 * family_index + 80000 + observation_index"
+      }
+    },
+    "deterministic_initialization": {
+      "rank": 6,
+      "coherent_share": 0.3,
+      "relative_power_floor": 0.0001
+    },
+    "selection": {
+      "metric": "80-update common objective. LowRank-CF uses its 80-update CSM residual.",
+      "aggregation": "Mean observations within family, mean all six families, declared origin weights, then mean three development seeds. No evaluation result contributes.",
+      "tie_rule": "Exact objective ties choose lexicographically smaller (power_lr, factor_lr), or smaller LowRank-CF rate.",
+      "nonfinite_rule": "Retain the failed candidate and its reason. A candidate that fails in any required seed/family/origin is ineligible, never evaluated on a reduced subset. Stop if no complete finite candidate remains.",
+      "boundary_rule": "If any selected rate is at either grid endpoint, do not open evaluation for that study. Record the boundary and amend the symmetric grid under a new protocol before further selection. Do not expand until PC wins."
+    },
+    "metrics": [
+      "objective",
+      "csm_error",
+      "anchor_divergence",
+      "weighted_anchor",
+      "shape_l1",
+      "fp_m20",
+      "recall_m20",
+      "iou_m20"
+    ],
+    "spatial_metrics": "Per-observation own-peak minus20dB masks using the existing epsilon=1e-12 log-power threshold. Negative power is clipped. An exactly empty map has empty support. Empty truth recall is1, empty union IoU is1 and empty prediction FP fraction is0. Do not pool pixels before seed aggregation.",
+    "direct_cnn": "Store direct CNN map metrics separately. It does not have a reported CSM unless a separate covariance construction is explicitly named. The zero-update covariance map is a different output for the Conventional origin.",
+    "same_s0_tolerance": 5e-06,
+    "adam": {
+      "beta1": 0.9,
+      "beta2": 0.999,
+      "epsilon": 1e-08,
+      "complex_second_moment": "Shared real and imaginary magnitude-squared moment, unchanged from the frozen paired refiner"
+    },
+    "statistics": "For each study and strategy, retain eight paired seed values, both CNN origins, deterministic results, each family and geometry. Report mean within-seed relative reduction, Student-t95% interval and exact two-sided sign-flip p. No pooling across studies or counting a duplicated deterministic arm as a second sample. Primary endpoint80updates.0/20updates and spatial metrics are secondary.",
+    "timing": "Record initialization and refinement separately. Parallel-development and parallel-evaluation times are diagnostic only. Any runtime claim requires a separate serial replay of the locked policies with no other project workers, common batch sizes, warmup, counterbalanced order and inclusion of initialization in end-to-end time. Reuse the same observations and models, not an additional performance experiment.",
+    "output_root": "runs",
+    "prohibited": [
+      "Changing historical protocols or outputs",
+      "Tuning on evaluation seeds or outcomes",
+      "Using family labels or truth maps in inference",
+      "Dropping failed or unfavorable cells",
+      "Claiming global optimality from the finite grid",
+      "Publishing checkpoints or measured data without scope checks"
+    ],
+    "caches": {
+      "17": {
+        "path": "checkpoints/seed_17.pt",
+        "sha256": "f0d49c514481ddcf5e483e14579bbda6cd7cd091a5c7e85e811241229c7e3f21",
+        "role": "evaluation"
+      },
+      "23": {
+        "path": "checkpoints/seed_23.pt",
+        "sha256": "2f10394ea19ccb41b0d78e95f9d75321bb28a9a010a859f681e05b6c6147e360",
+        "role": "evaluation"
+      },
+      "41": {
+        "path": "checkpoints/seed_41.pt",
+        "sha256": "f489b395f3daf16f2892bc97857dd7deff8a143a0d2351840390e8580415b512",
+        "role": "evaluation"
+      },
+      "59": {
+        "path": "checkpoints/seed_59.pt",
+        "sha256": "330c90159138d187b29086e9fef15d835538681f13fd6bd02ac529e7a4e4d6ce",
+        "role": "evaluation"
+      },
+      "83": {
+        "path": "checkpoints/seed_83.pt",
+        "sha256": "4757fb344d20da12448c5daf670e7f111aabae4ad85dc6c385ad359950d6d149",
+        "role": "evaluation"
+      },
+      "101": {
+        "path": "checkpoints/seed_101.pt",
+        "sha256": "ebf90e2284616258216d2be5f3916d424619a54d6020fdc8209525d84f1e9e63",
+        "role": "evaluation"
+      },
+      "131": {
+        "path": "checkpoints/seed_131.pt",
+        "sha256": "f7cf15712a8d9a1378b8911700b076510619bf9b2562aa42ea8b8df64e168a1d",
+        "role": "evaluation"
+      },
+      "167": {
+        "path": "checkpoints/seed_167.pt",
+        "sha256": "3be4da31c9249e357bdcacbb3c07b6c43a0c878fb90770bbdacf398548947dff",
+        "role": "evaluation"
+      }
+    },
+    "source_protocol_sha256": "8c002ebb921d749ae2d8d31c93d2ed751b6e6d570b217836a763389b6d5be31e"
+  },
+  "locks": {
+    "initialization": {
+      "status": "locked_before_evaluation",
+      "selected": {
+        "legacy": {
+          "scalar": {
+            "representation": "legacy",
+            "power_lr": 0.002,
+            "factor_lr": 0.002,
+            "score": 0.022007554585191737
+          }
+        },
+        "power_coherence": {
+          "scalar": {
+            "representation": "power_coherence",
+            "power_lr": 0.05,
+            "factor_lr": 0.05,
+            "score": 0.012383412757319297
+          }
+        }
+      },
+      "scores": [
+        {
+          "representation": "legacy",
+          "power_lr": 0.0001,
+          "factor_lr": 0.0001,
+          "score": 0.07625214858530348
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.0005,
+          "factor_lr": 0.0005,
+          "score": 0.02801435796815592
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.002,
+          "factor_lr": 0.002,
+          "score": 0.022007554585191737
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.01,
+          "factor_lr": 0.01,
+          "score": 0.05079878072299633
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.02,
+          "factor_lr": 0.02,
+          "score": 0.05108562383247771
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.05,
+          "factor_lr": 0.05,
+          "score": 0.05610127466368592
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.1,
+          "factor_lr": 0.1,
+          "score": 0.07216465538011914
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.5,
+          "factor_lr": 0.5,
+          "score": 0.22356264568386697
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 1.0,
+          "factor_lr": 1.0,
+          "score": 0.3239375296398066
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.0001,
+          "factor_lr": 0.0001,
+          "score": 0.31626320161416915
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.0005,
+          "factor_lr": 0.0005,
+          "score": 0.2225837873346689
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.002,
+          "factor_lr": 0.002,
+          "score": 0.08149917283703366
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.01,
+          "factor_lr": 0.01,
+          "score": 0.02429765859293791
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.02,
+          "factor_lr": 0.02,
+          "score": 0.016087095320270032
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.05,
+          "factor_lr": 0.05,
+          "score": 0.012383412757319297
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.1,
+          "factor_lr": 0.1,
+          "score": 0.017337800304327782
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.5,
+          "factor_lr": 0.5,
+          "score": 0.0644530216474474
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 1.0,
+          "factor_lr": 1.0,
+          "score": 0.08064174484590894
+        }
+      ],
+      "boundaries": [],
+      "study": "initialization"
+    },
+    "block_rates": {
+      "status": "locked_before_evaluation",
+      "selected": {
+        "legacy": {
+          "scalar": {
+            "representation": "legacy",
+            "power_lr": 0.002,
+            "factor_lr": 0.002,
+            "score": 0.025284577788422916
+          },
+          "two_block": {
+            "representation": "legacy",
+            "power_lr": 0.1,
+            "factor_lr": 0.002,
+            "score": 0.021573164086374965
+          }
+        },
+        "power_coherence": {
+          "scalar": {
+            "representation": "power_coherence",
+            "power_lr": 0.05,
+            "factor_lr": 0.05,
+            "score": 0.016324716220778
+          },
+          "two_block": {
+            "representation": "power_coherence",
+            "power_lr": 0.02,
+            "factor_lr": 0.05,
+            "score": 0.015468596496955594
+          }
+        }
+      },
+      "scores": [
+        {
+          "representation": "legacy",
+          "power_lr": 0.0001,
+          "factor_lr": 0.0001,
+          "score": 0.08638345054997547
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.0001,
+          "factor_lr": 0.0005,
+          "score": 0.03193471216622533
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.0001,
+          "factor_lr": 0.002,
+          "score": 0.026998464018106457
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.0001,
+          "factor_lr": 0.01,
+          "score": 0.061985974853289216
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.0001,
+          "factor_lr": 0.02,
+          "score": 0.06486884312471373
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.0001,
+          "factor_lr": 0.05,
+          "score": 0.08269186158172995
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.0001,
+          "factor_lr": 0.1,
+          "score": 0.12221023234693958
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.0001,
+          "factor_lr": 0.5,
+          "score": 0.41485786445749306
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.0001,
+          "factor_lr": 1.0,
+          "score": 0.5875146217230294
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.0005,
+          "factor_lr": 0.0001,
+          "score": 0.08538183231980333
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.0005,
+          "factor_lr": 0.0005,
+          "score": 0.031291389103797786
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.0005,
+          "factor_lr": 0.002,
+          "score": 0.026682914984929897
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.0005,
+          "factor_lr": 0.01,
+          "score": 0.061595802842122
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.0005,
+          "factor_lr": 0.02,
+          "score": 0.06506524529282214
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.0005,
+          "factor_lr": 0.05,
+          "score": 0.08268249368605515
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.0005,
+          "factor_lr": 0.1,
+          "score": 0.12220934299855597
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.0005,
+          "factor_lr": 0.5,
+          "score": 0.41485787071805036
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.0005,
+          "factor_lr": 1.0,
+          "score": 0.5875146262761619
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.002,
+          "factor_lr": 0.0001,
+          "score": 0.08328633293503017
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.002,
+          "factor_lr": 0.0005,
+          "score": 0.029923539712197255
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.002,
+          "factor_lr": 0.002,
+          "score": 0.025284577788422916
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.002,
+          "factor_lr": 0.01,
+          "score": 0.061736881629460394
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.002,
+          "factor_lr": 0.02,
+          "score": 0.06503442915466924
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.002,
+          "factor_lr": 0.05,
+          "score": 0.08269439869198118
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.002,
+          "factor_lr": 0.1,
+          "score": 0.1222129159270682
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.002,
+          "factor_lr": 0.5,
+          "score": 0.4148578978040152
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.002,
+          "factor_lr": 1.0,
+          "score": 0.5875146429882282
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.01,
+          "factor_lr": 0.0001,
+          "score": 0.07931794264166254
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.01,
+          "factor_lr": 0.0005,
+          "score": 0.027682450593500916
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.01,
+          "factor_lr": 0.002,
+          "score": 0.023246447423136692
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.01,
+          "factor_lr": 0.01,
+          "score": 0.062368452238539866
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.01,
+          "factor_lr": 0.02,
+          "score": 0.06508157342129076
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.01,
+          "factor_lr": 0.05,
+          "score": 0.0825386328312258
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.01,
+          "factor_lr": 0.1,
+          "score": 0.1222126744687557
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.01,
+          "factor_lr": 0.5,
+          "score": 0.4148580347343037
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.01,
+          "factor_lr": 1.0,
+          "score": 0.5875146852081848
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.02,
+          "factor_lr": 0.0001,
+          "score": 0.07842536355342923
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.02,
+          "factor_lr": 0.0005,
+          "score": 0.027295124946653645
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.02,
+          "factor_lr": 0.002,
+          "score": 0.02293537655754739
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.02,
+          "factor_lr": 0.01,
+          "score": 0.06144375827473899
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.02,
+          "factor_lr": 0.02,
+          "score": 0.06518552157407004
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.02,
+          "factor_lr": 0.05,
+          "score": 0.08259510199746324
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.02,
+          "factor_lr": 0.1,
+          "score": 0.12214756861794741
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.02,
+          "factor_lr": 0.5,
+          "score": 0.41485819903512794
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.02,
+          "factor_lr": 1.0,
+          "score": 0.5875147751842936
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.05,
+          "factor_lr": 0.0001,
+          "score": 0.07920903897805448
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.05,
+          "factor_lr": 0.0005,
+          "score": 0.027754176385416128
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.05,
+          "factor_lr": 0.002,
+          "score": 0.02171035002296169
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.05,
+          "factor_lr": 0.01,
+          "score": 0.061025400755978725
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.05,
+          "factor_lr": 0.02,
+          "score": 0.06494672893960443
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.05,
+          "factor_lr": 0.05,
+          "score": 0.08282051845971082
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.05,
+          "factor_lr": 0.1,
+          "score": 0.12218879667731623
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.05,
+          "factor_lr": 0.5,
+          "score": 0.4148587130475788
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.05,
+          "factor_lr": 1.0,
+          "score": 0.5875149731420809
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.1,
+          "factor_lr": 0.0001,
+          "score": 0.08040267067068878
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.1,
+          "factor_lr": 0.0005,
+          "score": 0.028606950069337878
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.1,
+          "factor_lr": 0.002,
+          "score": 0.021573164086374965
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.1,
+          "factor_lr": 0.01,
+          "score": 0.06110854693947153
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.1,
+          "factor_lr": 0.02,
+          "score": 0.0651889501993234
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.1,
+          "factor_lr": 0.05,
+          "score": 0.08279365099345642
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.1,
+          "factor_lr": 0.1,
+          "score": 0.12220271679365799
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.1,
+          "factor_lr": 0.5,
+          "score": 0.41485954275251263
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.1,
+          "factor_lr": 1.0,
+          "score": 0.5875152926374642
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.5,
+          "factor_lr": 0.0001,
+          "score": 0.0866244896185688
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.5,
+          "factor_lr": 0.0005,
+          "score": 0.03469794816596227
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.5,
+          "factor_lr": 0.002,
+          "score": 0.02759132358349032
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.5,
+          "factor_lr": 0.01,
+          "score": 0.06126769828066851
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.5,
+          "factor_lr": 0.02,
+          "score": 0.06516891009070808
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.5,
+          "factor_lr": 0.05,
+          "score": 0.08272910904553202
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.5,
+          "factor_lr": 0.1,
+          "score": 0.12230123712732972
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.5,
+          "factor_lr": 0.5,
+          "score": 0.41486356710083766
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 0.5,
+          "factor_lr": 1.0,
+          "score": 0.5875170573902626
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 1.0,
+          "factor_lr": 0.0001,
+          "score": 0.09558881078070652
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 1.0,
+          "factor_lr": 0.0005,
+          "score": 0.0429213712664528
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 1.0,
+          "factor_lr": 0.002,
+          "score": 0.03450469293683354
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 1.0,
+          "factor_lr": 0.01,
+          "score": 0.06187056977069005
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 1.0,
+          "factor_lr": 0.02,
+          "score": 0.06532642298973063
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 1.0,
+          "factor_lr": 0.05,
+          "score": 0.08312705919120666
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 1.0,
+          "factor_lr": 0.1,
+          "score": 0.12233225170833371
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 1.0,
+          "factor_lr": 0.5,
+          "score": 0.41486737388186157
+        },
+        {
+          "representation": "legacy",
+          "power_lr": 1.0,
+          "factor_lr": 1.0,
+          "score": 0.5875181419154009
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.0001,
+          "factor_lr": 0.0001,
+          "score": 0.39029588834899986
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.0001,
+          "factor_lr": 0.0005,
+          "score": 0.27594467592684346
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.0001,
+          "factor_lr": 0.002,
+          "score": 0.10040405908431341
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.0001,
+          "factor_lr": 0.01,
+          "score": 0.028428864849653717
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.0001,
+          "factor_lr": 0.02,
+          "score": 0.02012171126746883
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.0001,
+          "factor_lr": 0.05,
+          "score": 0.01830144753653763
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.0001,
+          "factor_lr": 0.1,
+          "score": 0.0189188074210607
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.0001,
+          "factor_lr": 0.5,
+          "score": 0.06141148526350865
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.0001,
+          "factor_lr": 1.0,
+          "score": 0.06952979705238252
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.0005,
+          "factor_lr": 0.0001,
+          "score": 0.3853714758297429
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.0005,
+          "factor_lr": 0.0005,
+          "score": 0.27237244053200516
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.0005,
+          "factor_lr": 0.002,
+          "score": 0.09893979537042065
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.0005,
+          "factor_lr": 0.01,
+          "score": 0.028101458044451036
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.0005,
+          "factor_lr": 0.02,
+          "score": 0.019865104957716543
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.0005,
+          "factor_lr": 0.05,
+          "score": 0.01894733032612648
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.0005,
+          "factor_lr": 0.1,
+          "score": 0.018736360487916198
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.0005,
+          "factor_lr": 0.5,
+          "score": 0.06130661476021891
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.0005,
+          "factor_lr": 1.0,
+          "score": 0.0693893479361173
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.002,
+          "factor_lr": 0.0001,
+          "score": 0.3725064815435973
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.002,
+          "factor_lr": 0.0005,
+          "score": 0.262108418023369
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.002,
+          "factor_lr": 0.002,
+          "score": 0.09458880457613206
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.002,
+          "factor_lr": 0.01,
+          "score": 0.027173666134735364
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.002,
+          "factor_lr": 0.02,
+          "score": 0.019390195769826986
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.002,
+          "factor_lr": 0.05,
+          "score": 0.01782059767154149
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.002,
+          "factor_lr": 0.1,
+          "score": 0.01820903370389715
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.002,
+          "factor_lr": 0.5,
+          "score": 0.06105518545114641
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.002,
+          "factor_lr": 1.0,
+          "score": 0.06891290882453581
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.01,
+          "factor_lr": 0.0001,
+          "score": 0.3495117097756722
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.01,
+          "factor_lr": 0.0005,
+          "score": 0.23756681036643892
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.01,
+          "factor_lr": 0.002,
+          "score": 0.08258538198747879
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.01,
+          "factor_lr": 0.01,
+          "score": 0.024494827062072642
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.01,
+          "factor_lr": 0.02,
+          "score": 0.018093437312119116
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.01,
+          "factor_lr": 0.05,
+          "score": 0.017209124618804906
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.01,
+          "factor_lr": 0.1,
+          "score": 0.017214912274438474
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.01,
+          "factor_lr": 0.5,
+          "score": 0.05982083529913022
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.01,
+          "factor_lr": 1.0,
+          "score": 0.0671310648192755
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.02,
+          "factor_lr": 0.0001,
+          "score": 0.3436594997927184
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.02,
+          "factor_lr": 0.0005,
+          "score": 0.2243970397361813
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.02,
+          "factor_lr": 0.002,
+          "score": 0.07636930683575985
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.02,
+          "factor_lr": 0.01,
+          "score": 0.02363692529130882
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.02,
+          "factor_lr": 0.02,
+          "score": 0.017590963676209662
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.02,
+          "factor_lr": 0.05,
+          "score": 0.015468596496955594
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.02,
+          "factor_lr": 0.1,
+          "score": 0.016291938964665558
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.02,
+          "factor_lr": 0.5,
+          "score": 0.05920504936107641
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.02,
+          "factor_lr": 1.0,
+          "score": 0.06600478042835474
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.05,
+          "factor_lr": 0.0001,
+          "score": 0.3402820212747125
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.05,
+          "factor_lr": 0.0005,
+          "score": 0.20832886106735612
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.05,
+          "factor_lr": 0.002,
+          "score": 0.07088872283444896
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.05,
+          "factor_lr": 0.01,
+          "score": 0.023203168691705085
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.05,
+          "factor_lr": 0.02,
+          "score": 0.017380892295881897
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.05,
+          "factor_lr": 0.05,
+          "score": 0.016324716220778
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.05,
+          "factor_lr": 0.1,
+          "score": 0.016448421730375334
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.05,
+          "factor_lr": 0.5,
+          "score": 0.05857055334814101
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.05,
+          "factor_lr": 1.0,
+          "score": 0.06529687942626576
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.1,
+          "factor_lr": 0.0001,
+          "score": 0.3401792351699745
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.1,
+          "factor_lr": 0.0005,
+          "score": 0.2065226987340591
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.1,
+          "factor_lr": 0.002,
+          "score": 0.07065118736095935
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.1,
+          "factor_lr": 0.01,
+          "score": 0.023768984819374357
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.1,
+          "factor_lr": 0.02,
+          "score": 0.01842934096930549
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.1,
+          "factor_lr": 0.05,
+          "score": 0.01698209100545177
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.1,
+          "factor_lr": 0.1,
+          "score": 0.017100317655907325
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.1,
+          "factor_lr": 0.5,
+          "score": 0.05856460978005392
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.1,
+          "factor_lr": 1.0,
+          "score": 0.06537078898852794
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.5,
+          "factor_lr": 0.0001,
+          "score": 0.3433812752547156
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.5,
+          "factor_lr": 0.0005,
+          "score": 0.21349160519376809
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.5,
+          "factor_lr": 0.002,
+          "score": 0.08023938836736813
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.5,
+          "factor_lr": 0.01,
+          "score": 0.03354380881905349
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.5,
+          "factor_lr": 0.02,
+          "score": 0.028484835502846785
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.5,
+          "factor_lr": 0.05,
+          "score": 0.028593052165686257
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.5,
+          "factor_lr": 0.1,
+          "score": 0.029151924400745575
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.5,
+          "factor_lr": 0.5,
+          "score": 0.0662224691412929
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 0.5,
+          "factor_lr": 1.0,
+          "score": 0.07197951099240324
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 1.0,
+          "factor_lr": 0.0001,
+          "score": 0.35203170290009844
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 1.0,
+          "factor_lr": 0.0005,
+          "score": 0.2252189083050729
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 1.0,
+          "factor_lr": 0.002,
+          "score": 0.09416372629089488
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 1.0,
+          "factor_lr": 0.01,
+          "score": 0.04807678013781293
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 1.0,
+          "factor_lr": 0.02,
+          "score": 0.044474294473831014
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 1.0,
+          "factor_lr": 0.05,
+          "score": 0.04343537984985031
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 1.0,
+          "factor_lr": 0.1,
+          "score": 0.04999899587387013
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 1.0,
+          "factor_lr": 0.5,
+          "score": 0.07884335176398358
+        },
+        {
+          "representation": "power_coherence",
+          "power_lr": 1.0,
+          "factor_lr": 1.0,
+          "score": 0.08463693410158157
+        }
+      ],
+      "boundaries": [],
+      "study": "block_rates"
+    },
+    "lowrank": {
+      "status": "locked_before_evaluation",
+      "selected": {
+        "lowrank": {
+          "scalar": {
+            "representation": "lowrank",
+            "power_lr": 0.0005,
+            "factor_lr": 0.0005,
+            "score": 0.05010452807699847
+          }
+        }
+      },
+      "scores": [
+        {
+          "representation": "lowrank",
+          "power_lr": 0.0001,
+          "factor_lr": 0.0001,
+          "score": 0.053637086394398154
+        },
+        {
+          "representation": "lowrank",
+          "power_lr": 0.0005,
+          "factor_lr": 0.0005,
+          "score": 0.05010452807699847
+        },
+        {
+          "representation": "lowrank",
+          "power_lr": 0.002,
+          "factor_lr": 0.002,
+          "score": 0.050865556294512414
+        },
+        {
+          "representation": "lowrank",
+          "power_lr": 0.01,
+          "factor_lr": 0.01,
+          "score": 0.05276157329272892
+        },
+        {
+          "representation": "lowrank",
+          "power_lr": 0.02,
+          "factor_lr": 0.02,
+          "score": 0.0566967256858738
+        },
+        {
+          "representation": "lowrank",
+          "power_lr": 0.05,
+          "factor_lr": 0.05,
+          "score": 0.07455461578986917
+        },
+        {
+          "representation": "lowrank",
+          "power_lr": 0.1,
+          "factor_lr": 0.1,
+          "score": 0.10998026028391902
+        },
+        {
+          "representation": "lowrank",
+          "power_lr": 0.5,
+          "factor_lr": 0.5,
+          "score": 0.26364609529911026
+        },
+        {
+          "representation": "lowrank",
+          "power_lr": 1.0,
+          "factor_lr": 1.0,
+          "score": 0.3451971451156876
+        }
+      ],
+      "boundaries": [],
+      "study": "lowrank"
+    }
+  },
+  "execution": "Fixed development-selected policies. Public packaging changes paths and metadata, not data streams, model states, objectives or update rules."
+}

@@ -1,0 +1,183 @@
+{
+  "budget": {
+    "fixed_update_summary": [
+      {
+        "optimizer": "adam",
+        "updates": 20,
+        "legacy_objective_mean": 0.057791831088252366,
+        "power_coherence_objective_mean": 0.05026095370218779,
+        "relative_objective_reduction": {
+          "mean": 0.1297425344160914,
+          "ci95": [
+            0.08457592520538323,
+            0.17490914362679957
+          ]
+        }
+      },
+      {
+        "optimizer": "adam",
+        "updates": 40,
+        "legacy_objective_mean": 0.034374287429576114,
+        "power_coherence_objective_mean": 0.02730356963002123,
+        "relative_objective_reduction": {
+          "mean": 0.20554680422073224,
+          "ci95": [
+            0.17476060124223852,
+            0.23633300719922595
+          ]
+        }
+      },
+      {
+        "optimizer": "adam",
+        "updates": 80,
+        "legacy_objective_mean": 0.025811675436367903,
+        "power_coherence_objective_mean": 0.019147640710192114,
+        "relative_objective_reduction": {
+          "mean": 0.25812424180050225,
+          "ci95": [
+            0.23430593668185853,
+            0.281942546919146
+          ]
+        }
+      },
+      {
+        "optimizer": "adam",
+        "updates": 160,
+        "legacy_objective_mean": 0.019925744161203813,
+        "power_coherence_objective_mean": 0.014672576204854218,
+        "relative_objective_reduction": {
+          "mean": 0.26295968480089704,
+          "ci95": [
+            0.23310103818924727,
+            0.2928183314125468
+          ]
+        }
+      },
+      {
+        "optimizer": "adam",
+        "updates": 320,
+        "legacy_objective_mean": 0.015100130500892798,
+        "power_coherence_objective_mean": 0.010761412772505235,
+        "relative_objective_reduction": {
+          "mean": 0.28632976729273885,
+          "ci95": [
+            0.2527098563152403,
+            0.3199496782702374
+          ]
+        }
+      },
+      {
+        "optimizer": "sgd",
+        "updates": 20,
+        "legacy_objective_mean": 0.3638522652327083,
+        "power_coherence_objective_mean": 0.3212527848275689,
+        "relative_objective_reduction": {
+          "mean": 0.11701325845758392,
+          "ci95": [
+            0.1084147689701049,
+            0.12561174794506294
+          ]
+        }
+      },
+      {
+        "optimizer": "sgd",
+        "updates": 40,
+        "legacy_objective_mean": 0.3143765194884812,
+        "power_coherence_objective_mean": 0.2437375096293787,
+        "relative_objective_reduction": {
+          "mean": 0.2247048767130107,
+          "ci95": [
+            0.21562841639587016,
+            0.23378133703015125
+          ]
+        }
+      },
+      {
+        "optimizer": "sgd",
+        "updates": 80,
+        "legacy_objective_mean": 0.2273327051952947,
+        "power_coherence_objective_mean": 0.17527830341714434,
+        "relative_objective_reduction": {
+          "mean": 0.22881886868659296,
+          "ci95": [
+            0.21349339136903728,
+            0.24414434600414864
+          ]
+        }
+      },
+      {
+        "optimizer": "sgd",
+        "updates": 160,
+        "legacy_objective_mean": 0.14566832180328976,
+        "power_coherence_objective_mean": 0.12074036596459337,
+        "relative_objective_reduction": {
+          "mean": 0.17018940440683633,
+          "ci95": [
+            0.13995466578272975,
+            0.20042414303094291
+          ]
+        }
+      },
+      {
+        "optimizer": "sgd",
+        "updates": 320,
+        "legacy_objective_mean": 0.09095218973137283,
+        "power_coherence_objective_mean": 0.08287180199598272,
+        "relative_objective_reduction": {
+          "mean": 0.08771742209667369,
+          "ci95": [
+            0.0464440119059029,
+            0.12899083228744446
+          ]
+        }
+      }
+    ],
+    "equal_wall_clock_summary": {
+      "relative_objective_reduction": {
+        "mean": 0.24606917110490034
+      }
+    }
+  },
+  "tuning": {
+    "step_size_candidates": [
+      0.001,
+      0.002,
+      0.005,
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "selected_step_size": {
+      "legacy": 0.002,
+      "power_coherence": 0.05
+    },
+    "selection_summary": {
+      "legacy": {
+        "candidate_terminal_objective_mean": {
+          "0.001": 0.02511288458481431,
+          "0.002": 0.023813787278615765,
+          "0.005": 0.030123372251788776,
+          "0.01": 0.05706334626302123,
+          "0.02": 0.06074493424966931,
+          "0.05": 0.0821797682179345,
+          "0.1": 0.1264032270345423,
+          "0.2": 0.2168654047159685
+        }
+      },
+      "power_coherence": {
+        "candidate_terminal_objective_mean": {
+          "0.001": 0.15424432098451588,
+          "0.002": 0.08720246379056738,
+          "0.005": 0.041529009066936046,
+          "0.01": 0.024199181417417195,
+          "0.02": 0.01709601607742823,
+          "0.05": 0.0154952607376294,
+          "0.1": 0.017780880702452526,
+          "0.2": 0.04932299393436147
+        }
+      }
+    }
+  }
+}

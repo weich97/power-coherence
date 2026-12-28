@@ -1,0 +1,25 @@
+{
+  "phase": "development",
+  "seed": 2053,
+  "steps": 2400,
+  "device": "cuda",
+  "protocol_sha256": "d04084f640aa8e47a8f1910eb6ac6cb6afae2c01fc666fcfc37e0153fee648b1",
+  "models": {
+    "legacy/analytic/0.0001": 43397,
+    "legacy/analytic/0.01": 43397,
+    "legacy/finite_snapshot/0.0001": 43397,
+    "legacy/finite_snapshot/0.01": 43397,
+    "power_coherence/analytic/0.0001": 43397,
+    "power_coherence/analytic/0.01": 43397,
+    "power_coherence/finite_snapshot/0.0001": 43397,
+    "power_coherence/finite_snapshot/0.01": 43397,
+    "damas_fista/analytic/0.0001": 127821,
+    "damas_fista/analytic/0.01": 127821,
+    "damas_fista/finite_snapshot/0.0001": 127821,
+    "damas_fista/finite_snapshot/0.01": 127821
+  },
+  "reused_models": [],
+  "original_checkpoint_sha256": "9887b72f9d876050a9a79926a23b6f74eeb2e2138e5b254861c11f6e64ea3095",
+  "torch": "2.12.1+cu130",
+  "cuda": "13.0"
+}

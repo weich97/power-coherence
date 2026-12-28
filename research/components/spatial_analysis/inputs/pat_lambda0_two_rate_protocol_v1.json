@@ -1,0 +1,454 @@
+{
+  "schema_version": 1,
+  "status": "frozen_before_development",
+  "experiment": "pat_lambda0_two_rate_v1",
+  "question": "At lambda=0, when Conventional and power-coherence (PC) refinement each receive their own development-selected power and factor learning rates, does PC still reach a lower CSM misfit than Conventional from the same initial covariance?",
+  "motivation": [
+    "The lambda=0 initialization study of pat_synthetic_controls_v1 selected one shared rate per parameterization: Conventional 0.002 and PC 0.05.",
+    "In the lambda=0.05 block-rate study of the same experiment Conventional selected power/factor rates (0.1, 0.002). Its power block prefers a rate fifty times its factor rate, which one shared rate cannot provide.",
+    "The v1 grid is about twice as dense near PC's one-rate optimum (neighbors 0.02 and 0.1 around 0.05) as near Conventional's (neighbors 0.0005 and 0.01 around 0.002)."
+  ],
+  "paired_source": {
+    "protocol": "evidence/pat_synthetic_controls_protocol_v1.json",
+    "output_root": "code/ai_damas_project_v2/outputs/pat_synthetic_controls_v1",
+    "study": "initialization"
+  },
+  "stream_reuse": "Seeds, trained models, development and evaluation streams, observations and the deterministic initializer are reused from the v1 initialization study on purpose. Every arm is therefore paired on identical observations, and the shared-rate arm can be checked against v1 exactly. The v1 shared-rate evaluation outcomes were known when this protocol was written. No separate-rate policy had been evaluated at lambda=0. Rate selection uses development data only.",
+  "rank": 6,
+  "updates": [
+    0,
+    20,
+    80
+  ],
+  "selection_update": 80,
+  "anchor_weight": 0.0,
+  "source_protocol_path": "evidence/projective_optimizer_budget_protocol_v2.json",
+  "trained_evaluation_manifest": "evidence/projective_rank6_trained_state_cache_manifest.json",
+  "development_model_root": "code/ai_damas_project_v2/outputs/pat_development_models_v1",
+  "development_seeds": [
+    7,
+    11,
+    13
+  ],
+  "evaluation_seeds": [
+    17,
+    23,
+    41,
+    59,
+    83,
+    101,
+    131,
+    167
+  ],
+  "development_stream": {
+    "name": "pat_development_circular",
+    "geometry": "circular",
+    "eval_seed_shift": 9410000,
+    "eval_per_case": 4
+  },
+  "evaluation_streams": [
+    {
+      "name": "pat_evaluation_circular",
+      "geometry": "circular",
+      "eval_seed_shift": 9420000,
+      "eval_per_case": 16
+    },
+    {
+      "name": "pat_evaluation_spiral",
+      "geometry": "spiral",
+      "eval_seed_shift": 9430000,
+      "eval_per_case": 16
+    }
+  ],
+  "source_families": [
+    "point",
+    "line",
+    "arc",
+    "coherent_line",
+    "coherent_arc",
+    "turbine_blade"
+  ],
+  "origins": [
+    "legacy_trained",
+    "power_coherence_trained",
+    "deterministic"
+  ],
+  "origin_weights": {
+    "legacy_trained": 0.25,
+    "power_coherence_trained": 0.25,
+    "deterministic": 0.5
+  },
+  "deterministic_initialization": {
+    "rank": 6,
+    "coherent_share": 0.3,
+    "relative_power_floor": 0.0001
+  },
+  "same_s0_tolerance": 5e-06,
+  "learning_rate_grid": [
+    0.0001,
+    0.0002,
+    0.0005,
+    0.001,
+    0.002,
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    0.5,
+    1.0
+  ],
+  "grid_rule": "Log-uniform 1-2-5 series over four decades. Adjacent ratios are 2 or 2.5 everywhere. It contains every v1 grid point. One Cartesian power_lr x factor_lr grid serves both parameterizations and all origins.",
+  "policies": {
+    "scalar": "One shared rate per parameterization: the best diagonal cell (power_lr equal to factor_lr).",
+    "two_block": "Separate power and factor rates per parameterization: the best cell of the full Cartesian grid.",
+    "scalar_v1_lock": "Evaluation-only replay of the v1 initialization lock (Conventional 0.002, PC 0.05). It must reproduce the v1 evaluation rows. It is not a selected policy."
+  },
+  "selection": {
+    "metric": "80-update common objective. At lambda=0 it equals the trace-normalized CSM misfit.",
+    "aggregation": "Mean observations within family, mean six families, weight origins deterministic 1/2 and each CNN origin 1/4, then mean three development seeds. Identical to the v1 initialization rule. No evaluation data contribute.",
+    "tie_rule": "Exact score ties choose the lexicographically smaller (power_lr, factor_lr).",
+    "nonfinite_rule": "Retain failed cells with their reason. A cell that fails in any required seed, family or origin is ineligible and is never scored on a subset. Stop if no finite complete cell remains.",
+    "boundary_rule": "A selection is on the boundary if either of its rates equals the smallest or largest grid value. Then extend the grid on each side that was hit by the next value of that side's declared sequence, for both parameterizations and both rate coordinates, run development only for the new Cartesian cells, and reselect on the enlarged grid. Repeat while any selection is on an extendable boundary. Extensions are triggered only by this rule, never by outcomes.",
+    "extensions": {
+      "upper": [
+        2.0,
+        5.0,
+        10.0,
+        20.0
+      ],
+      "lower": [
+        5e-05,
+        2e-05,
+        1e-05,
+        5e-06
+      ]
+    },
+    "exhausted_rule": "If a side's sequence is exhausted while a selection still sits on that side's endpoint, lock the selection as boundary_limited_locked, open evaluation, and report the flag with every result.",
+    "descriptive_only": "The selection restricted to the nine v1 grid values is recorded for comparison. It is never evaluated or used."
+  },
+  "equivalence_checks": {
+    "development": "Every diagonal cell whose rate is on the v1 grid must reproduce the v1 initialization development metrics exactly for each seed, family, origin and parameterization, with identical observation hashes, same-S0 checks and direct-CNN metrics. Elapsed times are excluded.",
+    "evaluation": "The scalar_v1_lock arm must reproduce the v1 initialization evaluation metrics and saved maps exactly, with identical observation hashes, same-S0 checks and direct-CNN metrics.",
+    "failure": "Exact equality is expected on the same workstation, library build and single-thread CPU. If any difference appears, stop before selection or aggregation and report the largest difference."
+  },
+  "endpoints": {
+    "primary": "For each origin separately: PC two_block versus Conventional two_block, within-seed relative CSM-misfit reduction at 80 updates, pooled over both geometries and six families. Eight paired seeds, Student-t 95% interval and exact two-sided sign-flip p.",
+    "reading": "PC is lower when the interval lies above zero. Conventional is lower when it lies below zero. Otherwise the contrast is inconclusive. Each origin is read separately and origins are never pooled.",
+    "secondary": [
+      "The same contrast at 20 updates.",
+      "PC scalar versus Conventional scalar on the 1-2-5 grid, and the same contrast for the scalar_v1_lock replay.",
+      "Cross-policy contrasts: PC scalar versus Conventional two_block, and PC two_block versus Conventional scalar.",
+      "two_block versus scalar within each parameterization.",
+      "Spatial metrics shape_l1, fp_m20, recall_m20 and iou_m20 for the same contrasts.",
+      "Per-geometry and per-family breakdowns, descriptive only."
+    ]
+  },
+  "metrics": [
+    "objective",
+    "csm_error",
+    "anchor_divergence",
+    "weighted_anchor",
+    "shape_l1",
+    "fp_m20",
+    "recall_m20",
+    "iou_m20"
+  ],
+  "adam": {
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "epsilon": 1e-08,
+    "complex_second_moment": "Shared real and imaginary magnitude-squared moment, unchanged from the frozen paired refiner"
+  },
+  "execution": {
+    "device": "cpu",
+    "threads_per_process": 1,
+    "host": "The local workstation that produced pat_synthetic_controls_v1.",
+    "sharding": "Development shards are (round, seed, origin, family). Evaluation shards are (seed, origin). Shard boundaries and launch order do not enter any computation; the equivalence checks test this."
+  },
+  "statistics": "Eight paired evaluation seeds are the units. Equal observations, families and geometries within each seed. Relative improvements are computed within seed before averaging. Positive values favor the candidate. Two-sided exact sign-flip p-values are descriptive and unadjusted.",
+  "timing": "Parallel wall times are diagnostics only. No runtime claim is authorized.",
+  "output_root": "code/ai_damas_project_v2/outputs/pat_lambda0_two_rate_v1",
+  "prohibited": [
+    "Changing historical protocols or outputs",
+    "Tuning on evaluation seeds or outcomes",
+    "Changing the grid, weights, extension sequences or endpoints after freezing",
+    "Using family labels or truth maps in inference or selection",
+    "Dropping failed or unfavorable cells",
+    "Reporting only favorable contrasts",
+    "Claiming global optimality from the finite grid"
+  ],
+  "frozen_at": "2026-09-23T04:10:59.303703+00:00",
+  "bindings": [
+    {
+      "path": "evidence/pat_lambda0_two_rate_candidate_v1.json",
+      "sha256": "1a74a495f0ed71981b159b87c13ff48eb99b5652340e874656163fdfcd7a3d2e"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/run_pat_lambda0_two_rate.py",
+      "sha256": "efdd5ef4bb8c80a82776a396f3b506d42de3dd3a032aeaf0e040fe9b0f819492"
+    },
+    {
+      "path": "evidence/pat_synthetic_controls_protocol_v1.json",
+      "sha256": "7a06debdcf9dd42ae7253994aed2f20c28fd216ac84177205c66b027333d1432"
+    },
+    {
+      "path": "evidence/projective_optimizer_budget_protocol_v2.json",
+      "sha256": "8c002ebb921d749ae2d8d31c93d2ed751b6e6d570b217836a763389b6d5be31e"
+    },
+    {
+      "path": "evidence/projective_rank6_trained_state_cache_manifest.json",
+      "sha256": "884c02ba27d18688729735f795c058e401b351147561cb2422fcec63144a5c0e"
+    },
+    {
+      "path": "evidence/pat_synthetic_controls_candidate_v1.json",
+      "sha256": "a2509a386998144c9faf02f2dd948143b8aff7279153418f715426ff52703f9a"
+    },
+    {
+      "path": "code/ai_damas_project_v2/outputs/pat_development_models_v1/seed_7/receipt.json",
+      "sha256": "e5caef2f95edc5b5216521a2c239875a999031e922b6426b1cdf66c6ae7c2c5c"
+    },
+    {
+      "path": "code/ai_damas_project_v2/outputs/pat_development_models_v1/seed_11/receipt.json",
+      "sha256": "bf01d8cc00ee8bf9f46ae3c34ab4e03f872abb478bd6b9a001506980ba1b0a39"
+    },
+    {
+      "path": "code/ai_damas_project_v2/outputs/pat_development_models_v1/seed_13/receipt.json",
+      "sha256": "3e8d0797bbe9e7cbd79c35329eaa5237416d41cf93a17b26c80503ad48dc395e"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/run_projective_optimizer_budget_control.py",
+      "sha256": "0f3ab201a023d0f631d6bf418dfee2a8a69dbe9bcac0091c5e0a1be27e1a506b"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/aggregate_projective_optimizer_budget_control.py",
+      "sha256": "03924c25de075c77d6c2616cfcd4bddcd82316a41d76d71926ab1aed06a5ec77"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/render_projective_optimizer_budget_control.py",
+      "sha256": "12b98a0e8573e39b5d74770c44dacabd60d1d11d8513a6d3d4cc166ecd3a32ef"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/run_projective_parameterization_control.py",
+      "sha256": "30d8f139da0c9f986d3bf581e4da05422c7fd9e5a1990056593313d388ffee42"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/projective_covariance_control.py",
+      "sha256": "e8d9b510675f6531b13df2ca65b63230b50c0efefe28771a18b360a8f3cb3b42"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/run_power_coherence_smoke.py",
+      "sha256": "3f396a0355273098e5a4d23ef6f17820286d8c395d877bcbf31a0515bc37f6a3"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/train_submission_synthetic_benchmark.py",
+      "sha256": "e7619d05c3b10b891d97f3effad3121664c9c88bc584a520bf1a305f8873ad23"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/power_coherence.py",
+      "sha256": "8035586b9389490df28cf1d9be1db33c7f6edd07526cd9bbcfb971cd84d93776"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/refiner_aware.py",
+      "sha256": "846b3c4f7935c1d6a6542d65a21c34e23958bf4c0f1aadef68de4abc307323f7"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/geometry.py",
+      "sha256": "5f334ed1aec8fdf4073c1e37d9d41bc37b4153aa089c8155e5a9b9260e4ddee3"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/training.py",
+      "sha256": "62b3a50182d6b70e47f5bc9b365f35290bfe45891552e4df289f9ef4f6848b2f"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/forward.py",
+      "sha256": "cac15621a3ae2ef3f94696c1ff7b04d91b00ee6609c4a196aeecd5ad3cd6c3b9"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/sources.py",
+      "sha256": "b4379e01595bbbc08adfaa14605c30ab5ceefbb39fe499370585e8e33fcd81c9"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/unrolled.py",
+      "sha256": "371a309a116094498a15cbf33bf4b6c337653c4248a7bf54c37ea97aa9deef0f"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/measured_csm_fit.py",
+      "sha256": "2c78fd15f578ad87fc5d071a83fdfb3187b1358a8397bedbf1bcc3f11e142713"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/run_pat_synthetic_controls.py",
+      "sha256": "7d71e109a090af412ab598aef404632a400800afe973c6ec3e70713e4e5f921f"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/run_projective_operator_swap_control.py",
+      "sha256": "4ae0f34b3f19e9686a3a2758acf6f3afae74b50c04a6c5b61202676768acd774"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/pat_refinement_controls.py",
+      "sha256": "b2e35108152fa6df3e2eb2d82e62e652f3d10786bc5c40dc5c5e97c007fcfb4e"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/run_pat_synthetic_evaluation.py",
+      "sha256": "4c93a246cc513a827988c538ead585b26dc733d03b1de04a9845a4ebf026c4b3"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/aggregate_pat_synthetic_controls.py",
+      "sha256": "2bb59962532c1bc8763a5fd5d1487f633d061819cbb3204e74bc76f4570b6cb3"
+    },
+    {
+      "path": "code/ai_damas_project_v2/outputs/pat_synthetic_controls_v1/initialization_lock.json",
+      "sha256": "03ad4a6034c81c851eb0e74cc760340d7d0e1e8bfb3eb29f6cd17d10c3865273"
+    },
+    {
+      "path": "code/ai_damas_project_v2/outputs/pat_synthetic_controls_v1/evaluation_manifest.json",
+      "sha256": "2ebffe6967f67e0c7a22c06a094270d14808c26ece5894234276397cf64d0049"
+    },
+    {
+      "path": "code/ai_damas_project_v2/outputs/pat_synthetic_controls_v1/development/initialization/seed_7/result.json",
+      "sha256": "0804079f591a5b376e6a944cf0ae4adc8f347baaaa018b4e9d387c0fb58ffd8f"
+    },
+    {
+      "path": "code/ai_damas_project_v2/outputs/pat_synthetic_controls_v1/development/initialization/seed_11/result.json",
+      "sha256": "32495e38d79ff1537e286715048253a60fec158272fca9c27fc5fa2279bb2446"
+    },
+    {
+      "path": "code/ai_damas_project_v2/outputs/pat_synthetic_controls_v1/development/initialization/seed_13/result.json",
+      "sha256": "ed618c1b3237040988ad5084c7de7a5ea5951f642758cbb3a6f9b830b51e35d3"
+    },
+    {
+      "path": "code/ai_damas_project_v2/outputs/pat_synthetic_controls_v1/evaluation/initialization/seed_17/result.json",
+      "sha256": "42c946481f461c6f7601548dbd3b0fa1744154ac504e75f9a5c275833fcda776"
+    },
+    {
+      "path": "code/ai_damas_project_v2/outputs/pat_synthetic_controls_v1/evaluation/initialization/seed_17/maps.npz",
+      "sha256": "3874f0dc83891d6d3d15497805f2e54646e7c1e5d33417b0b60dda7dcb05232b"
+    },
+    {
+      "path": "code/ai_damas_project_v2/outputs/pat_synthetic_controls_v1/evaluation/initialization/seed_23/result.json",
+      "sha256": "89fbdc62c9ae0ddb7712d2ab74a3a785d7b26d58a4b9f4b2a67fb9d01cac98c3"
+    },
+    {
+      "path": "code/ai_damas_project_v2/outputs/pat_synthetic_controls_v1/evaluation/initialization/seed_23/maps.npz",
+      "sha256": "8e288f82351e8ddaae3775116d2968f7394cd1c16b553ea414c8454fbdba8570"
+    },
+    {
+      "path": "code/ai_damas_project_v2/outputs/pat_synthetic_controls_v1/evaluation/initialization/seed_41/result.json",
+      "sha256": "e7083d4391bb02eb67040af47cd6ab387137839a70fae6adf852f0a424c779fe"
+    },
+    {
+      "path": "code/ai_damas_project_v2/outputs/pat_synthetic_controls_v1/evaluation/initialization/seed_41/maps.npz",
+      "sha256": "01651d02f9aa0280c001380c9cedc0e5885926fc28763bd405e328fafd13dc56"
+    },
+    {
+      "path": "code/ai_damas_project_v2/outputs/pat_synthetic_controls_v1/evaluation/initialization/seed_59/result.json",
+      "sha256": "f0a4e75a6bce02cdd2dfeb828836cb09a139f91668f32b496c5f8976acf41b38"
+    },
+    {
+      "path": "code/ai_damas_project_v2/outputs/pat_synthetic_controls_v1/evaluation/initialization/seed_59/maps.npz",
+      "sha256": "c0be8c4d7c3d2bac3045a8552057bf032725c64f578d90138e2b2debc50cc947"
+    },
+    {
+      "path": "code/ai_damas_project_v2/outputs/pat_synthetic_controls_v1/evaluation/initialization/seed_83/result.json",
+      "sha256": "673296c2345c1cde74c75d671fbb5c40a888508fe0a7e447b891ab5faf221593"
+    },
+    {
+      "path": "code/ai_damas_project_v2/outputs/pat_synthetic_controls_v1/evaluation/initialization/seed_83/maps.npz",
+      "sha256": "6313263cca5fda02bc09948a1720a302599cf4b7860fe3c2f0e3f3359110eca2"
+    },
+    {
+      "path": "code/ai_damas_project_v2/outputs/pat_synthetic_controls_v1/evaluation/initialization/seed_101/result.json",
+      "sha256": "146c425e4bf165ed364e298ff8f2c02901439b645a46eceb1ad0a3ee806e16de"
+    },
+    {
+      "path": "code/ai_damas_project_v2/outputs/pat_synthetic_controls_v1/evaluation/initialization/seed_101/maps.npz",
+      "sha256": "d39fab1c11c8039c394dca8931aee879098dc43032d06dbc772c3ae3b35fba9b"
+    },
+    {
+      "path": "code/ai_damas_project_v2/outputs/pat_synthetic_controls_v1/evaluation/initialization/seed_131/result.json",
+      "sha256": "014bd6bd84165a66fc840022aae3e290b3acc4ae645c36cf8837143a88f7dbdd"
+    },
+    {
+      "path": "code/ai_damas_project_v2/outputs/pat_synthetic_controls_v1/evaluation/initialization/seed_131/maps.npz",
+      "sha256": "ce2b7852ef2a0e9b2892e0de5f83d617ca14bdeb7339fefe0395f34e268c82b8"
+    },
+    {
+      "path": "code/ai_damas_project_v2/outputs/pat_synthetic_controls_v1/evaluation/initialization/seed_167/result.json",
+      "sha256": "e676d5d9bf2c6dac6b378f3634c6aa3b401e76b2996d2db5bf36a521a52a5092"
+    },
+    {
+      "path": "code/ai_damas_project_v2/outputs/pat_synthetic_controls_v1/evaluation/initialization/seed_167/maps.npz",
+      "sha256": "222b863c0cbda537901b62c1aa73237d554c556eac0503d7d94f488e665f07b6"
+    }
+  ],
+  "caches": {
+    "17": {
+      "path": "code/ai_damas_project_v2/outputs/projective_optimizer_budget_control_v2/confirmatory/seed_17/trained_state.pt",
+      "sha256": "f0d49c514481ddcf5e483e14579bbda6cd7cd091a5c7e85e811241229c7e3f21",
+      "role": "evaluation"
+    },
+    "23": {
+      "path": "code/ai_damas_project_v2/outputs/projective_optimizer_budget_control_v2/confirmatory/seed_23/trained_state.pt",
+      "sha256": "2f10394ea19ccb41b0d78e95f9d75321bb28a9a010a859f681e05b6c6147e360",
+      "role": "evaluation"
+    },
+    "41": {
+      "path": "code/ai_damas_project_v2/outputs/projective_optimizer_budget_control_v2/confirmatory/seed_41/trained_state.pt",
+      "sha256": "f489b395f3daf16f2892bc97857dd7deff8a143a0d2351840390e8580415b512",
+      "role": "evaluation"
+    },
+    "59": {
+      "path": "code/ai_damas_project_v2/outputs/projective_optimizer_budget_control_v2/confirmatory/seed_59/trained_state.pt",
+      "sha256": "330c90159138d187b29086e9fef15d835538681f13fd6bd02ac529e7a4e4d6ce",
+      "role": "evaluation"
+    },
+    "83": {
+      "path": "code/ai_damas_project_v2/outputs/projective_optimizer_budget_control_v2/confirmatory/seed_83/trained_state.pt",
+      "sha256": "4757fb344d20da12448c5daf670e7f111aabae4ad85dc6c385ad359950d6d149",
+      "role": "evaluation"
+    },
+    "101": {
+      "path": "code/ai_damas_project_v2/outputs/projective_optimizer_budget_control_v2/confirmatory/seed_101/trained_state.pt",
+      "sha256": "ebf90e2284616258216d2be5f3916d424619a54d6020fdc8209525d84f1e9e63",
+      "role": "evaluation"
+    },
+    "131": {
+      "path": "code/ai_damas_project_v2/outputs/projective_optimizer_budget_control_v2/confirmatory/seed_131/trained_state.pt",
+      "sha256": "f7cf15712a8d9a1378b8911700b076510619bf9b2562aa42ea8b8df64e168a1d",
+      "role": "evaluation"
+    },
+    "167": {
+      "path": "code/ai_damas_project_v2/outputs/projective_optimizer_budget_control_v2/confirmatory/seed_167/trained_state.pt",
+      "sha256": "3be4da31c9249e357bdcacbb3c07b6c43a0c878fb90770bbdacf398548947dff",
+      "role": "evaluation"
+    },
+    "7": {
+      "path": "code/ai_damas_project_v2/outputs/pat_development_models_v1/seed_7/trained_state.pt",
+      "sha256": "242935ee4cd7b2b0e65013514408d2c2caa6e19ef9244101261ce0af07c57340",
+      "role": "development"
+    },
+    "11": {
+      "path": "code/ai_damas_project_v2/outputs/pat_development_models_v1/seed_11/trained_state.pt",
+      "sha256": "aaf4c754985e0d20bcde3d7b7da13023bf5de734eccec1c943ee127ec3b4e840",
+      "role": "development"
+    },
+    "13": {
+      "path": "code/ai_damas_project_v2/outputs/pat_development_models_v1/seed_13/trained_state.pt",
+      "sha256": "7499697625cef066502a25ded4632f9abd91454fba457b847fbfbd780582acfe",
+      "role": "development"
+    }
+  },
+  "source_protocol_sha256": "8c002ebb921d749ae2d8d31c93d2ed751b6e6d570b217836a763389b6d5be31e",
+  "paired_source_protocol_sha256": "7a06debdcf9dd42ae7253994aed2f20c28fd216ac84177205c66b027333d1432",
+  "scalar_v1_lock": {
+    "legacy": [
+      0.002,
+      0.002
+    ],
+    "power_coherence": [
+      0.05,
+      0.05
+    ]
+  }
+}

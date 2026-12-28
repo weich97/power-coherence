@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "experiment": "projective_operator_swap_control_v1",
+  "status": "frozen_before_development",
+  "paper_evidence_eligible": false,
+  "created_at": "2026-09-05T14:38:11Z",
+  "objective": "Determine whether the finite-budget advantage of power--coherence coordinates over conventional diagonal-plus-low-rank coordinates depends on the acoustic steering structure, by repeating the same-S0, rank-six, 80-update Adam comparison on the same scan grid and source families under two non-acoustic linear operators from a deterministic, label-free origin.",
+  "scientific_scope": "The control tests operator dependence of the finite-step trajectory effect only. It uses no learned initializer, so it is not a replication of the learned-origin comparison; a favorable result shows that the coordinate effect is not specific to acoustic steering or to learned origins, and an unfavorable result bounds the claim to the acoustic setting. Rank six, Adam, and 80 updates delimit the claim.",
+  "source_family_oracle_used": false,
+  "learned_initializer_used": false,
+  "source_families": [
+    "point",
+    "line",
+    "arc",
+    "coherent_line",
+    "coherent_arc",
+    "turbine_blade"
+  ],
+  "geometry_config": {
+    "grid_nx": 21,
+    "grid_ny": 17,
+    "scan_width": 1.2,
+    "scan_height": 0.9,
+    "scan_distance": 1.4,
+    "n_mics": 32,
+    "array_radius": 0.45,
+    "speed_of_sound": 343.0,
+    "noise_min": 1e-05,
+    "noise_max": 0.002
+  },
+  "operators": [
+    {
+      "name": "gaussian",
+      "rows": 32,
+      "description": "i.i.d. circular complex Gaussian entries with variance 1/rows; a generic compressed-sensing operator on the grid"
+    },
+    {
+      "name": "fourier",
+      "rows": 32,
+      "description": "random Fourier sampling: rows exp(-2*pi*i*u_m.x_n)/sqrt(rows) with baselines u_m drawn uniformly in the disk of radius 1/(2*pitch); an aperture-synthesis operator"
+    }
+  ],
+  "operator_seed_rule": "one operator per stream and seed from numpy PCG64(seed + eval_seed_shift + 7919 * operator_index)",
+  "observation_rule": "sources drawn by the benchmark family sampler with PCG64(seed + eval_seed_shift + 1009 * family_index); noise power log-uniform in [noise_min, noise_max]; C = H S H* + noise I; no microphone stress",
+  "origin": {
+    "name": "beamform_then_factor",
+    "rank": 6,
+    "coherent_share": 0.3,
+    "relative_power_floor": 0.0001,
+    "definition": "B = H* C H per observation; q = normalized max(diag(B).real, floor * max); L = top-six eigenvectors of B scaled by their eigenvalues so that the coherent block carries coherent_share of the unit-trace covariance; the conventional chart (q, L) is mapped exactly into power--coherence coordinates; the anchor target is diag(S0)/trace(S0)"
+  },
+  "anchor_weights": [
+    0.0,
+    0.05
+  ],
+  "anchor_weight_keys": [
+    "0",
+    "0.05"
+  ],
+  "comparison_contract": {
+    "representations": [
+      "legacy",
+      "power_coherence"
+    ],
+    "optimizer": "adam",
+    "updates": 80,
+    "rank": 6,
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "adam_epsilon": 1e-08,
+    "invariant_anchor_weight": 0.05,
+    "projective_gauge": "trace(S)=1",
+    "anchor_target": "diag(S0)/trace(S0)",
+    "objective": "best_scaled_relative_CSM_error(C,HSH*) + lambda*D(diag(S)/trace(S),diag(S0)/trace(S0))",
+    "same_s0_rule": "Within every operator, source-family, observation, and anchor-weight cell, map one trace-normalized S0 exactly into both coordinate systems; the anchor target is computed once per observation and shared by both anchor weights."
+  },
+  "development": {
+    "seeds": [
+      7,
+      11,
+      13
+    ],
+    "streams": [
+      {
+        "name": "operator_swap_development_gaussian",
+        "operator": "gaussian",
+        "eval_seed_shift": 5100000,
+        "eval_per_case": 4
+      },
+      {
+        "name": "operator_swap_development_fourier",
+        "operator": "fourier",
+        "eval_seed_shift": 5110000,
+        "eval_per_case": 4
+      }
+    ],
+    "step_size_candidates": [
+      0.0001,
+      0.0002,
+      0.0005,
+      0.001,
+      0.002,
+      0.005,
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.5,
+      1.0
+    ],
+    "selection_update": 80,
+    "selection_rule": "For each operator, anchor weight, and representation, select the candidate with the lowest mean 80-update objective averaged equally over the three development seeds and all six source families; break an exact tie toward the smaller step size.",
+    "boundary_rule": "A selection on either end of the grid invalidates the lock; the grid is then extended once in that direction, all development jobs are rerun, and no confirmatory result may be read before a lock exists."
+  },
+  "confirmatory_seeds": [
+    17,
+    23,
+    41,
+    59,
+    83,
+    101,
+    131,
+    167
+  ],
+  "confirmatory_streams": [
+    {
+      "name": "operator_swap_confirmatory_gaussian",
+      "operator": "gaussian",
+      "eval_seed_shift": 5200000,
+      "eval_per_case": 8
+    },
+    {
+      "name": "operator_swap_confirmatory_fourier",
+      "operator": "fourier",
+      "eval_seed_shift": 5210000,
+      "eval_per_case": 8
+    }
+  ],
+  "freshness_contract": {
+    "registry_scan": "at validation time, every evidence/*.json file not belonging to this experiment is scanned for eval_seed_shift, train_seed_shift, and training_seed_shift values; none may equal a development or confirmatory shift of this protocol",
+    "rule": "All four stream shifts are new; no previously exposed acoustic stream is reused, and the operators are drawn fresh per seed."
+  },
+  "same_s0_tolerances": {
+    "covariance": 5e-06,
+    "anchor": 5e-06,
+    "csm": 5e-06,
+    "objective": 5e-06
+  },
+  "reporting_contract": {
+    "primary_endpoint": "terminal_common_objective_at_lambda_0.05_per_operator",
+    "primary_estimand": "For each operator, anchor weight, and confirmatory seed, average the terminal objective equally over the six source families, then compute (legacy-power_coherence)/legacy; report the eight seed-wise values, their mean, a two-sided 95% Student-t interval, wins, and the exact two-sided sign-flip p value.",
+    "secondary_endpoints": [
+      "terminal CSM term",
+      "terminal shape-L1",
+      "terminal FP-pix at -20 dB",
+      "the lambda = 0 cell"
+    ],
+    "comparison_with_acoustic_results": "descriptive only; origins, operators, and streams differ from the published acoustic comparison"
+  },
+  "prohibited_actions": [
+    "using source-family labels as model inputs or in the origin",
+    "starting paired coordinate arms from different physical covariances or anchor targets",
+    "changing rank, update count, optimizer, observations, operators, or origins between anchor weights",
+    "selecting step sizes with confirmatory seeds or after reading any confirmatory result",
+    "dropping non-finite runs, seeds, families, operators, or anchor weights",
+    "pooling with the acoustic results"
+  ],
+  "torch_num_threads": 1,
+  "output_contract": {
+    "root": "code/ai_damas_project_v2/outputs/projective_operator_swap_control_v1",
+    "development_lock": "evidence/projective_operator_swap_development_lock.json",
+    "strict_compact": "evidence/projective_operator_swap_control_compact.json",
+    "rendered_tables": [
+      "paper/tables/projective_operator_swap_control.tex",
+      "arxiv_report/tables/projective_operator_swap_control.tex"
+    ]
+  },
+  "estimated_resources": {
+    "development": "three one-thread CPU processes; each evaluates two operators x two anchor weights x thirteen step sizes x two coordinates on four-observation streams",
+    "confirmation": "eight one-thread CPU processes; each evaluates two operators x two anchor weights x two coordinates on eight-observation streams with per-update records",
+    "concurrency_rule": "no more than four concurrent processes of this study; verify memory headroom before adding more"
+  },
+  "implementation_files": [
+    {
+      "path": "code/ai_damas_project_v2/scripts/run_projective_operator_swap_control.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "4ae0f34b3f19e9686a3a2758acf6f3afae74b50c04a6c5b61202676768acd774"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/lock_projective_operator_swap_development.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "b401bcfc705b6b19ed56ca5444e7ec629413082c44ec1ca60a5aa60c1eca1044"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/aggregate_projective_operator_swap_control.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "72d583a875cc87a031e621ba635dff72ab664eab8fcfba6ac34abdc2e7534031"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/run_projective_anchor_weight_sweep.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "9df72ca4313403161317901c0ebddc28a21d4766f524dcceac390ae538fe3f50"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/run_projective_parameterization_control.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "30d8f139da0c9f986d3bf581e4da05422c7fd9e5a1990056593313d388ffee42"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/run_power_coherence_smoke.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "3f396a0355273098e5a4d23ef6f17820286d8c395d877bcbf31a0515bc37f6a3"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/train_submission_synthetic_benchmark.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "9949b6fe577c78db6b01162b622d988c8e31f16db419a8b978b984969caca4bf"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/projective_covariance_control.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "e8d9b510675f6531b13df2ca65b63230b50c0efefe28771a18b360a8f3cb3b42"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/power_coherence.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "8035586b9389490df28cf1d9be1db33c7f6edd07526cd9bbcfb971cd84d93776"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/forward.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "a7157b365e90ec5c2c90cae59222820aae592c1d57c5f69d0ee1ad19ca4aa27e"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/sources.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "4f6d2cd4085618f2cb82d7f4ee95d24c31dfc77b1216bfb835e77d59c7218b40"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/geometry.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "759d0ff1d0e1d23d9210ad4115d7664c70a7e8de42248d103232832630788c75"
+    }
+  ],
+  "formal_execution_authorized": true,
+  "reviewed_candidate": {
+    "path": "evidence/projective_operator_swap_control_protocol_candidate.json",
+    "sha256": "edb19b54d1a16bfd53d1e82fb80279cdc8babdd215930b4adda6605d1abec76f",
+    "bytes": 8019,
+    "allowed_changed_fields": [
+      "status",
+      "formal_execution_authorized",
+      "reviewed_candidate",
+      "implementation_files",
+      "results_absent_at_freeze"
+    ]
+  },
+  "results_absent_at_freeze": {
+    "checked_path": "code/ai_damas_project_v2/outputs/projective_operator_swap_control_v1",
+    "path_existed": false,
+    "development_lock_existed": false,
+    "strict_compact_existed": false
+  }
+}

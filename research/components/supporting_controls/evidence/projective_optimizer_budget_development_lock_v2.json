@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "status": "locked_before_confirmatory_results",
+  "paper_evidence_eligible": false,
+  "protocol_sha256": "8c002ebb921d749ae2d8d31c93d2ed751b6e6d570b217836a763389b6d5be31e",
+  "selection_rule": "For each representation, select the candidate with the lowest mean 80-update common objective averaged equally over all three development seeds, both initializer origins, and all six source families; break an exact tie toward the smaller rate.",
+  "selection_update": 80,
+  "tuning_seeds": [
+    7,
+    11,
+    13
+  ],
+  "sgd_step_size_candidates": [
+    0.0001,
+    0.0003,
+    0.001,
+    0.003,
+    0.01,
+    0.03,
+    0.1,
+    0.3,
+    1.0,
+    3.0,
+    10.0,
+    30.0,
+    100.0
+  ],
+  "selected_sgd_step_size": {
+    "legacy": 0.01,
+    "power_coherence": 3.0
+  },
+  "selection_summary": {
+    "legacy": {
+      "candidate_terminal_objective_mean": {
+        "0.0001": 0.3731055236938927,
+        "0.0003": 0.3610778142594629,
+        "0.001": 0.2974369467960464,
+        "0.003": 0.14879812941783005,
+        "0.01": 0.07384847161463565,
+        "0.03": 0.07773213083338407,
+        "0.1": 0.1476861404048072,
+        "0.3": 0.15269973791307873,
+        "1": 0.14482305550740826,
+        "3": 0.13530283028052914,
+        "10": 0.13392311934795645,
+        "30": 0.15919780834681457,
+        "100": 0.36346518538064426
+      },
+      "selected": 0.01,
+      "observation_count_per_candidate": 36
+    },
+    "power_coherence": {
+      "candidate_terminal_objective_mean": {
+        "0.0001": 0.3785950474234091,
+        "0.0003": 0.3785123858186934,
+        "0.001": 0.37822362863355213,
+        "0.003": 0.37740142374402946,
+        "0.01": 0.37454709389971363,
+        "0.03": 0.3663941604188747,
+        "0.1": 0.33350638176004094,
+        "0.3": 0.22256513943688738,
+        "1": 0.11898419188542499,
+        "3": 0.08116843111606108,
+        "10": 0.09174178814929393,
+        "30": 0.14727297073437107,
+        "100": 0.1744175191140837
+      },
+      "selected": 3.0,
+      "observation_count_per_candidate": 36
+    }
+  },
+  "input_results": [
+    {
+      "seed": 7,
+      "sha256": "8e6269791c402daa256cc1b13b71655c683efb64222b967b1c7ceddc62a60661",
+      "bytes": 379339
+    },
+    {
+      "seed": 11,
+      "sha256": "d803f4c3fc497c7b773a103c4bd800092eaae64dda8906b1b88a3b15818b7fae",
+      "bytes": 379421
+    },
+    {
+      "seed": 13,
+      "sha256": "7f880347af201c1acf5b659b0299abab848b0b2380862f1d862899334eaf72ce",
+      "bytes": 379336
+    }
+  ],
+  "confirmatory_results_absent_when_locked": true
+}

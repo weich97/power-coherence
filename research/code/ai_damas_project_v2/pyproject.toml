@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=80", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "synthetic-covariance-coordinate-benchmark"
+version = "1.0.0"
+description = "Synthetic acoustic benchmark for finite-budget covariance optimization"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "numpy>=2.4,<2.5",
+  "torch>=2.12,<2.13",
+  "matplotlib>=3.11,<3.12",
+  "Pillow>=12.3,<13",
+  "scipy>=1.18,<1.19",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=9.1,<10"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["aero_loc_ml*"]

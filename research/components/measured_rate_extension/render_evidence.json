@@ -1,0 +1,823 @@
+{
+  "status": "verified_render",
+  "protocols": {
+    "full_protocol": "7fea52d9b22b3f322c4b33636ae111caf9cc93837859bd1f529a47e8b7a36159",
+    "full_compact": "0422cceeadc14b5df99883f4d3d7f8e443edb8a367911a70f85bfb6e9c263ef3",
+    "csm_only_protocol": "636c19f792e4f6476685b5db6ec416ecb06e33933aa19a0e84fa7a78de161f19",
+    "csm_only_compact": "a71ae15da2d55dcdc941e452fad2c1a888f3874d3734f451bad968da889136b7",
+    "development_lock": "3e5f55714cacf74930f41a7ea158c4fb38c2092d856f74cbb66131f3dd0445d1",
+    "scope": "Finite 14-rate full-objective extension and unchanged 10-rate CSM-only panel. Descriptive evaluation on previously exposed rows."
+  },
+  "selected": [
+    {
+      "epsilon": 0.001,
+      "objective": "csm_only",
+      "representation": "legacy",
+      "learning_rate": 0.01,
+      "score": 0.01967028129351257,
+      "grid_boundary": false
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "csm_only",
+      "representation": "power_coherence",
+      "learning_rate": 0.2,
+      "score": 0.030733180600665717,
+      "grid_boundary": false
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "csm_only",
+      "representation": "legacy",
+      "learning_rate": 0.005,
+      "score": 0.019441985907322483,
+      "grid_boundary": false
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "csm_only",
+      "representation": "power_coherence",
+      "learning_rate": 0.2,
+      "score": 0.028081242491670034,
+      "grid_boundary": false
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "csm_only",
+      "representation": "legacy",
+      "learning_rate": 0.002,
+      "score": 0.019991730750567347,
+      "grid_boundary": false
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "csm_only",
+      "representation": "power_coherence",
+      "learning_rate": 0.1,
+      "score": 0.025901261367177388,
+      "grid_boundary": false
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "csm_only",
+      "representation": "legacy",
+      "learning_rate": 0.002,
+      "score": 0.019643763041434184,
+      "grid_boundary": false
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "csm_only",
+      "representation": "power_coherence",
+      "learning_rate": 0.05,
+      "score": 0.025689045543450924,
+      "grid_boundary": false
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "csm_only",
+      "representation": "legacy",
+      "learning_rate": 0.001,
+      "score": 0.019706037223712666,
+      "grid_boundary": false
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "csm_only",
+      "representation": "power_coherence",
+      "learning_rate": 0.05,
+      "score": 0.025478783568056922,
+      "grid_boundary": false
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.05,
+      "score": 0.523230228425756,
+      "grid_boundary": false
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.5,
+      "score": 0.24528203910942803,
+      "grid_boundary": false
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.05,
+      "score": 0.5204510816325575,
+      "grid_boundary": false
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.5,
+      "score": 0.24412567218986608,
+      "grid_boundary": false
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.02,
+      "score": 0.5203183328701277,
+      "grid_boundary": false
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.5,
+      "score": 0.24842499724805017,
+      "grid_boundary": false
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.01,
+      "score": 0.5307875837141511,
+      "grid_boundary": false
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.5,
+      "score": 0.25091232523574664,
+      "grid_boundary": false
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.01,
+      "score": 0.5408127852163072,
+      "grid_boundary": false
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.5,
+      "score": 0.2540704088738072,
+      "grid_boundary": false
+    }
+  ],
+  "reductions": [
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "updates": 20,
+      "reduction_percent": 37.209262942808635
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "updates": 20,
+      "reduction_percent": 45.91832294232905
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "updates": 20,
+      "reduction_percent": 44.226357913100486
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "updates": 20,
+      "reduction_percent": 41.360794294014205
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "updates": 20,
+      "reduction_percent": 41.72485142143389
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "csm_only",
+      "updates": 20,
+      "reduction_percent": -63.83822597586824
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "csm_only",
+      "updates": 20,
+      "reduction_percent": -20.76533666388459
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "csm_only",
+      "updates": 20,
+      "reduction_percent": -9.016398770396762
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "csm_only",
+      "updates": 20,
+      "reduction_percent": -78.27480168041586
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "csm_only",
+      "updates": 20,
+      "reduction_percent": -21.925564642134663
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "updates": 80,
+      "reduction_percent": 52.88029994334176
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "updates": 80,
+      "reduction_percent": 52.5555844042466
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "updates": 80,
+      "reduction_percent": 52.14697749436008
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "updates": 80,
+      "reduction_percent": 52.66607744147074
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "updates": 80,
+      "reduction_percent": 53.18193797403966
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "csm_only",
+      "updates": 80,
+      "reduction_percent": -116.02712101683693
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "csm_only",
+      "updates": 80,
+      "reduction_percent": -87.40016901371614
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "csm_only",
+      "updates": 80,
+      "reduction_percent": -46.625677114300444
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "csm_only",
+      "updates": 80,
+      "reduction_percent": -60.58300666941853
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "csm_only",
+      "updates": 80,
+      "reduction_percent": -44.9006129895528
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "updates": 320,
+      "reduction_percent": 52.21630897354043
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "updates": 320,
+      "reduction_percent": 49.3940853661517
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "updates": 320,
+      "reduction_percent": 51.514256108319394
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "updates": 320,
+      "reduction_percent": 50.26895732129311
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "updates": 320,
+      "reduction_percent": 48.21655979196117
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "csm_only",
+      "updates": 320,
+      "reduction_percent": -31.98074401567163
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "csm_only",
+      "updates": 320,
+      "reduction_percent": -61.03469349987239
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "csm_only",
+      "updates": 320,
+      "reduction_percent": -57.493916672369664
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "csm_only",
+      "updates": 320,
+      "reduction_percent": 3.6387725045679136
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "csm_only",
+      "updates": 320,
+      "reduction_percent": -46.7682662403322
+    }
+  ],
+  "reference_components": [
+    {
+      "objective": "measured_full",
+      "updates": 20,
+      "conventional": {
+        "objective": 0.7670128416890899,
+        "csm": 0.09428354620467871,
+        "sqrt_sparsity": 22.423828919728592,
+        "tv": 0.0007222128892863111,
+        "weighted_sparsity": 0.6727148675918577,
+        "weighted_tv": 1.4444257785726223e-05
+      },
+      "pc": {
+        "objective": 0.4277909970842302,
+        "csm": 0.19582041636264572,
+        "sqrt_sparsity": 7.731509707868099,
+        "tv": 0.0012646871831141955,
+        "weighted_sparsity": 0.23194529123604296,
+        "weighted_tv": 2.529374366228391e-05
+      },
+      "reduction_percent": 44.226357913100486
+    },
+    {
+      "objective": "measured_full",
+      "updates": 80,
+      "conventional": {
+        "objective": 0.5102552260893086,
+        "csm": 0.0553616775238576,
+        "sqrt_sparsity": 15.162553305427233,
+        "tv": 0.0008480589067403342,
+        "weighted_sparsity": 0.454876599162817,
+        "weighted_tv": 1.6961178134806685e-05
+      },
+      "pc": {
+        "objective": 0.24417254817672074,
+        "csm": 0.07686044081735113,
+        "sqrt_sparsity": 5.5761938989162445,
+        "tv": 0.001314635851182781,
+        "weighted_sparsity": 0.16728581696748732,
+        "weighted_tv": 2.6292717023655617e-05
+      },
+      "reduction_percent": 52.14697749436008
+    },
+    {
+      "objective": "measured_full",
+      "updates": 320,
+      "conventional": {
+        "objective": 0.3929586969316005,
+        "csm": 0.06669230454523736,
+        "sqrt_sparsity": 10.874879876772562,
+        "tv": 0.0010000939967843199,
+        "weighted_sparsity": 0.32624639630317687,
+        "weighted_tv": 2.00018799356864e-05
+      },
+      "pc": {
+        "objective": 0.1905289473943412,
+        "csm": 0.057229165482567616,
+        "sqrt_sparsity": 4.442442160099745,
+        "tv": 0.0013260337682368117,
+        "weighted_sparsity": 0.13327326480299234,
+        "weighted_tv": 2.6520675364736236e-05
+      },
+      "reduction_percent": 51.514256108319394
+    },
+    {
+      "objective": "csm_only",
+      "updates": 20,
+      "conventional": {
+        "objective": 0.17882309446576983,
+        "csm": 0.17882309446576983,
+        "sqrt_sparsity": 28.9435677031676,
+        "tv": 0.0005719095659060258,
+        "weighted_sparsity": 0.0,
+        "weighted_tv": 0.0
+      },
+      "pc": {
+        "objective": 0.19494649775636694,
+        "csm": 0.19494649775636694,
+        "sqrt_sparsity": 25.20743355154991,
+        "tv": 0.0007870658632782579,
+        "weighted_sparsity": 0.0,
+        "weighted_tv": 0.0
+      },
+      "reduction_percent": -9.016398770396762
+    },
+    {
+      "objective": "csm_only",
+      "updates": 80,
+      "conventional": {
+        "objective": 0.012989585862669626,
+        "csm": 0.012989585862669626,
+        "sqrt_sparsity": 30.320383608341213,
+        "tv": 0.0005409663485049047,
+        "weighted_sparsity": 0.0,
+        "weighted_tv": 0.0
+      },
+      "pc": {
+        "objective": 0.019046068225482785,
+        "csm": 0.019046068225482785,
+        "sqrt_sparsity": 24.849729150533676,
+        "tv": 0.0008488766585893851,
+        "weighted_sparsity": 0.0,
+        "weighted_tv": 0.0
+      },
+      "reduction_percent": -46.625677114300444
+    },
+    {
+      "objective": "csm_only",
+      "updates": 320,
+      "conventional": {
+        "objective": 0.007566634230897761,
+        "csm": 0.007566634230897761,
+        "sqrt_sparsity": 30.67037284374237,
+        "tv": 0.0005339416524445065,
+        "weighted_sparsity": 0.0,
+        "weighted_tv": 0.0
+      },
+      "pc": {
+        "objective": 0.011916988610513119,
+        "csm": 0.011916988610513119,
+        "sqrt_sparsity": 24.791107962528866,
+        "tv": 0.0008719801256423426,
+        "weighted_sparsity": 0.0,
+        "weighted_tv": 0.0
+      },
+      "reduction_percent": -57.493916672369664
+    }
+  ],
+  "outputs": {
+    "figures/measured_projective_epsilon_sensitivity.pdf": "f1fc0ba1ac4f2f9e7b0fddaa85480d2a85cfb1be021da6c65af429a178496748",
+    "figures/pat_covariance_diagnostics.pdf": "107165282addc4ba77d20ad08efb8df6843447891e52bbc3e96f51b94598f51d",
+    "tables/pat_measured_objectives.tex": "0b0d05a89f515045484c92ec1004243c5dc81043ee651c7387e0243543b408b7",
+    "tables/pat_measured_components.tex": "88dbb90d7a6acc5266baec6040ee7dcb8c348226c25c5bcb94d19718befe2ea4"
+  },
+  "physical": [
+    {
+      "epsilon": 0.001,
+      "objective": "csm_only",
+      "representation": "legacy",
+      "relative_delta_S": 0.03123746984399857,
+      "frobenius_delta_S": 0.012041011070937286,
+      "radial_parameter_energy": 0.0,
+      "tangential_parameter_energy": 0.0,
+      "radial_v_energy": 0.0,
+      "tangential_v_energy": 0.0,
+      "actual_v_energy": 0.0,
+      "linearization_error_energy": 0.0,
+      "weight": 1.0,
+      "mean_objective": 0.2631330390150348
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "csm_only",
+      "representation": "power_coherence",
+      "relative_delta_S": 0.07871582807729682,
+      "frobenius_delta_S": 0.030769103686026887,
+      "radial_parameter_energy": 2.3326348183408836,
+      "tangential_parameter_energy": 280.7210275240541,
+      "radial_v_energy": 2.1680155601287682e-09,
+      "tangential_v_energy": 0.27705827068659233,
+      "actual_v_energy": 0.2764854753389853,
+      "linearization_error_energy": 2.6927708633639132e-05,
+      "weight": 1.0,
+      "radial_effective_scale": 3.0486517718179222e-05,
+      "tangential_effective_scale": 0.03141579737372852,
+      "relative_linearization_error": 0.00986878162428643,
+      "mean_objective": 0.35612964223740473
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "relative_delta_S": 0.09415152201632382,
+      "frobenius_delta_S": 0.03529900383292486,
+      "radial_parameter_energy": 0.0,
+      "tangential_parameter_energy": 0.0,
+      "radial_v_energy": 0.0,
+      "tangential_v_energy": 0.0,
+      "actual_v_energy": 0.0,
+      "linearization_error_energy": 0.0,
+      "weight": 1.0,
+      "mean_objective": 0.9735479259863494
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "relative_delta_S": 0.13920076620293323,
+      "frobenius_delta_S": 0.057736350928533034,
+      "radial_parameter_energy": 35.022339140920735,
+      "tangential_parameter_energy": 1207.7181515894126,
+      "radial_v_energy": 2.5047853079840525e-08,
+      "tangential_v_energy": 1.1495523421296916,
+      "actual_v_energy": 1.1388248938565062,
+      "linearization_error_energy": 0.0006421341543745764,
+      "weight": 1.0,
+      "radial_effective_scale": 2.6743157311873995e-05,
+      "tangential_effective_scale": 0.030851876093173396,
+      "relative_linearization_error": 0.023745668967204724,
+      "mean_objective": 0.7284819800096254
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "csm_only",
+      "representation": "legacy",
+      "relative_delta_S": 0.028627675734100452,
+      "frobenius_delta_S": 0.011009541878362441,
+      "radial_parameter_energy": 0.0,
+      "tangential_parameter_energy": 0.0,
+      "radial_v_energy": 0.0,
+      "tangential_v_energy": 0.0,
+      "actual_v_energy": 0.0,
+      "linearization_error_energy": 0.0,
+      "weight": 1.0,
+      "mean_objective": 0.27692633196226474
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "csm_only",
+      "representation": "power_coherence",
+      "relative_delta_S": 0.07599465519515568,
+      "frobenius_delta_S": 0.029434812799464864,
+      "radial_parameter_energy": 3.362025619984259,
+      "tangential_parameter_energy": 239.99193530920394,
+      "radial_v_energy": 7.671198040860646e-08,
+      "tangential_v_energy": 0.6977721387018073,
+      "actual_v_energy": 0.6943623795457463,
+      "linearization_error_energy": 0.00018774874754050325,
+      "weight": 1.0,
+      "radial_effective_scale": 0.000151053602763893,
+      "tangential_effective_scale": 0.05392106834075447,
+      "relative_linearization_error": 0.016443544307607173,
+      "mean_objective": 0.31568066401620554
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "relative_delta_S": 0.13023625583005774,
+      "frobenius_delta_S": 0.05044695304436171,
+      "radial_parameter_energy": 0.0,
+      "tangential_parameter_energy": 0.0,
+      "radial_v_energy": 0.0,
+      "tangential_v_energy": 0.0,
+      "actual_v_energy": 0.0,
+      "linearization_error_energy": 0.0,
+      "weight": 1.0,
+      "mean_objective": 1.061497377200673
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "relative_delta_S": 0.1462743215678016,
+      "frobenius_delta_S": 0.060699565842681144,
+      "radial_parameter_energy": 53.668970295392356,
+      "tangential_parameter_energy": 952.5929204291018,
+      "radial_v_energy": 7.505907114763006e-07,
+      "tangential_v_energy": 2.592840725796534,
+      "actual_v_energy": 2.5408220117109903,
+      "linearization_error_energy": 0.004224451174620894,
+      "weight": 1.0,
+      "radial_effective_scale": 0.00011826056823290247,
+      "tangential_effective_scale": 0.05217161070536084,
+      "relative_linearization_error": 0.040775380830266765,
+      "mean_objective": 0.6925099116672451
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "csm_only",
+      "representation": "legacy",
+      "relative_delta_S": 0.023579468827440248,
+      "frobenius_delta_S": 0.008966919649055969,
+      "radial_parameter_energy": 0.0,
+      "tangential_parameter_energy": 0.0,
+      "radial_v_energy": 0.0,
+      "tangential_v_energy": 0.0,
+      "actual_v_energy": 0.0,
+      "linearization_error_energy": 0.0,
+      "weight": 1.0,
+      "mean_objective": 0.3087725701984406
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "csm_only",
+      "representation": "power_coherence",
+      "relative_delta_S": 0.04996210503029904,
+      "frobenius_delta_S": 0.01899324168990011,
+      "radial_parameter_energy": 1.0353798607172344,
+      "tangential_parameter_energy": 72.05367651432356,
+      "radial_v_energy": 8.727180534310801e-07,
+      "tangential_v_energy": 0.6980580754831123,
+      "actual_v_energy": 0.6947047122427632,
+      "linearization_error_energy": 0.00016392741916623155,
+      "weight": 1.0,
+      "radial_effective_scale": 0.0009180939455811592,
+      "tangential_effective_scale": 0.09842778344494171,
+      "relative_linearization_error": 0.015361218914567801,
+      "mean_objective": 0.3390125046930431
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "relative_delta_S": 0.10987831401480627,
+      "frobenius_delta_S": 0.041224828418858,
+      "radial_parameter_energy": 0.0,
+      "tangential_parameter_energy": 0.0,
+      "radial_v_energy": 0.0,
+      "tangential_v_energy": 0.0,
+      "actual_v_energy": 0.0,
+      "linearization_error_energy": 0.0,
+      "weight": 1.0,
+      "mean_objective": 1.0020065741147846
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "relative_delta_S": 0.16378182696078375,
+      "frobenius_delta_S": 0.06695921711437935,
+      "radial_parameter_energy": 77.09978651575167,
+      "tangential_parameter_energy": 710.8376209754049,
+      "radial_v_energy": 2.424263714266523e-05,
+      "tangential_v_energy": 5.973280567879318,
+      "actual_v_energy": 5.708475762993597,
+      "linearization_error_energy": 0.03363420310726515,
+      "weight": 1.0,
+      "radial_effective_scale": 0.0005607423311857322,
+      "tangential_effective_scale": 0.09166873848380883,
+      "relative_linearization_error": 0.07675920896094424,
+      "mean_objective": 0.687528002789865
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "csm_only",
+      "representation": "legacy",
+      "relative_delta_S": 0.03325126942787208,
+      "frobenius_delta_S": 0.012466585452249157,
+      "radial_parameter_energy": 0.0,
+      "tangential_parameter_energy": 0.0,
+      "radial_v_energy": 0.0,
+      "tangential_v_energy": 0.0,
+      "actual_v_energy": 0.0,
+      "linearization_error_energy": 0.0,
+      "weight": 1.0,
+      "mean_objective": 0.2533209890854778
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "csm_only",
+      "representation": "power_coherence",
+      "relative_delta_S": 0.03594613272105616,
+      "frobenius_delta_S": 0.013219504646751751,
+      "radial_parameter_energy": 0.2937408048952787,
+      "tangential_parameter_energy": 21.227567834043448,
+      "radial_v_energy": 6.788656322198924e-06,
+      "tangential_v_energy": 0.6194483206888322,
+      "actual_v_energy": 0.616846306754616,
+      "linearization_error_energy": 0.00011125548108219943,
+      "weight": 1.0,
+      "radial_effective_scale": 0.0048073945987168265,
+      "tangential_effective_scale": 0.17082539014553869,
+      "relative_linearization_error": 0.013429882828234546,
+      "mean_objective": 0.3642028371900474
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "relative_delta_S": 0.10072760704067847,
+      "frobenius_delta_S": 0.036982865032498785,
+      "radial_parameter_energy": 0.0,
+      "tangential_parameter_energy": 0.0,
+      "radial_v_energy": 0.0,
+      "tangential_v_energy": 0.0,
+      "actual_v_energy": 0.0,
+      "linearization_error_energy": 0.0,
+      "weight": 1.0,
+      "mean_objective": 0.9889676705468445
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "relative_delta_S": 0.1934684778807009,
+      "frobenius_delta_S": 0.07922677266434074,
+      "radial_parameter_energy": 115.50757272471233,
+      "tangential_parameter_energy": 566.4802643557585,
+      "radial_v_energy": 0.0005568031175917943,
+      "tangential_v_energy": 13.117862957895381,
+      "actual_v_energy": 11.843738787106638,
+      "linearization_error_energy": 0.24057831638419308,
+      "weight": 1.0,
+      "radial_effective_scale": 0.0021955614677906707,
+      "tangential_effective_scale": 0.15217354317019474,
+      "relative_linearization_error": 0.14252263082572109,
+      "mean_objective": 0.7165452117721239
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "csm_only",
+      "representation": "legacy",
+      "relative_delta_S": 0.032099782042587274,
+      "frobenius_delta_S": 0.011231484407311339,
+      "radial_parameter_energy": 0.0,
+      "tangential_parameter_energy": 0.0,
+      "radial_v_energy": 0.0,
+      "tangential_v_energy": 0.0,
+      "actual_v_energy": 0.0,
+      "linearization_error_energy": 0.0,
+      "weight": 1.0,
+      "mean_objective": 0.2577913705288666
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "csm_only",
+      "representation": "power_coherence",
+      "relative_delta_S": 0.04717243388064037,
+      "frobenius_delta_S": 0.016083579938397475,
+      "radial_parameter_energy": 0.45638432948319513,
+      "tangential_parameter_energy": 16.767681515903067,
+      "radial_v_energy": 0.00032731712049922576,
+      "tangential_v_energy": 1.5737085397873014,
+      "actual_v_energy": 1.5584189117466478,
+      "linearization_error_energy": 0.0007627884923370438,
+      "weight": 1.0,
+      "radial_effective_scale": 0.026780519597619658,
+      "tangential_effective_scale": 0.30635547244078576,
+      "relative_linearization_error": 0.02212381210246876,
+      "mean_objective": 0.2995177819306264
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "relative_delta_S": 0.1416261752033186,
+      "frobenius_delta_S": 0.05319469510636466,
+      "radial_parameter_energy": 0.0,
+      "tangential_parameter_energy": 0.0,
+      "radial_v_energy": 0.0,
+      "tangential_v_energy": 0.0,
+      "actual_v_energy": 0.0,
+      "linearization_error_energy": 0.0,
+      "weight": 1.0,
+      "mean_objective": 1.131413271247099
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "relative_delta_S": 0.22574390948597664,
+      "frobenius_delta_S": 0.09645012922638337,
+      "radial_parameter_energy": 196.6707736792413,
+      "tangential_parameter_energy": 463.32168867955863,
+      "radial_v_energy": 0.01645206282541599,
+      "tangential_v_energy": 33.02309149858026,
+      "actual_v_energy": 25.49165429949872,
+      "linearization_error_energy": 2.0177772413797523,
+      "weight": 1.0,
+      "radial_effective_scale": 0.009146190999983211,
+      "tangential_effective_scale": 0.26697312720319744,
+      "relative_linearization_error": 0.2813439622914423,
+      "mean_objective": 0.7796129781752825
+    }
+  ],
+  "physical_scope": "First 20 actual updates. Same equal-origin/equal-correction weights. Directional effective scales are square roots of weighted summed linearized V-step energies divided by corresponding Z-step energies. The relative linearization error compares error energy with actual V-step energy. Rates differ by epsilon and objective. Descriptive, not a causal mediation test.",
+  "grid_boundary_selections": []
+}

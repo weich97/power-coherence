@@ -1,0 +1,32 @@
+{
+  "phase": "evaluation",
+  "seed": 2111,
+  "steps": 2400,
+  "device": "cuda",
+  "protocol_sha256": "d04084f640aa8e47a8f1910eb6ac6cb6afae2c01fc666fcfc37e0153fee648b1",
+  "models": {
+    "legacy/analytic/0.003": 43397,
+    "legacy/finite_snapshot/0.003": 43397,
+    "power_coherence/analytic/0.003": 43397,
+    "power_coherence/finite_snapshot/0.003": 43397,
+    "damas_fista/analytic/0.0003": 127821,
+    "damas_fista/finite_snapshot/0.0003": 127821
+  },
+  "reused_models": [
+    "legacy/analytic/0.003",
+    "legacy/finite_snapshot/0.003",
+    "power_coherence/analytic/0.003",
+    "power_coherence/finite_snapshot/0.003",
+    "damas_fista/analytic/0.0003",
+    "damas_fista/finite_snapshot/0.0003"
+  ],
+  "original_checkpoint_sha256": "cfcaeae4cb264e1970819838b8a564086fc167a91dbc0c1a88fd9e4da2d959c8",
+  "torch": "2.12.1+cu130",
+  "cuda": "13.0",
+  "complete": true,
+  "failures": {},
+  "validation": [],
+  "training_stream_checkpoints": [],
+  "elapsed_seconds": 0.0043084025382995605,
+  "checkpoint_sha256": "2950de1a02995d4a9b6681d383607bcb109d272348d815db81fb74a66ea3147b"
+}

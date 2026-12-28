@@ -1,0 +1,30 @@
+# License scope for the reproduction artifact
+
+This artifact contains material under more than one rights regime. Public or
+supplementary distribution alone is not a license.
+
+## Original software: MIT
+
+Original software under `code/ai_damas_project_v2/`, together with the
+artifact orchestration and verification files `reproduce.py`,
+`summarize.py`, and
+`requirements-lock.txt`, is licensed under the MIT License in
+`LICENSES/MIT.txt`, except for files carrying their own notice.
+
+## Author-generated research material: CC BY 4.0
+
+Author-generated documentation, synthetic/Acoular compact evidence, and
+original non-measured figures and tables are licensed under the Creative
+Commons Attribution 4.0 International License described in
+`LICENSES/CC-BY-4.0.txt`.
+
+## Exclusions
+
+The grants above do not cover externally hosted pair-spectral data;
+measured-data-derived arrays, compact records, tables, or figures; third-party
+dependencies or templates; or rights the authors do not own or cannot grant.
+No measured-data-derived files are included in this synthetic supplement.
+Pretrained model-state files under checkpoints/ are supplied for scholarly
+review and reproduction only and are excluded from the license grants above.
+
+See `THIRD_PARTY_NOTICES.md` for path-level guidance.

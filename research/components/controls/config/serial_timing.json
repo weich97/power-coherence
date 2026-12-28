@@ -1,0 +1,16 @@
+{
+  "status": "frozen_before_serial_timing",
+  "seed": 17,
+  "repetitions": 3,
+  "warmups_per_configuration": 1,
+  "batch_size": 16,
+  "threads": 1,
+  "geometries": "Both registered evaluation geometries",
+  "families": "All six registered families",
+  "scope": "One fixed seed for host-dependent latency. No timing confidence interval across research seeds.",
+  "refinement_timing": "Internal elapsed times at 0,20,80 include endpoint diagnostics, exclude CNN initialization and training. Whole-call time also retained.",
+  "lowrank_timing": "Sequential per-observation pure-low-rank baseline, including its existing output construction. No batching-equivalence claim.",
+  "source_protocol_sha256": "e9cbaae1708aa2b8eec718a4db5ff0a63a13cc87e76e0011d2318135f2a26919",
+  "bindings": [],
+  "artifact_binding": "All source and configuration bytes are verified by the positive artifact manifest."
+}

@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "status": "frozen_before_results",
+  "frozen_revision": 2,
+  "paper_evidence_eligible": false,
+  "created_at": "2026-08-07",
+  "objective": "Compare conventional and power--coherence optimization coordinates while holding the initial physical covariance, covariance-level objective, rank, update count, observations, and optimizer-tuning budget fixed.",
+  "scientific_scope": "This control tests optimization geometry, not representational capacity. Under a fitted nonnegative CSM scale, the two coordinate systems are bijective on the finite, strictly positive diagonal-residual interior and have the same projective covariance closure. The coherent term has rank at most r; the total covariance is generally full rank.",
+  "current_implementation_fact": "The existing refiner already anchors pi(S)=diag(S)/trace(S) for both representations. The unresolved control issue is that separately trained endpoints produce different S0 and therefore different physical anchor targets; this experiment enforces one S0 and one anchor within each paired comparison.",
+  "source_family_oracle_used": false,
+  "conditioning_contract": "observable_only_v1",
+  "source_families": ["point", "line", "arc", "coherent_line", "coherent_arc", "turbine_blade"],
+  "results_absent_at_freeze": {
+    "checked_path": "code/ai_damas_project_v2/outputs/projective_parameterization_control",
+    "path_existed": true,
+    "result_json_count": 0,
+    "note": "The first pre-result launch was stopped after the EOL-stable manifest issue was found; only empty driver logs and directories existed, and no result JSON had been written."
+  },
+  "seeds": [17, 23, 41, 59, 83, 101, 131, 167],
+  "training_seed_shift": 2110000,
+  "comparison_contract": {
+    "origins": ["legacy_trained", "power_coherence_trained"],
+    "origin_policy": "For each native trained initializer, construct its physical S0, map that same S0 into both coordinate systems, and analyze the coordinate effect within origin. Neither origin may be omitted after results are generated.",
+    "representations": ["legacy", "power_coherence"],
+    "projective_gauge": "trace(S)=1",
+    "same_s0_rule": "The two arms must agree on the full trace-normalized complex source covariance before refinement, not merely on coordinate values or the diagonal.",
+    "anchor_target": "diag(S0)/trace(S0)",
+    "objective": "best_scaled_relative_CSM_error(C,HSH*) + lambda*D(diag(S)/trace(S),diag(S0)/trace(S0))",
+    "anchor_weight": 0.05,
+    "rank": 6,
+    "steps": 80,
+    "optimizer": "Adam",
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "adam_epsilon": 1e-8,
+    "curvature_directions": 12,
+    "curvature_radius": 0.01,
+    "curvature_seed_offset": 7000,
+    "curvature_label": "Radius-dependent directional curvature of a float64/complex128 squared-CSM-plus-KL surrogate at S0, using 12 deterministic directions with equal logit/factor block norm and radii 0.005/0.01/0.02; this is not a Hessian condition number or an Adam condition estimate.",
+    "maximum_initial_covariance_error": 5e-6,
+    "maximum_initial_anchor_error": 5e-6,
+    "maximum_initial_csm_error": 5e-6,
+    "maximum_initial_objective_error": 5e-6,
+    "equal_parameter_count_required": true,
+    "equal_initial_network_state_required": true,
+    "equal_gradient_evaluation_budget_required": true
+  },
+  "tuning": {
+    "seeds": [7, 11, 13],
+    "streams": [
+      {
+        "name": "step_size_development",
+        "geometry": "circular",
+        "eval_seed_shift": 2210000,
+        "eval_per_case": 4
+      }
+    ],
+    "step_size_candidates": [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2],
+    "selection_rule": "Select one step size per representation by the lowest mean terminal common physical objective, averaged over both initializer origins, all six source families, and all three development seeds; break an exact tie in favor of the smaller step size.",
+    "lock_rule": "Write and hash the two selected step sizes before generating either confirmatory stream. The same locked value for a representation is used for both origins and both confirmatory geometries.",
+    "equal_budget": "Both representations receive the same eight candidates, observations, seeds, source families, 80-step budget, and selection rule.",
+    "boundary_rule": "If either selected step size is the smallest or largest candidate, do not launch confirmatory runs; report the development range as insufficient and freeze a new protocol before any extension."
+  },
+  "confirmatory_streams": [
+    {
+      "name": "fresh_same_s0_circular",
+      "geometry": "circular",
+      "eval_seed_shift": 2220000,
+      "eval_per_case": 16
+    },
+    {
+      "name": "fresh_same_s0_spiral",
+      "geometry": "spiral",
+      "eval_seed_shift": 2230000,
+      "eval_per_case": 16
+    }
+  ],
+  "reporting_contract": {
+    "unique_primary_endpoint": "terminal_common_objective",
+    "primary_estimand": "For each confirmatory seed, first average terminal_common_objective equally over the two initializer origins and two geometries, then compute (legacy-power_coherence)/legacy. The primary estimate is the mean of these eight seed-wise relative differences; positive values favor power--coherence coordinates.",
+    "primary_inference": "Report the eight seed-wise relative differences, their mean, a two-sided 95% Student-t interval, and an exact two-sided sign-flip p value for zero difference.",
+    "practical_equivalence_margin": 0.05,
+    "decision_rule": "Call a practically meaningful power--coherence advantage only if the entire 95% interval is above +0.05; call a practically meaningful legacy advantage only if it is below -0.05; call practical equivalence only if the entire interval is contained in [-0.05,+0.05]. Otherwise the primary result is inconclusive. A detectable difference relative to zero may be reported separately but does not override the 5% practical rule.",
+    "heterogeneity_rule": "Report all four origin-by-geometry paired summaries without pooling or omission; they are secondary heterogeneity analyses and cannot replace the unique global primary endpoint.",
+    "runtime_policy": "Runtime is recorded only as descriptive operational context. Because the execution order is fixed, no cross-coordinate efficiency claim or statistical runtime comparison is permitted.",
+    "required_endpoints": [
+      "terminal_shape_l1",
+      "terminal_fp_m20",
+      "terminal_best_scaled_csm_error",
+      "terminal_common_objective",
+      "objective_by_step",
+      "power_gradient_norm_by_step",
+      "factor_gradient_norm_by_step",
+      "empirical_directional_curvature_at_s0",
+      "runtime"
+    ],
+    "secondary_endpoints": ["terminal_shape_l1", "terminal_fp_m20", "terminal_best_scaled_csm_error", "runtime", "objective_by_step", "power_gradient_norm_by_step", "factor_gradient_norm_by_step", "empirical_directional_curvature_at_s0"],
+    "statistics": "Keep initializer origin and geometry explicit for every secondary endpoint. Curvature, gradient, trajectory, and runtime summaries are descriptive mechanism diagnostics and do not determine the primary conclusion.",
+    "interpretation": "The two constructions have the same projective covariance family. Any controlled difference is therefore an optimization-coordinate effect. Do not use the earlier different-S0 comparison as evidence of representational capacity."
+  },
+  "prohibited_actions": [
+    "using target source-family labels as model inputs",
+    "starting the two coordinate arms from different physical covariances",
+    "anchoring an internal legacy coordinate instead of the normalized covariance diagonal",
+    "using unequal rank, update count, or step-size candidate counts",
+    "selecting step size, seed, source family, or stream after confirmatory results are read",
+    "combining these results with the earlier coordinate-level-anchor comparison as though the objectives were identical"
+  ],
+  "training_config": {
+    "steps": 2400,
+    "batch_size": 8,
+    "learning_rate": 0.0015,
+    "csm_weight": 0.8,
+    "gradient_clip": 1.0,
+    "train_refine_steps": 3,
+    "eval_refine_steps": 80,
+    "refine_lr": 0.05,
+    "grid_nx": 21,
+    "grid_ny": 17,
+    "scan_width": 1.2,
+    "scan_height": 0.9,
+    "scan_distance": 1.4,
+    "n_mics": 32,
+    "array_radius": 0.45,
+    "speed_of_sound": 343.0,
+    "frequencies": "1200,2200,3400",
+    "frequency_jitter": 0.08,
+    "noise_min": 1e-5,
+    "noise_max": 0.002,
+    "channels": 40,
+    "head_channels": 32,
+    "rank": 6
+  },
+  "torch_num_threads": 1,
+  "estimated_resources": {
+    "tuning": "Three independent one-thread seed jobs; each trains two 2400-step origin models and evaluates 2 representations x 8 step sizes on 4 observations per family.",
+    "confirmatory": "Eight independent one-thread seed jobs; each trains two 2400-step origin models and evaluates 2 origins x 2 representations x 2 geometries x 16 observations per family for 80 steps.",
+    "expected_wall_time_with_eight_parallel_cpu_jobs": "approximately 25-40 minutes after the tuning lock, based on the existing 8-10 minute per-arm training records and 80-step evaluation timings; verify with one development seed before scheduling the full set",
+    "gpu_requirement": "not required; CPU jobs are sufficient and avoid occupying the shared A800 pool"
+  },
+  "implementation_files": [
+    {
+      "path": "code/ai_damas_project_v2/scripts/run_projective_parameterization_control.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "30d8f139da0c9f986d3bf581e4da05422c7fd9e5a1990056593313d388ffee42"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/projective_covariance_control.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "e8d9b510675f6531b13df2ca65b63230b50c0efefe28771a18b360a8f3cb3b42"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/lock_projective_parameterization_tuning.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "5ad6306d3a24dd5b78a0104e6db36350143cb95fbb9dd3cfa6f7bff9f64ff6a2"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/aggregate_projective_parameterization_control.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "486540ac6c01617130d0304e592269d0dcbded42506ad178ea4f2cf2078e1118"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/run_power_coherence_smoke.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "3f396a0355273098e5a4d23ef6f17820286d8c395d877bcbf31a0515bc37f6a3"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/train_submission_synthetic_benchmark.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "9949b6fe577c78db6b01162b622d988c8e31f16db419a8b978b984969caca4bf"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/power_coherence.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "8035586b9389490df28cf1d9be1db33c7f6edd07526cd9bbcfb971cd84d93776"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/refiner_aware.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "846b3c4f7935c1d6a6542d65a21c34e23958bf4c0f1aadef68de4abc307323f7"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/geometry.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "759d0ff1d0e1d23d9210ad4115d7664c70a7e8de42248d103232832630788c75"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/training.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "29624230eeecc537b6f2f5acc1490abbf6f98f0dcebc827cb8237b80f4be0f07"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/forward.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "a7157b365e90ec5c2c90cae59222820aae592c1d57c5f69d0ee1ad19ca4aa27e"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/sources.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "4f6d2cd4085618f2cb82d7f4ee95d24c31dfc77b1216bfb835e77d59c7218b40"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/unrolled.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "482f9f7ce4615c60a56d07ec8bcec37cfe01c75c5d326693d5d0e09254bbfc80"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/measured_csm_fit.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "a5ad0f706a18e0cca1fb3b8dc35d0bd3bcf3f522847fe111a68652dd414a656c"
+    }
+  ]
+}

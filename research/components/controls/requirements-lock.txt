@@ -1,0 +1,9 @@
+# Reference environment used for release validation.
+# Install with: python -m pip install -r requirements-lock.txt
+numpy==2.4.6
+torch==2.12.1
+matplotlib==3.11.0
+Pillow==12.3.0
+scipy==1.18.0
+acoular==26.4
+pytest==9.1.1

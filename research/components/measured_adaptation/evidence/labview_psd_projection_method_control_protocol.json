@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "experiment": "labview_psd_projection_method_sensitivity_control",
+  "status": "frozen_before_execution",
+  "paper_evidence_eligible_in_draft": false,
+  "paper_evidence_eligible_after_successful_complete_run": true,
+  "purpose": "Measure how three positive-semidefinite repairs differ on the same frozen Hermitian matrix reconstructed from the confirmed 32-microphone pair-spectrum export.",
+  "execution_rule": "No result may be written while status is draft_unexecuted. Before execution, freeze status as frozen_before_execution and refresh every text_lf_v1 implementation hash without changing the numerical, endpoint, input, artifact, or publication contract.",
+  "supported_claim_scope": "repair_sensitivity_only_not_downstream_localization_or_method_ranking_robustness",
+  "phase_transitivity_used_as_validity_condition": false,
+  "input": {
+    "relative_path": "code/ai_damas_project_v2/outputs/measured_data/New method",
+    "source_description": "confirmed 32-microphone upper-triangular pair-spectrum export",
+    "n_mics": 32,
+    "pressure_ref_pa": 0.00002,
+    "phase_sign": -1.0,
+    "hermitianization": "(C + C*) / 2 after reconstruction under the original MATLAB phase convention",
+    "expected_file_count": 528,
+    "expected_frequency_count": 1250,
+    "expected_matrix_shape": [1250, 32, 32],
+    "pairwise_tree_hash_specification": "SHA-256 labview-pairwise-tree-v1 over sorted POSIX relative path, byte count, and file-content SHA-256",
+    "pairwise_tree_sha256": "43828242d26ddb75001b64a33f2f8b7da319678c626a3b54a36001573fb8c478",
+    "canonical_matrix_hash_specification": "SHA-256 labview-hermitian-pair-spectrum-v1 over little-endian float64 frequencies and complex128 Hermitian matrices, including names, shapes, and dtypes",
+    "canonical_matrix_sha256": "8279887d467af8f567b098eaac7616fe364fa5d6d5c24e5047cfbbb6815d0c24"
+  },
+  "paper_artifact": {
+    "relative_path": "code/ai_damas_project_v2/outputs/labview_pairwise/wind_labview_psd_csm.npz",
+    "sha256": "9be47265da39374249f34187fac6313f14f8941e17ece30fd4580621690f1bf1",
+    "frequency_key": "freqs",
+    "csm_key": "csm",
+    "storage_dtype": "complex64",
+    "parity_rule": "after complex64 storage conversion, require max_abs_difference <= 8*eps(float32)*max(max_abs(artifact_csm),tiny(float32)) and relative_frobenius_difference <= 8*eps(float32); this permits only eigensolver last-bit variation",
+    "parity_epsilon_dtype": "float32",
+    "parity_tolerance_multiplier": 8.0
+  },
+  "methods": [
+    {
+      "name": "current_eigenvalue_clipping",
+      "definition": "Reproduce the current conversion path: add 1e-8 times the nonnegative mean diagonal, eigendecompose the Hermitian matrix, and replace negative eigenvalues by zero.",
+      "pre_clip_diagonal_loading_fraction": 1e-8,
+      "eigenvalue_floor_fraction": 0.0
+    },
+    {
+      "name": "fixed_diagonal_correlation_projection",
+      "definition": "Normalize by the square root of the original positive diagonal, minimize Frobenius distance in unit-correlation coordinates by Dykstra projection onto the PSD/unit-diagonal intersection, then restore the original diagonal scaling.",
+      "distance_interpretation": "unweighted Frobenius distance in unit-correlation coordinates; a diagonally weighted distance in raw CSM coordinates; not a raw-CSM Frobenius-nearest claim",
+      "normalization": "original_diagonal_to_unit_diagonal",
+      "algorithm": "dykstra_alternating_projection",
+      "convergence_tolerance": 1e-10,
+      "maximum_iterations": 1000
+    },
+    {
+      "name": "minimal_diagonal_loading",
+      "definition": "Add the smallest scalar multiple of the identity that moves the Hermitian matrix to the PSD boundary.",
+      "loading_rule": "max(0,-lambda_min(Hermitian_input))"
+    }
+  ],
+  "numerics": {
+    "dtype": "complex128",
+    "hermitian_tolerance_relative": 1e-12,
+    "negative_eigenvalue_tolerance_relative": 1e-12,
+    "psd_tolerance_relative": 5e-9,
+    "fixed_diagonal_tolerance_relative": 5e-12,
+    "denominator_floor": 1e-30,
+    "finite_values_required": true,
+    "fail_on_nonconvergence": true,
+    "fail_on_psd_violation": true,
+    "fail_on_fixed_diagonal_violation": true
+  },
+  "endpoints": {
+    "primary": {
+      "name": "legacy_band_unique_union",
+      "role": "primary",
+      "selection": "unique union of six inclusive legacy-band memberships",
+      "inclusive_band_membership_count": 85,
+      "expected_unique_frequency_count": 81
+    },
+    "secondary": {
+      "name": "six_legacy_bands",
+      "role": "secondary",
+      "expected_band_count": 6
+    },
+    "diagnostic": {
+      "name": "full_frequency_stack",
+      "role": "diagnostic",
+      "expected_frequency_count": 1250
+    }
+  },
+  "bands": [
+    {
+      "label": "315 Hz",
+      "center_hz": 315.0,
+      "freq_min_hz": 280.0,
+      "freq_max_hz": 355.0,
+      "expected_row_count": 4
+    },
+    {
+      "label": "800 Hz",
+      "center_hz": 800.0,
+      "freq_min_hz": 710.0,
+      "freq_max_hz": 900.0,
+      "expected_row_count": 10
+    },
+    {
+      "label": "1000 Hz",
+      "center_hz": 1000.0,
+      "freq_min_hz": 900.0,
+      "freq_max_hz": 1120.0,
+      "expected_row_count": 12
+    },
+    {
+      "label": "1250 Hz",
+      "center_hz": 1250.0,
+      "freq_min_hz": 1120.0,
+      "freq_max_hz": 1400.0,
+      "expected_row_count": 15
+    },
+    {
+      "label": "1600 Hz",
+      "center_hz": 1600.0,
+      "freq_min_hz": 1400.0,
+      "freq_max_hz": 1800.0,
+      "expected_row_count": 21
+    },
+    {
+      "label": "2000 Hz",
+      "center_hz": 2000.0,
+      "freq_min_hz": 1800.0,
+      "freq_max_hz": 2240.0,
+      "expected_row_count": 23
+    }
+  ],
+  "reporting": {
+    "output_mode": "compact_only",
+    "output_file_count": 1,
+    "include_per_frequency": false,
+    "include_matrices": false,
+    "method_metrics": [
+      "relative_total_frobenius_correction",
+      "relative_offdiagonal_frobenius_correction",
+      "relative_diagonal_l2_correction"
+    ],
+    "pairwise_metric": "relative_repaired_csm_frobenius_distance",
+    "forbidden_keys": [
+      "absolute_local_paths",
+      "downstream_localization",
+      "matrices",
+      "method_ranking_robustness",
+      "per_frequency",
+      "phase_transitivity",
+      "projected_csm",
+      "raw_csm",
+      "raw_pair_spectra",
+      "repaired_csm"
+    ]
+  },
+  "output": {
+    "relative_path": "code/ai_damas_project_v2/outputs/labview_psd_projection_method_control/compact.json",
+    "must_not_exist_during_draft_or_before_execution": true,
+    "parent_must_preexist_for_execution": true,
+    "publication": "same-directory exclusive temporary file, fsync, exclusive hardlink publish, reread strict validation, and SHA-256 receipt",
+    "allow_path_override": false
+  },
+  "implementation_hash_mode": "text_lf_v1",
+  "implementation_files": [
+    {
+      "path": "code/ai_damas_project_v2/scripts/run_labview_psd_projection_method_control.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "8544c581663587dbba45a8f4137adccf43c970dd984977802c9651dd398e78d4"
+    },
+    {
+      "path": "code/ai_damas_project_v2/tests/test_labview_psd_projection_method_control.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "e4904d63451fa6f7467c56561ebc341a0bcbedb21504af07d4ce423e65193942"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/labview_pairwise.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "681fee01c8bb17f0e1e4b3727075ed74679ec476a627376771401e9922079dfe"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/convert_labview_pairwise_spectra.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "3835d03ebd56c469874f6f627660bdb178563325cd8f9cb150a5a455d5903aca"
+    }
+  ]
+}

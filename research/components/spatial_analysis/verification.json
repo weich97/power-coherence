@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "checked_files": 41,
+  "family_metric_cells": 105,
+  "development_cells": 338,
+  "diagnostic_rows": 1152,
+  "maximum_numpy_torch_mass_difference": 2.980232238769531e-07,
+  "no_training_or_optimization": true
+}

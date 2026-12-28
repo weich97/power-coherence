@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "status": "frozen_before_development",
+  "frozen_revision": 2,
+  "paper_evidence_eligible": false,
+  "created_at": "2026-08-08",
+  "revision_of": {
+    "protocol_path": "evidence/projective_optimizer_budget_protocol.json",
+    "protocol_sha256": "7b070ebc4ec7ac0d6a034ef2db22ba7cafd8778301f3b9932dfcc434517a3526",
+    "trigger": "The revision-1 strict lock generator selected the upper SGD grid boundary 3.0 for power--coherence coordinates and therefore refused confirmation as predeclared.",
+    "result_reuse": "none; all three revision-2 development jobs are rerun from training initialization and write to a new output root",
+    "extension_rule": "Append 10, 30, and 100 to the identical candidate grid for both coordinate systems; keep every other contract field unchanged.",
+    "pre_freeze_finite_smoke": "On three disjoint tiny synthetic states (seeds 909081/909083/909087), both representations completed 80 vanilla-SGD updates at each added rate 10/30/100 with finite objectives and gradients. These smoke values are not used for selection or reporting."
+  },
+  "objective": "Test whether the finite-step advantage of power--coherence coordinates persists across 20--320 matched gradient updates, equal wall clock, and a non-adaptive optimizer.",
+  "scientific_scope": "The two coordinate systems have the same trace-normalized covariance image. This experiment varies optimizer and computational budget while preserving the common initial physical covariance, rank-six model, covariance-level objective, covariance-diagonal anchor, observations, and source-family averaging.",
+  "source_family_oracle_used": false,
+  "conditioning_contract": "observable_only_v1",
+  "source_families": [
+    "point",
+    "line",
+    "arc",
+    "coherent_line",
+    "coherent_arc",
+    "turbine_blade"
+  ],
+  "results_absent_at_freeze": {
+    "checked_path": "code/ai_damas_project_v2/outputs/projective_optimizer_budget_control_v2",
+    "path_existed": false,
+    "result_json_count": 0
+  },
+  "confirmatory_seeds": [17, 23, 41, 59, 83, 101, 131, 167],
+  "training_seed_shift": 2110000,
+  "comparison_contract": {
+    "origins": ["legacy_trained", "power_coherence_trained"],
+    "representations": ["legacy", "power_coherence"],
+    "optimizers": ["adam", "sgd"],
+    "projective_gauge": "trace(S)=1",
+    "same_s0_rule": "Within every initializer-origin, source-family, observation, and geometry pair, map one trace-normalized S0 exactly into both coordinate systems.",
+    "anchor_target": "diag(S0)/trace(S0)",
+    "objective": "best_scaled_relative_CSM_error(C,HSH*) + lambda*D(diag(S)/trace(S),diag(S0)/trace(S0))",
+    "anchor_weight": 0.05,
+    "rank": 6,
+    "update_budgets": [20, 40, 80, 160, 320],
+    "gradient_evaluations_per_budget": {
+      "20": 20,
+      "40": 40,
+      "80": 80,
+      "160": 160,
+      "320": 320
+    },
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "adam_epsilon": 1e-8,
+    "sgd_definition": "vanilla simultaneous gradient descent on power logits and the complex factor, without momentum, weight decay, clipping, or a schedule",
+    "fixed_budget_accounting": "Each endpoint after B parameter updates has exactly B full-batch gradient evaluations in both coordinate arms; endpoint-only metric evaluation is identical and does not update parameters.",
+    "equal_wall_clock_rule": "Within each matched Adam pair, use the geometric mean of the two measured time-to-80-update values as the common target and select the closest recorded endpoint from each trajectory; reject the aggregate if either trajectory does not bracket that target.",
+    "timing_scope": "CPU perf_counter from the start of step-zero endpoint evaluation through each recorded post-update endpoint, including the identical objective and map metrics",
+    "timing_status": "secondary robustness only; no runtime-efficiency claim",
+    "execution_order": "Counterbalance optimizer/coordinate arm order by seed, stream, initializer origin, and source family. The formal timing replay uses saved confirmatory trained states, one single-thread process at a time.",
+    "learning_rate_policy": "Adam uses the previously frozen representation-specific development lock. SGD uses one representation-specific rate selected from the same symmetric candidate grid on only the existing development seeds. Rates remain fixed across all five confirmatory budgets and both geometries."
+  },
+  "adam_lock": {
+    "path": "evidence/projective_parameterization_tuning_lock.json",
+    "sha256": "95036f7fa233025669b1ae844f65353107b1e88ff032acb2419e3b54737e8a77",
+    "selected_step_size": {
+      "legacy": 0.002,
+      "power_coherence": 0.05
+    }
+  },
+  "development": {
+    "seeds": [7, 11, 13],
+    "stream": {
+      "name": "optimizer_development_circular_v2",
+      "geometry": "circular",
+      "eval_seed_shift": 2210000,
+      "eval_per_case": 4
+    },
+    "optimizer": "sgd",
+    "selection_update": 80,
+    "sgd_step_size_candidates": [0.0001, 0.0003, 0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0],
+    "selection_rule": "For each representation, select the candidate with the lowest mean 80-update common objective averaged equally over all three development seeds, both initializer origins, and all six source families; break an exact tie toward the smaller rate.",
+    "equal_search_budget": "Both coordinate systems receive the identical thirteen-candidate grid, data, initial physical states, objective, rank, and 80-update gradient budget.",
+    "boundary_rule": "If either selected rate is the smallest or largest candidate, do not run confirmation; widen the symmetric grid under a new frozen protocol."
+  },
+  "confirmatory_streams": [
+    {
+      "name": "fresh_same_s0_circular",
+      "geometry": "circular",
+      "eval_seed_shift": 2220000,
+      "eval_per_case": 16
+    },
+    {
+      "name": "fresh_same_s0_spiral",
+      "geometry": "spiral",
+      "eval_seed_shift": 2230000,
+      "eval_per_case": 16
+    }
+  ],
+  "timing_replay": {
+    "optimizer": "adam",
+    "maximum_updates": 160,
+    "maximum_concurrent_processes": 1,
+    "torch_num_threads": 1,
+    "trained_state_rule": "Use the exact state dictionaries serialized by each completed confirmatory run and verify their SHA-256 binding before replay.",
+    "maximum_relative_endpoint_slack": 0.025,
+    "interpretation": "Secondary sensitivity to matched CPU wall time. Fixed-update comparisons retain exact and primary compute accounting."
+  },
+  "same_s0_tolerances": {
+    "covariance": 0.000005,
+    "anchor": 0.000005,
+    "csm": 0.000005,
+    "objective": 0.000005
+  },
+  "reporting_contract": {
+    "primary_optimizer": "adam",
+    "primary_budget": 80,
+    "budget_robustness": "Report absolute common objectives and seed-wise relative reductions at all five budgets for Adam and SGD; do not omit a budget, seed, origin, geometry, or source family.",
+    "relative_reduction": "For each seed and optimizer/budget, average the objective equally over the two origins, two geometries, and six source families, then compute (legacy-power_coherence)/legacy.",
+    "inference": "For every optimizer/budget and the secondary equal-time endpoint, report eight seed-wise relative reductions, their mean, two-sided 95% Student-t interval, wins, and exact two-sided sign-flip p value.",
+    "equal_wall_clock": "Report the common target, actual selected elapsed time, update/gradient count, endpoint slack, and objective. Treat timing as secondary because wall clock depends on the host.",
+    "interpretation": "A persistent advantage at 160/320 updates argues against a merely delayed conventional trajectory. Persistence under SGD indicates a coordinate effect not unique to Adam; a failure under SGD limits the result to adaptive first-order optimization."
+  },
+  "prohibited_actions": [
+    "using source-family labels as model inputs",
+    "starting paired coordinate arms from different physical covariances",
+    "changing rank, anchor, objective, data, source-family weights, or gradient counts between arms",
+    "selecting SGD rates with confirmatory seeds or choosing separate rates after reading a confirmatory budget",
+    "dropping non-finite runs, seeds, families, origins, geometries, or budgets",
+    "using parallel confirmatory timing values as the formal equal-wall-clock result",
+    "reusing revision-1 development objectives instead of rerunning all thirteen revision-2 candidates"
+  ],
+  "training_config": {
+    "steps": 2400,
+    "batch_size": 8,
+    "learning_rate": 0.0015,
+    "csm_weight": 0.8,
+    "gradient_clip": 1.0,
+    "train_refine_steps": 3,
+    "eval_refine_steps": 80,
+    "refine_lr": 0.05,
+    "grid_nx": 21,
+    "grid_ny": 17,
+    "scan_width": 1.2,
+    "scan_height": 0.9,
+    "scan_distance": 1.4,
+    "n_mics": 32,
+    "array_radius": 0.45,
+    "speed_of_sound": 343.0,
+    "frequencies": "1200,2200,3400",
+    "frequency_jitter": 0.08,
+    "noise_min": 0.00001,
+    "noise_max": 0.002,
+    "channels": 40,
+    "head_channels": 32,
+    "rank": 6
+  },
+  "torch_num_threads": 1,
+  "estimated_resources": {
+    "development": "Three independent one-thread CPU processes; each deterministically retrains two origin models and evaluates the shared thirteen-rate SGD grid for 80 updates.",
+    "confirmation": "Eight independent one-thread CPU processes; each deterministically retrains two origin models and evaluates Adam and locked SGD through 320 updates on both geometries.",
+    "timing_replay": "Eight serial one-thread CPU processes loading the exact confirmatory trained-state caches; no retraining and no process overlap.",
+    "gpu_requirement": "none"
+  },
+  "implementation_files": [
+    {
+      "path": "code/ai_damas_project_v2/scripts/run_projective_optimizer_budget_control.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "0f3ab201a023d0f631d6bf418dfee2a8a69dbe9bcac0091c5e0a1be27e1a506b"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/aggregate_projective_optimizer_budget_control.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "03924c25de075c77d6c2616cfcd4bddcd82316a41d76d71926ab1aed06a5ec77"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/render_projective_optimizer_budget_control.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "12b98a0e8573e39b5d74770c44dacabd60d1d11d8513a6d3d4cc166ecd3a32ef"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/run_projective_parameterization_control.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "30d8f139da0c9f986d3bf581e4da05422c7fd9e5a1990056593313d388ffee42"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/projective_covariance_control.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "e8d9b510675f6531b13df2ca65b63230b50c0efefe28771a18b360a8f3cb3b42"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/run_power_coherence_smoke.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "3f396a0355273098e5a4d23ef6f17820286d8c395d877bcbf31a0515bc37f6a3"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/train_submission_synthetic_benchmark.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "9949b6fe577c78db6b01162b622d988c8e31f16db419a8b978b984969caca4bf"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/power_coherence.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "8035586b9389490df28cf1d9be1db33c7f6edd07526cd9bbcfb971cd84d93776"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/refiner_aware.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "846b3c4f7935c1d6a6542d65a21c34e23958bf4c0f1aadef68de4abc307323f7"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/geometry.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "759d0ff1d0e1d23d9210ad4115d7664c70a7e8de42248d103232832630788c75"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/training.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "29624230eeecc537b6f2f5acc1490abbf6f98f0dcebc827cb8237b80f4be0f07"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/forward.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "a7157b365e90ec5c2c90cae59222820aae592c1d57c5f69d0ee1ad19ca4aa27e"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/sources.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "4f6d2cd4085618f2cb82d7f4ee95d24c31dfc77b1216bfb835e77d59c7218b40"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/unrolled.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "482f9f7ce4615c60a56d07ec8bcec37cfe01c75c5d326693d5d0e09254bbfc80"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/measured_csm_fit.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "a5ad0f706a18e0cca1fb3b8dc35d0bd3bcf3f522847fe111a68652dd414a656c"
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "artifact": "projective_long_horizon_reporting_summary",
+  "paper_evidence_eligible": false,
+  "status": "reporting_summary_built_from_verified_aggregates_not_the_frozen_public_compact",
+  "frozen_finalizer_blocked_because": "the bound quotient aggregator writes raw-input receipts as {bytes, path, seed, sha256} while the bound joint auditor compares against a stripped {seed, sha256, bytes} form; both files are hash-bound by the frozen protocols and re-freezing after results is not permitted",
+  "reserved_frozen_paths_left_unwritten": [
+    "evidence/projective_long_horizon_quasi_newton_compact.json",
+    "evidence/projective_long_horizon_quasi_newton_tables.tex",
+    "evidence/projective_quotient_reference_compact.json",
+    "evidence/projective_quotient_reference.tex",
+    "evidence/projective_fresh_stream_joint_postrun_audit.json"
+  ],
+  "sources": {
+    "long_strict_aggregate": {
+      "path": "code/ai_damas_project_v2/outputs/projective_long_horizon_quasi_newton_control/strict_aggregate.json",
+      "sha256": "919549b56903bc16dc90e7bdd0fb2d4bc2570cf9c2ad8b8ffe29652162b16f57",
+      "bytes": 55594
+    },
+    "quotient_strict_aggregate": {
+      "path": "code/ai_damas_project_v2/outputs/projective_quotient_reference_control/strict_aggregate.json",
+      "sha256": "0905af9198022b57bdff35c30ebd018ab012f730d524ffc59ecd95bed79cd6c6",
+      "bytes": 294142
+    },
+    "independent_joint_verification": {
+      "path": "evidence/projective_fresh_stream_joint_verification_20260906.json",
+      "sha256": "d86524cc4809cf62020aac3081a5b264c89974a724ce4daab82122bf4f32a853",
+      "bytes": 23733
+    }
+  },
+  "protocol_sha256": {
+    "long_horizon_coordinate_control": "fa6f14a832fc6b859a9ca9cb5c7520e8c3e99f13ae9a3d53e81fd0bc4c93c181",
+    "quotient_active_set_reference": "476db1a1adaf72086010844d46e9e48f52d5b11031e5c2887eee24017673d462"
+  },
+  "shared_stream_contract_sha256": "6d97a77e6fa251dedb83928bbb306128519466cb9be47b39fe6133c6b425430d",
+  "joint_launch_manifest_sha256": "9520f6636883a651f14e21a359e42e64d98cf32d31e59de85bc9f9afa4393dbe",
+  "registered_inference_family": {
+    "status": "incomplete_or_censored_no_familywise_inference",
+    "method": "Holm adjustment over three registered absolute-difference tests",
+    "members": [
+      "adam_terminal_4096",
+      "direct_lbfgs_terminal_320",
+      "restart_destination_pooled_terminal_80"
+    ]
+  },
+  "statistics_policy": "descriptive only; the frozen aggregator marks every endpoint failure-aware descriptive or censored, so no confidence interval or p-value is reported",
+  "quotient_reference_terminal_objective": {
+    "policy_budget": 80,
+    "mean": 0.3920709735485396,
+    "note": "the level the lower-block differences are measured from"
+  },
+  "registered_budget_matched_lbfgs_view": {
+    "source": "summary.lbfgs_terminal_objective in the long strict aggregate",
+    "complete_seed_count_by_update": {
+      "20": 0,
+      "40": 0,
+      "80": 0,
+      "160": 0,
+      "320": 0
+    },
+    "inference_status": "incomplete_or_censored_no_paired_inference",
+    "why_it_matters": "the registered budget-matched L-BFGS contrast has no complete seed at any checkpoint, so the reported L-BFGS endpoint is a failure-retaining contrast of heterogeneous stopping states rather than a 320-update contrast"
+  },
+  "endpoints": [
+    {
+      "endpoint": "Adam, 4096 updates",
+      "legacy_mean": 0.005917333453301884,
+      "power_coherence_mean": 0.005086945443811904,
+      "mean_seedwise_difference": 0.0008303880094899797,
+      "mean_seedwise_relative_reduction": 0.13955722218741892,
+      "seeds_favouring_power_coherence": 8,
+      "seed_count": 8,
+      "completion": {
+        "legacy": {
+          "completed_maximum_budget": 192
+        },
+        "power_coherence": {
+          "completed_maximum_budget": 192
+        }
+      },
+      "inference_status": "failure_aware_descriptive_only_all_arms_completed"
+    },
+    {
+      "endpoint": "Direct L-BFGS, 320 accepted updates",
+      "legacy_mean": 0.04433337567610497,
+      "power_coherence_mean": 0.10596397244293207,
+      "mean_seedwise_difference": -0.0616305967668271,
+      "mean_seedwise_relative_reduction": -1.4906591162297982,
+      "seeds_favouring_power_coherence": 0,
+      "seed_count": 8,
+      "completion": {
+        "legacy": {
+          "completed_maximum_budget": 2588,
+          "line_search_failed": 484
+        },
+        "power_coherence": {
+          "completed_maximum_budget": 2474,
+          "line_search_failed": 598
+        }
+      },
+      "inference_status": "failure_aware_descriptive_only_includes_terminated_arms"
+    },
+    {
+      "endpoint": "Restart destination chart, pooled",
+      "legacy_mean": 0.008847378354618293,
+      "power_coherence_mean": 0.009377690183227075,
+      "mean_seedwise_difference": -0.0005303118286087837,
+      "mean_seedwise_relative_reduction": null,
+      "seeds_favouring_power_coherence": 0,
+      "seed_count": 8,
+      "completion": {
+        "complete_pair_count": 12276,
+        "expected_pair_count": 12288
+      },
+      "inference_status": "incomplete_or_censored_no_paired_inference"
+    }
+  ],
+  "quotient_reference_contrasts": [
+    {
+      "policy": "Adam 4096, conventional",
+      "failure_retaining_mean_difference_vs_reference": -0.3861536400691134,
+      "seeds_below_reference": 8,
+      "seed_count": 8,
+      "long_incomplete_endpoint_row_count": 0,
+      "complete_contrast_row_count": 3072,
+      "registered_inference_status": "family_incomplete_no_joint_inference"
+    },
+    {
+      "policy": "Adam 4096, power--coherence",
+      "failure_retaining_mean_difference_vs_reference": -0.3869840280941548,
+      "seeds_below_reference": 8,
+      "seed_count": 8,
+      "long_incomplete_endpoint_row_count": 0,
+      "complete_contrast_row_count": 3072,
+      "registered_inference_status": "family_incomplete_no_joint_inference"
+    },
+    {
+      "policy": "L-BFGS 320, conventional",
+      "failure_retaining_mean_difference_vs_reference": -0.34773759787243463,
+      "seeds_below_reference": 8,
+      "seed_count": 8,
+      "long_incomplete_endpoint_row_count": 484,
+      "complete_contrast_row_count": 2588,
+      "registered_inference_status": "family_incomplete_no_joint_inference"
+    },
+    {
+      "policy": "L-BFGS 320, power--coherence",
+      "failure_retaining_mean_difference_vs_reference": -0.2861070011056075,
+      "seeds_below_reference": 8,
+      "seed_count": 8,
+      "long_incomplete_endpoint_row_count": 598,
+      "complete_contrast_row_count": 2474,
+      "registered_inference_status": "family_incomplete_no_joint_inference"
+    }
+  ],
+  "observation_bridge": {
+    "verified_observation_key_count": 3072,
+    "expected_observation_key_count": 3072,
+    "all_observation_and_initial_state_bridges_passed": true
+  },
+  "rendered_tables": [
+    "paper/tables/projective_long_horizon_quasi_newton_summary.tex",
+    "arxiv_report/tables/projective_long_horizon_quasi_newton_summary.tex"
+  ]
+}

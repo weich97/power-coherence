@@ -1,0 +1,71 @@
+{
+  "selected_rates": {
+    "legacy/analytic": 0.003,
+    "legacy/finite_snapshot": 0.003,
+    "power_coherence/analytic": 0.003,
+    "power_coherence/finite_snapshot": 0.003,
+    "damas_fista/analytic": 0.0003,
+    "damas_fista/finite_snapshot": 0.0003
+  },
+  "mean_shape_l1": {
+    "legacy/analytic/0.0001": 0.8321000921229521,
+    "legacy/analytic/0.0003": 0.7043949965801504,
+    "legacy/analytic/0.001": 0.5926806495214502,
+    "legacy/analytic/0.0015": 0.5293227390179204,
+    "legacy/analytic/0.003": 0.43284616541738313,
+    "legacy/analytic/0.01": null,
+    "legacy/finite_snapshot/0.0001": 0.8372412874466844,
+    "legacy/finite_snapshot/0.0003": 0.6872935811471608,
+    "legacy/finite_snapshot/0.001": 0.6032318676718407,
+    "legacy/finite_snapshot/0.0015": 0.5320188527305921,
+    "legacy/finite_snapshot/0.003": 0.4450627639889717,
+    "legacy/finite_snapshot/0.01": null,
+    "power_coherence/analytic/0.0001": 0.8298907325499587,
+    "power_coherence/analytic/0.0003": 0.6924826817380058,
+    "power_coherence/analytic/0.001": 0.5984967914927337,
+    "power_coherence/analytic/0.0015": 0.5355123232325746,
+    "power_coherence/analytic/0.003": 0.44248211399341625,
+    "power_coherence/analytic/0.01": null,
+    "power_coherence/finite_snapshot/0.0001": 0.8349038215561045,
+    "power_coherence/finite_snapshot/0.0003": 0.6747368836982383,
+    "power_coherence/finite_snapshot/0.001": 0.5973885974122418,
+    "power_coherence/finite_snapshot/0.0015": 0.5456262020290725,
+    "power_coherence/finite_snapshot/0.003": 0.4371457011956308,
+    "power_coherence/finite_snapshot/0.01": null,
+    "damas_fista/analytic/0.0001": 0.6307729071971094,
+    "damas_fista/analytic/0.0003": 0.6024137973828675,
+    "damas_fista/analytic/0.001": 0.6376912479288342,
+    "damas_fista/analytic/0.0015": 0.6681292025127932,
+    "damas_fista/analytic/0.003": 0.7201376307386688,
+    "damas_fista/analytic/0.01": 0.7769606258158889,
+    "damas_fista/finite_snapshot/0.0001": 0.6314100569394392,
+    "damas_fista/finite_snapshot/0.0003": 0.6038148631546225,
+    "damas_fista/finite_snapshot/0.001": 0.6390899220368522,
+    "damas_fista/finite_snapshot/0.0015": 0.6702549731471419,
+    "damas_fista/finite_snapshot/0.003": 0.7201507860434938,
+    "damas_fista/finite_snapshot/0.01": 0.7856108603769265
+  },
+  "excluded_failed_candidates": [
+    "legacy/analytic/0.01",
+    "legacy/finite_snapshot/0.01",
+    "power_coherence/analytic/0.01",
+    "power_coherence/finite_snapshot/0.01"
+  ],
+  "evaluation_used": false,
+  "protocol_sha256": "d04084f640aa8e47a8f1910eb6ac6cb6afae2c01fc666fcfc37e0153fee648b1",
+  "development_results": [
+    {
+      "path": "results/feedback_training_rate_extension_v1/development/seed_2029/result.json",
+      "sha256": "2edea9b984f28f37321de4f6dfc228d60bdb4ba937bfd0d528d2198433e39b8c"
+    },
+    {
+      "path": "results/feedback_training_rate_extension_v1/development/seed_2039/result.json",
+      "sha256": "06e1c373d4d7fbb9faaab8d327f0c63c874f3045470a2e710fe81b13076a842d"
+    },
+    {
+      "path": "results/feedback_training_rate_extension_v1/development/seed_2053/result.json",
+      "sha256": "0ad0f508cf93dc371a970f47683ef8394a569b24d0e36e8bb79f42160f0310c1"
+    }
+  ],
+  "scope": "One bounded development-only extension. Original evaluation observations are exposed descriptive follow-up data, not independent confirmation."
+}

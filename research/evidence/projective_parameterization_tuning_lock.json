@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "status": "locked_before_confirmatory_results",
+  "paper_evidence_eligible": false,
+  "protocol_sha256": "344b3bc686c8ebdce306eded1108164879eef4e2652e7d71a84f8e38d485943d",
+  "selection_rule": "Select one step size per representation by the lowest mean terminal common physical objective, averaged over both initializer origins, all six source families, and all three development seeds; break an exact tie in favor of the smaller step size.",
+  "tuning_seeds": [
+    7,
+    11,
+    13
+  ],
+  "step_size_candidates": [
+    0.001,
+    0.002,
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1,
+    0.2
+  ],
+  "selected_step_size": {
+    "legacy": 0.002,
+    "power_coherence": 0.05
+  },
+  "selection_summary": {
+    "legacy": {
+      "candidate_terminal_objective_mean": {
+        "0.001": 0.02511288458481431,
+        "0.002": 0.023813787278615765,
+        "0.005": 0.030123372251788776,
+        "0.01": 0.05706334626302123,
+        "0.02": 0.06074493424966931,
+        "0.05": 0.0821797682179345,
+        "0.1": 0.1264032270345423,
+        "0.2": 0.2168654047159685
+      },
+      "selected": 0.002,
+      "observation_count_per_candidate": 36
+    },
+    "power_coherence": {
+      "candidate_terminal_objective_mean": {
+        "0.001": 0.15424432098451588,
+        "0.002": 0.08720246379056738,
+        "0.005": 0.041529009066936046,
+        "0.01": 0.024199181417417195,
+        "0.02": 0.01709601607742823,
+        "0.05": 0.0154952607376294,
+        "0.1": 0.017780880702452526,
+        "0.2": 0.04932299393436147
+      },
+      "selected": 0.05,
+      "observation_count_per_candidate": 36
+    }
+  },
+  "input_results": [
+    {
+      "seed": 7,
+      "path": "outputs\\projective_parameterization_control\\tuning\\seed_7\\result.json",
+      "sha256": "6aef365e313be30ed3f62a43b32c727815b6e6ad773f8c7e244985d223ec294c"
+    },
+    {
+      "seed": 11,
+      "path": "outputs\\projective_parameterization_control\\tuning\\seed_11\\result.json",
+      "sha256": "40b9c5836b80fa0257aea66cbba88852bc520c13fb6a98a5a62d3a56666f4aaa"
+    },
+    {
+      "seed": 13,
+      "path": "outputs\\projective_parameterization_control\\tuning\\seed_13\\result.json",
+      "sha256": "5aae6ceff7d9ace8494d99a96481ddf802a21824310bd431148071142efdf0d7"
+    }
+  ],
+  "confirmatory_results_absent_when_locked": true,
+  "runtime_versions": {
+    "python": "3.12.10",
+    "numpy": "2.4.6",
+    "torch": "2.12.1+cpu"
+  },
+  "projective_equivalence": {
+    "legacy_to_power_coherence": "For strictly positive q in S_l=diag(q)+LL*, t=trace(S_l), set p_i=(q_i+||L_i||^2)/t and Z_i=L_i/sqrt(q_i); then S_PC(p,Z)=S_l/t.",
+    "power_coherence_to_legacy": "For S_PC=diag(d)+WW*, c=sum_i d_i, set q=d/c and L=W/sqrt(c); then diag(q)+LL*=S_PC/c.",
+    "consequence": "With a fitted positive CSM scale, both rank-r constructions parameterize the same projective covariance family in the strictly positive diagonal-residual interior and have the same closure; a controlled difference is an optimization-coordinate effect, not a representational-capacity effect."
+  }
+}

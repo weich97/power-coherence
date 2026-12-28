@@ -1,0 +1,276 @@
+{
+ "description": "PC relative to Conventional with separate power/factor rates, lambda=0, 80 updates, both arrays, eight paired seeds. Shape: within-seed relative reduction of shape-L1 (%). IoU: absolute gain in percentage points. ci95: Student-t over eight seeds.",
+ "families": [
+  "point",
+  "line",
+  "arc",
+  "coherent_line",
+  "coherent_arc",
+  "turbine_blade"
+ ],
+ "origins": [
+  "legacy_trained",
+  "power_coherence_trained",
+  "deterministic"
+ ],
+ "values": {
+  "legacy_trained": {
+   "point": {
+    "shape_mean": 3.942304103028201,
+    "shape_ci95": [
+     0.6170321216994519,
+     7.26757608435695
+    ],
+    "shape_favorable": 7,
+    "iou_mean_pp": -0.4228034697007388,
+    "iou_ci95_pp": [
+     -1.0920814450472949,
+     0.2464745056458174
+    ],
+    "iou_favorable": 4
+   },
+   "line": {
+    "shape_mean": -1.4579200926756437,
+    "shape_ci95": [
+     -13.74243194046159,
+     10.8265917551103
+    ],
+    "shape_favorable": 4,
+    "iou_mean_pp": 0.035258615389466286,
+    "iou_ci95_pp": [
+     -0.8327233936237244,
+     0.903240624402657
+    ],
+    "iou_favorable": 5
+   },
+   "arc": {
+    "shape_mean": 5.041171150090888,
+    "shape_ci95": [
+     2.8070502354122726,
+     7.275292064769502
+    ],
+    "shape_favorable": 7,
+    "iou_mean_pp": 0.5309178028255701,
+    "iou_ci95_pp": [
+     -0.15594899612793495,
+     1.217784601779075
+    ],
+    "iou_favorable": 5
+   },
+   "coherent_line": {
+    "shape_mean": 43.46161693996321,
+    "shape_ci95": [
+     42.46298428452172,
+     44.4602495954047
+    ],
+    "shape_favorable": 8,
+    "iou_mean_pp": 26.91141836112365,
+    "iou_ci95_pp": [
+     24.12484698101583,
+     29.697989741231478
+    ],
+    "iou_favorable": 8
+   },
+   "coherent_arc": {
+    "shape_mean": 39.75799223980341,
+    "shape_ci95": [
+     36.46058112208966,
+     43.05540335751716
+    ],
+    "shape_favorable": 8,
+    "iou_mean_pp": 28.22448860097211,
+    "iou_ci95_pp": [
+     27.100647845122346,
+     29.34832935682187
+    ],
+    "iou_favorable": 8
+   },
+   "turbine_blade": {
+    "shape_mean": 20.43539462772094,
+    "shape_ci95": [
+     18.39735310537631,
+     22.473436150065567
+    ],
+    "shape_favorable": 8,
+    "iou_mean_pp": 14.663863461464643,
+    "iou_ci95_pp": [
+     12.401991063900667,
+     16.92573585902862
+    ],
+    "iou_favorable": 8
+   }
+  },
+  "power_coherence_trained": {
+   "point": {
+    "shape_mean": 1.6600320435346987,
+    "shape_ci95": [
+     -2.7961759288570622,
+     6.11624001592646
+    ],
+    "shape_favorable": 6,
+    "iou_mean_pp": -0.49459729925729334,
+    "iou_ci95_pp": [
+     -1.0211560794370236,
+     0.03196148092243691
+    ],
+    "iou_favorable": 2
+   },
+   "line": {
+    "shape_mean": -0.6836877762914402,
+    "shape_ci95": [
+     -8.612664643804168,
+     7.245289091221287
+    ],
+    "shape_favorable": 4,
+    "iou_mean_pp": -0.6404817802831531,
+    "iou_ci95_pp": [
+     -1.2767111003854938,
+     -0.004252460180812368
+    ],
+    "iou_favorable": 2
+   },
+   "arc": {
+    "shape_mean": 2.741486927444944,
+    "shape_ci95": [
+     0.06092785545335433,
+     5.422045999436534
+    ],
+    "shape_favorable": 7,
+    "iou_mean_pp": 0.42531820945441723,
+    "iou_ci95_pp": [
+     -0.26081362669824426,
+     1.1114500456070788
+    ],
+    "iou_favorable": 5
+   },
+   "coherent_line": {
+    "shape_mean": 43.14579587681635,
+    "shape_ci95": [
+     42.302526451906516,
+     43.989065301726185
+    ],
+    "shape_favorable": 8,
+    "iou_mean_pp": 26.469437882769853,
+    "iou_ci95_pp": [
+     23.607843793973668,
+     29.331031971566034
+    ],
+    "iou_favorable": 8
+   },
+   "coherent_arc": {
+    "shape_mean": 39.97365918281622,
+    "shape_ci95": [
+     36.649289043007144,
+     43.2980293226253
+    ],
+    "shape_favorable": 8,
+    "iou_mean_pp": 28.146204660879448,
+    "iou_ci95_pp": [
+     26.357218248989227,
+     29.93519107276967
+    ],
+    "iou_favorable": 8
+   },
+   "turbine_blade": {
+    "shape_mean": 19.9107391771661,
+    "shape_ci95": [
+     18.45426736371178,
+     21.36721099062042
+    ],
+    "shape_favorable": 8,
+    "iou_mean_pp": 13.745115179335698,
+    "iou_ci95_pp": [
+     12.145030070366143,
+     15.345200288305255
+    ],
+    "iou_favorable": 8
+   }
+  },
+  "deterministic": {
+   "point": {
+    "shape_mean": 35.2059774105517,
+    "shape_ci95": [
+     33.4300578016061,
+     36.981897019497296
+    ],
+    "shape_favorable": 8,
+    "iou_mean_pp": 18.424125843739603,
+    "iou_ci95_pp": [
+     16.436004138695083,
+     20.412247548784123
+    ],
+    "iou_favorable": 8
+   },
+   "line": {
+    "shape_mean": 30.10762197248713,
+    "shape_ci95": [
+     27.23159916463426,
+     32.98364478034
+    ],
+    "shape_favorable": 8,
+    "iou_mean_pp": 10.36751288920641,
+    "iou_ci95_pp": [
+     7.69090477725104,
+     13.044121001161779
+    ],
+    "iou_favorable": 8
+   },
+   "arc": {
+    "shape_mean": 31.96946343863013,
+    "shape_ci95": [
+     30.57612256511825,
+     33.36280431214201
+    ],
+    "shape_favorable": 8,
+    "iou_mean_pp": 15.84515004651621,
+    "iou_ci95_pp": [
+     14.313231714474114,
+     17.377068378558306
+    ],
+    "iou_favorable": 8
+   },
+   "coherent_line": {
+    "shape_mean": 19.578494227739533,
+    "shape_ci95": [
+     17.38700489356445,
+     21.769983561914618
+    ],
+    "shape_favorable": 8,
+    "iou_mean_pp": 16.106031375238672,
+    "iou_ci95_pp": [
+     14.346557004880294,
+     17.865505745597048
+    ],
+    "iou_favorable": 8
+   },
+   "coherent_arc": {
+    "shape_mean": 21.6931383067902,
+    "shape_ci95": [
+     18.23197107104375,
+     25.15430554253665
+    ],
+    "shape_favorable": 8,
+    "iou_mean_pp": 20.479592646006495,
+    "iou_ci95_pp": [
+     19.260012596009453,
+     21.699172696003536
+    ],
+    "iou_favorable": 8
+   },
+   "turbine_blade": {
+    "shape_mean": 8.876956655041944,
+    "shape_ci95": [
+     7.360019984979388,
+     10.3938933251045
+    ],
+    "shape_favorable": 8,
+    "iou_mean_pp": 6.269457039888948,
+    "iou_ci95_pp": [
+     5.363092169887638,
+     7.175821909890258
+    ],
+    "iou_favorable": 8
+   }
+  }
+ }
+}

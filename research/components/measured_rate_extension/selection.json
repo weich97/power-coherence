@@ -1,0 +1,1069 @@
+{
+  "status": "finite_grid_policies_locked",
+  "selected": [
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.05,
+      "score": 0.523230228425756,
+      "grid_boundary": false
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.5,
+      "score": 0.24528203910942803,
+      "grid_boundary": false
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.05,
+      "score": 0.5204510816325575,
+      "grid_boundary": false
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.5,
+      "score": 0.24412567218986608,
+      "grid_boundary": false
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.02,
+      "score": 0.5203183328701277,
+      "grid_boundary": false
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.5,
+      "score": 0.24842499724805017,
+      "grid_boundary": false
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.01,
+      "score": 0.5307875837141511,
+      "grid_boundary": false
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.5,
+      "score": 0.25091232523574664,
+      "grid_boundary": false
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.01,
+      "score": 0.5408127852163072,
+      "grid_boundary": false
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.5,
+      "score": 0.2540704088738072,
+      "grid_boundary": false
+    }
+  ],
+  "scores": [
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.0005,
+      "score": 1.0068135701835492
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.001,
+      "score": 0.9124659190406906
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.002,
+      "score": 0.7812301462652992
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.005,
+      "score": 0.6635183116978844
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.01,
+      "score": 0.6142022481324982
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.02,
+      "score": 0.5721244802330173
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.05,
+      "score": 0.523230228425756
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.1,
+      "score": 0.525134669858857
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.2,
+      "score": 0.5900708993444335
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.5,
+      "score": 0.8247866878065011
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.75,
+      "score": 1.0067808505168743
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 1.0,
+      "score": 1.1573979711465243
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 2.0,
+      "score": 1.4836822798696614
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 5.0,
+      "score": 1.7673132416218689
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.0005,
+      "score": 1.4915992439129933
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.001,
+      "score": 1.4694198927300122
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.002,
+      "score": 1.4210280046119526
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.005,
+      "score": 1.275405804568765
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.01,
+      "score": 1.0912050903685349
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.02,
+      "score": 0.8653637214569048
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.05,
+      "score": 0.5425802458309184
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.1,
+      "score": 0.34115815415220746
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.2,
+      "score": 0.2594674691810446
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.5,
+      "score": 0.24528203910942803
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.75,
+      "score": 0.25455490238754086
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 1.0,
+      "score": 0.27129311350274216
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 2.0,
+      "score": 0.3513610545693144
+    },
+    {
+      "epsilon": 0.001,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 5.0,
+      "score": null
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.0005,
+      "score": 0.9352068105491541
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.001,
+      "score": 0.8082747099089758
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.002,
+      "score": 0.700057261407712
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.005,
+      "score": 0.6245576234608047
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.01,
+      "score": 0.5826006634423961
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.02,
+      "score": 0.5406292670611608
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.05,
+      "score": 0.5204510816325575
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.1,
+      "score": 0.5708076502222799
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.2,
+      "score": 0.7043821686236871
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.5,
+      "score": 1.082105844623625
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.75,
+      "score": 1.2894355216942266
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 1.0,
+      "score": 1.4239932765058203
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 2.0,
+      "score": 1.6739263615365756
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 5.0,
+      "score": 1.870118943479775
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.0005,
+      "score": 1.4838502866736913
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.001,
+      "score": 1.4521321494363795
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.002,
+      "score": 1.3831474705267761
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.005,
+      "score": 1.201401526055767
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.01,
+      "score": 1.0044789295748804
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.02,
+      "score": 0.7792005893369178
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.05,
+      "score": 0.45094876711146303
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.1,
+      "score": 0.29580077129063637
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.2,
+      "score": 0.24923274264076334
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.5,
+      "score": 0.24412567218986608
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.75,
+      "score": 0.25558399312240254
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 1.0,
+      "score": 0.27084586274741734
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 2.0,
+      "score": 0.3556074481141769
+    },
+    {
+      "epsilon": 0.003,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 5.0,
+      "score": null
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.0005,
+      "score": 0.825860884566765
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.001,
+      "score": 0.7134540075972928
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.002,
+      "score": 0.651164970492239
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.005,
+      "score": 0.5935484480723149
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.01,
+      "score": 0.5500573127367402
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.02,
+      "score": 0.5203183328701277
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.05,
+      "score": 0.560826048212873
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.1,
+      "score": 0.682050200926382
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.2,
+      "score": 0.9267342673183161
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.5,
+      "score": 1.3853808144728341
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.75,
+      "score": 1.5511203039500672
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 1.0,
+      "score": 1.6484907592757274
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 2.0,
+      "score": 1.8180142369984233
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 5.0,
+      "score": 1.9417138788322945
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.0005,
+      "score": 1.4673573962375945
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.001,
+      "score": 1.4152842941088866
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.002,
+      "score": 1.311881674548327
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.005,
+      "score": 1.0948188855486403
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.01,
+      "score": 0.9009437336254928
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.02,
+      "score": 0.6801572899613003
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.05,
+      "score": 0.39937310371190143
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.1,
+      "score": 0.29063749641685166
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.2,
+      "score": 0.2528862768394799
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.5,
+      "score": 0.24842499724805017
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.75,
+      "score": 0.25900762227211294
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 1.0,
+      "score": 0.27760480527403
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 2.0,
+      "score": 0.36662926352293473
+    },
+    {
+      "epsilon": 0.01,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 5.0,
+      "score": null
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.0005,
+      "score": 0.7371252996604996
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.001,
+      "score": 0.6705911973186132
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.002,
+      "score": 0.6259179029003374
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.005,
+      "score": 0.5704037639717598
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.01,
+      "score": 0.5307875837141511
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.02,
+      "score": 0.5332297098922864
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.05,
+      "score": 0.6515119440306377
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.1,
+      "score": 0.8681813805958646
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.2,
+      "score": 1.211848371867406
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.5,
+      "score": 1.6074209356375333
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.75,
+      "score": 1.726700480711662
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 1.0,
+      "score": 1.7936766295783264
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 2.0,
+      "score": 1.9075346644652091
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 5.0,
+      "score": 1.9812762198475118
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.0005,
+      "score": 1.4373944337758642
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.001,
+      "score": 1.3535839911908079
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.002,
+      "score": 1.2159551294509972
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.005,
+      "score": 0.9898652499173319
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.01,
+      "score": 0.8030922092960379
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.02,
+      "score": 0.6122954059286978
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.05,
+      "score": 0.39513026030555287
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.1,
+      "score": 0.2996848102890502
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.2,
+      "score": 0.25796736221192246
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.5,
+      "score": 0.25091232523574664
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.75,
+      "score": 0.265626971057411
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 1.0,
+      "score": 0.2836245199886419
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 2.0,
+      "score": 0.38805569680986424
+    },
+    {
+      "epsilon": 0.03,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 5.0,
+      "score": null
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.0005,
+      "score": 0.6988856693108877
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.001,
+      "score": 0.6572812858779552
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.002,
+      "score": 0.619526202900935
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.005,
+      "score": 0.5581826396328581
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.01,
+      "score": 0.5408127852163072
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.02,
+      "score": 0.6038114138494777
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.05,
+      "score": 0.8488961934706586
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.1,
+      "score": 1.1870333942147973
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.2,
+      "score": 1.5126925070407025
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.5,
+      "score": 1.7913903886989009
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 0.75,
+      "score": 1.869164298146458
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 1.0,
+      "score": 1.910807913979568
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 2.0,
+      "score": 1.9744467329507496
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "representation": "legacy",
+      "learning_rate": 5.0,
+      "score": 2.0103870091465237
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.0005,
+      "score": 1.3715045867161562
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.001,
+      "score": 1.2454442161287966
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.002,
+      "score": 1.0862971352318584
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.005,
+      "score": 0.8720295767662888
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.01,
+      "score": 0.7203258697764349
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.02,
+      "score": 0.5884990506505562
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.05,
+      "score": 0.4060700768552257
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.1,
+      "score": 0.31099602352764644
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.2,
+      "score": 0.25884698045119053
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.5,
+      "score": 0.2540704088738072
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 0.75,
+      "score": 0.2756105426299033
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 1.0,
+      "score": 0.3004225859955206
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 2.0,
+      "score": 0.4251942789697714
+    },
+    {
+      "epsilon": 0.1,
+      "objective": "measured_full",
+      "representation": "power_coherence",
+      "learning_rate": 5.0,
+      "score": null
+    }
+  ],
+  "boundary_policy": "Stop at this fixed grid ending at 5. Retain any boundary optimum without further expansion.",
+  "fresh_confirmation": false
+}

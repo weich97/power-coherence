@@ -1,0 +1,347 @@
+{
+  "schema_version": 1,
+  "experiment": "projective_anchor_weight_sweep_same_s0_v1",
+  "status": "locked_before_confirmatory_results",
+  "paper_evidence_eligible": false,
+  "protocol_sha256": "a907bea2665c083f66480900cbdb6de5a667a1f2d7a0cc2305b2983e3fb919d0",
+  "anchor_weight_keys": [
+    "0",
+    "0.0125",
+    "0.05",
+    "0.2",
+    "0.8"
+  ],
+  "development_seeds": [
+    7,
+    11,
+    13
+  ],
+  "selection_update": 80,
+  "step_size_candidates": [
+    0.0001,
+    0.0002,
+    0.0005,
+    0.001,
+    0.002,
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    0.5,
+    1.0
+  ],
+  "selection_rule": "For each anchor weight and representation, select the candidate with the lowest mean 80-update objective at that anchor weight, averaged equally over the three development seeds, both initializer origins, and all six source families; break an exact tie toward the smaller step size.",
+  "selected_step_size": {
+    "0": {
+      "legacy": 0.002,
+      "power_coherence": 0.05
+    },
+    "0.0125": {
+      "legacy": 0.001,
+      "power_coherence": 0.05
+    },
+    "0.05": {
+      "legacy": 0.002,
+      "power_coherence": 0.02
+    },
+    "0.2": {
+      "legacy": 0.002,
+      "power_coherence": 0.05
+    },
+    "0.8": {
+      "legacy": 0.002,
+      "power_coherence": 0.02
+    }
+  },
+  "selection_summary": {
+    "0": {
+      "legacy": {
+        "candidate_terminal_objective_mean": {
+          "0.0001": 0.07725188405149513,
+          "0.0002": 0.04265958608852492,
+          "0.0005": 0.02145928216891156,
+          "0.001": 0.015862533822655678,
+          "0.002": 0.015450733894896176,
+          "0.005": 0.018855792082225282,
+          "0.01": 0.04323437393436001,
+          "0.02": 0.044866431957214244,
+          "0.05": 0.05628786521912035,
+          "0.1": 0.08195049234200269,
+          "0.2": 0.1603964370313204,
+          "0.5": 0.3488274916437351,
+          "1": 0.5111252026011547
+        },
+        "selected": 0.002,
+        "observation_count_per_candidate": 36
+      },
+      "power_coherence": {
+        "candidate_terminal_objective_mean": {
+          "0.0001": 0.3750856632573737,
+          "0.0002": 0.34809318164156544,
+          "0.0005": 0.2549410922349327,
+          "0.001": 0.1594893749182423,
+          "0.002": 0.08566236925414866,
+          "0.005": 0.038093586387630135,
+          "0.01": 0.01990982106912674,
+          "0.02": 0.011964662401523028,
+          "0.05": 0.009518165438849892,
+          "0.1": 0.013115236406318016,
+          "0.2": 0.04332455687431826,
+          "0.5": 0.06029276712797582,
+          "1": 0.08154182679330309
+        },
+        "selected": 0.05,
+        "observation_count_per_candidate": 36
+      }
+    },
+    "0.0125": {
+      "legacy": {
+        "candidate_terminal_objective_mean": {
+          "0.0001": 0.07792469499529237,
+          "0.0002": 0.043944967639011644,
+          "0.0005": 0.023775000163974862,
+          "0.001": 0.018754067287469905,
+          "0.002": 0.019040139624848962,
+          "0.005": 0.02615493360078997,
+          "0.01": 0.056683980549375214,
+          "0.02": 0.06046833392853538,
+          "0.05": 0.0739131207163963,
+          "0.1": 0.1015225235476262,
+          "0.2": 0.1792517538803319,
+          "0.5": 0.37097107753571534,
+          "1": 0.537365952713622
+        },
+        "selected": 0.001,
+        "observation_count_per_candidate": 36
+      },
+      "power_coherence": {
+        "candidate_terminal_objective_mean": {
+          "0.0001": 0.37514210926989716,
+          "0.0002": 0.34819653288771707,
+          "0.0005": 0.25512919166228837,
+          "0.001": 0.1597986955764807,
+          "0.002": 0.08624432537342525,
+          "0.005": 0.039144027965246804,
+          "0.01": 0.021417125050599378,
+          "0.02": 0.013672555732126866,
+          "0.05": 0.01247127881894509,
+          "0.1": 0.015177068093584644,
+          "0.2": 0.04488743577773372,
+          "0.5": 0.062303389629556075,
+          "1": 0.0808648795613812
+        },
+        "selected": 0.05,
+        "observation_count_per_candidate": 36
+      }
+    },
+    "0.05": {
+      "legacy": {
+        "candidate_terminal_objective_mean": {
+          "0.0001": 0.07990076271299687,
+          "0.0002": 0.04757043218705803,
+          "0.0005": 0.02964907349087298,
+          "0.001": 0.025214141183015373,
+          "0.002": 0.024318604652459424,
+          "0.005": 0.03099939263322287,
+          "0.01": 0.054889483687778316,
+          "0.02": 0.05760192545130849,
+          "0.05": 0.07675559717851381,
+          "0.1": 0.11591166977046265,
+          "0.2": 0.20202196637789407,
+          "0.5": 0.4147926974627707,
+          "1": 0.5978794938160313
+        },
+        "selected": 0.002,
+        "observation_count_per_candidate": 36
+      },
+      "power_coherence": {
+        "candidate_terminal_objective_mean": {
+          "0.0001": 0.3753077502672871,
+          "0.0002": 0.348520590716766,
+          "0.0005": 0.2557980050332844,
+          "0.001": 0.16077577827187875,
+          "0.002": 0.0877695388885008,
+          "0.005": 0.04128196677710447,
+          "0.01": 0.023791782557964325,
+          "0.02": 0.016453051525685523,
+          "0.05": 0.016582786635909643,
+          "0.1": 0.018671817430812452,
+          "0.2": 0.04815905841274394,
+          "0.5": 0.059820946771651506,
+          "1": 0.07661685942568713
+        },
+        "selected": 0.02,
+        "observation_count_per_candidate": 36
+      }
+    },
+    "0.2": {
+      "legacy": {
+        "candidate_terminal_objective_mean": {
+          "0.0001": 0.08723800303414464,
+          "0.0002": 0.059440349280420274,
+          "0.0005": 0.04263242059904668,
+          "0.001": 0.032938149007451206,
+          "0.002": 0.02579474844969809,
+          "0.005": 0.028270340550483927,
+          "0.01": 0.05205421874092685,
+          "0.02": 0.052204173575672835,
+          "0.05": 0.054017053425519004,
+          "0.1": 0.07647290512815946,
+          "0.2": 0.15964101759406427,
+          "0.5": 0.44081850267118877,
+          "1": 0.6987691641681724
+        },
+        "selected": 0.002,
+        "observation_count_per_candidate": 36
+      },
+      "power_coherence": {
+        "candidate_terminal_objective_mean": {
+          "0.0001": 0.37579944129619336,
+          "0.0002": 0.3494811885886722,
+          "0.0005": 0.2578899877456327,
+          "0.001": 0.16382665608802605,
+          "0.002": 0.09108648943300876,
+          "0.005": 0.04382474060791234,
+          "0.01": 0.025807208549748693,
+          "0.02": 0.01828814737705721,
+          "0.05": 0.018084567053140037,
+          "0.1": 0.02057264383054442,
+          "0.2": 0.05009474351795183,
+          "0.5": 0.060187666728678674,
+          "1": 0.07959697157558468
+        },
+        "selected": 0.05,
+        "observation_count_per_candidate": 36
+      }
+    },
+    "0.8": {
+      "legacy": {
+        "candidate_terminal_objective_mean": {
+          "0.0001": 0.1095087730532719,
+          "0.0002": 0.08333647357196444,
+          "0.0005": 0.05200758736787571,
+          "0.001": 0.033356066741463214,
+          "0.002": 0.02638759047517346,
+          "0.005": 0.030824551824480295,
+          "0.01": 0.04930933016455836,
+          "0.02": 0.05843993043527007,
+          "0.05": 0.056308586719549365,
+          "0.1": 0.05790576913083593,
+          "0.2": 0.08229281864542928,
+          "0.5": 0.2874471326617317,
+          "1": 0.618199187434382
+        },
+        "selected": 0.002,
+        "observation_count_per_candidate": 36
+      },
+      "power_coherence": {
+        "candidate_terminal_objective_mean": {
+          "0.0001": 0.37651311616516775,
+          "0.0002": 0.35068413491050404,
+          "0.0005": 0.2597945163336893,
+          "0.001": 0.1661966156421436,
+          "0.002": 0.09292195662338701,
+          "0.005": 0.04473127316062649,
+          "0.01": 0.026514836250700884,
+          "0.02": 0.019203699090414576,
+          "0.05": 0.020312811196264293,
+          "0.1": 0.024945289983103674,
+          "0.2": 0.056414408712751336,
+          "0.5": 0.07809273950341675,
+          "1": 0.11339457602136666
+        },
+        "selected": 0.02,
+        "observation_count_per_candidate": 36
+      }
+    }
+  },
+  "input_results": [
+    {
+      "seed": 7,
+      "relative_path": "development/seed_7/result.json",
+      "sha256": "4cd3875077f9a38c93376179b49643d23d341434024a692770da0a119546ae36",
+      "bytes": 8339692,
+      "trained_state_sha256_by_origin": {
+        "legacy_trained": "efd7078bd041ba0387a785002b8df9fe14a4e1514c7cc11bc14bb87729d55474",
+        "power_coherence_trained": "fa1158d8d2e86a5e605d4b28c0714d90c6f8633f0565825ee6e0a3d634a087be"
+      },
+      "observation_sha256_by_family": {
+        "point": "b5a9216b9df8063c7d08ca34c33be49a4969560a60ad821e4a4e185a76a73de1",
+        "line": "a5216e965a5451643195e8d1268d2d6e14f1a4fc671595dc53552f15670f5511",
+        "arc": "eee07f9dd118eb23e7f90703e37792a6c46ede56ee73b84e5a56b76253e6fe7a",
+        "coherent_line": "f4f774de93da2633d93770a8bb787a3e4d4df0c3678a180cb9e306505f709015",
+        "coherent_arc": "c545962007af708f509c4a4590f9b55dad757595cbe6cbcfb1524a2aedcaab7e",
+        "turbine_blade": "8569ae87d0717f57d6cdfc86bc32119a3de23105d8f78b2d232d6cea931650ad"
+      }
+    },
+    {
+      "seed": 11,
+      "relative_path": "development/seed_11/result.json",
+      "sha256": "14048c525b721fdac7167da34a9ed33912c17910fb3dd433b352c5ea6afddbfc",
+      "bytes": 8341372,
+      "trained_state_sha256_by_origin": {
+        "legacy_trained": "e5a0132798963a53793d88101d3dc5f5c380b9517b28740978891bdbbef6e12b",
+        "power_coherence_trained": "0c6744956000baf8ddd7f1e41307d88693773637e4f33bcb01813d88928e5115"
+      },
+      "observation_sha256_by_family": {
+        "point": "7fcc285503e17856de1aa786e77edd15d649b45d5196031ba387823031f3f3ed",
+        "line": "6c46997a23f5f4fe9187dad89e58323e1f9304a3abd8739a530b4a1bc881bbd3",
+        "arc": "d6464f47806175bf886dc53371c6605e085941f4ccb32da553c4fcad15247f8a",
+        "coherent_line": "da361dbb4ba18586990130c2d96e3c77af932c3605ca91cdab13a1e403c5a2e1",
+        "coherent_arc": "aa8c5891ccc44945a93088a7ef39463f9883dd1ae0a847eaace02d9b2b411c26",
+        "turbine_blade": "3fa0dbfe438fc3c93ba7685f16e5585940d95d38b9805072f675e6718470c8e1"
+      }
+    },
+    {
+      "seed": 13,
+      "relative_path": "development/seed_13/result.json",
+      "sha256": "a80fd1a199c415b9c1269d13891dda20316476de0d7f9a85ac8ee5df04446aee",
+      "bytes": 8344907,
+      "trained_state_sha256_by_origin": {
+        "legacy_trained": "37e9f91b8318cd3b41f43f9878ecafcd5764eb3ea2db0a6ad334836508daf5be",
+        "power_coherence_trained": "1efa915e892940c131273891086b20349120e075e3969c811f0884b836bdd2cd"
+      },
+      "observation_sha256_by_family": {
+        "point": "2bccee75e525a02480036539dcc3576cb9fa01003dcd529648b4f41daf488f25",
+        "line": "b9351134326f9312cf62afce66ccdb3a0babf0ae1b552c8a270905b46a9aa36e",
+        "arc": "054c2adcd45ef31fad4752daac856e0f39e8790e54f2f32ec146046e1e64e353",
+        "coherent_line": "57a26aca9c2778dcb5690b1829be367068c9dd5c5655a7d19de37c998a6cd37c",
+        "coherent_arc": "96dd37b288daccb0d5b56c2f6de463da2ca48089360adee4d5c51147d33b0c7e",
+        "turbine_blade": "18e8b89ce4155be26a0b54c17724160e3bf0c4cb6cc35a3606c546d43d12fc40"
+      }
+    }
+  ],
+  "observation_identity_sha256_by_seed_family": {
+    "seed_7/point": "b5a9216b9df8063c7d08ca34c33be49a4969560a60ad821e4a4e185a76a73de1",
+    "seed_7/line": "a5216e965a5451643195e8d1268d2d6e14f1a4fc671595dc53552f15670f5511",
+    "seed_7/arc": "eee07f9dd118eb23e7f90703e37792a6c46ede56ee73b84e5a56b76253e6fe7a",
+    "seed_7/coherent_line": "f4f774de93da2633d93770a8bb787a3e4d4df0c3678a180cb9e306505f709015",
+    "seed_7/coherent_arc": "c545962007af708f509c4a4590f9b55dad757595cbe6cbcfb1524a2aedcaab7e",
+    "seed_7/turbine_blade": "8569ae87d0717f57d6cdfc86bc32119a3de23105d8f78b2d232d6cea931650ad",
+    "seed_11/point": "7fcc285503e17856de1aa786e77edd15d649b45d5196031ba387823031f3f3ed",
+    "seed_11/line": "6c46997a23f5f4fe9187dad89e58323e1f9304a3abd8739a530b4a1bc881bbd3",
+    "seed_11/arc": "d6464f47806175bf886dc53371c6605e085941f4ccb32da553c4fcad15247f8a",
+    "seed_11/coherent_line": "da361dbb4ba18586990130c2d96e3c77af932c3605ca91cdab13a1e403c5a2e1",
+    "seed_11/coherent_arc": "aa8c5891ccc44945a93088a7ef39463f9883dd1ae0a847eaace02d9b2b411c26",
+    "seed_11/turbine_blade": "3fa0dbfe438fc3c93ba7685f16e5585940d95d38b9805072f675e6718470c8e1",
+    "seed_13/point": "2bccee75e525a02480036539dcc3576cb9fa01003dcd529648b4f41daf488f25",
+    "seed_13/line": "b9351134326f9312cf62afce66ccdb3a0babf0ae1b552c8a270905b46a9aa36e",
+    "seed_13/arc": "054c2adcd45ef31fad4752daac856e0f39e8790e54f2f32ec146046e1e64e353",
+    "seed_13/coherent_line": "57a26aca9c2778dcb5690b1829be367068c9dd5c5655a7d19de37c998a6cd37c",
+    "seed_13/coherent_arc": "96dd37b288daccb0d5b56c2f6de463da2ca48089360adee4d5c51147d33b0c7e",
+    "seed_13/turbine_blade": "18e8b89ce4155be26a0b54c17724160e3bf0c4cb6cc35a3606c546d43d12fc40"
+  },
+  "confirmatory_results_absent_when_locked": true,
+  "runtime_versions": {
+    "python": "3.12.10",
+    "numpy": "2.4.6",
+    "torch": "2.12.1+cpu"
+  },
+  "projective_equivalence": {
+    "legacy_to_power_coherence": "For strictly positive q in S_l=diag(q)+LL*, t=trace(S_l), set p_i=(q_i+||L_i||^2)/t and Z_i=L_i/sqrt(q_i); then S_PC(p,Z)=S_l/t.",
+    "power_coherence_to_legacy": "For S_PC=diag(d)+WW*, c=sum_i d_i, set q=d/c and L=W/sqrt(c); then diag(q)+LL*=S_PC/c.",
+    "consequence": "With a fitted positive CSM scale, both rank-r constructions parameterize the same projective covariance family in the strictly positive diagonal-residual interior and have the same closure; a controlled difference is an optimization-coordinate effect, not a representational-capacity effect."
+  }
+}

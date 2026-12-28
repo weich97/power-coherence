@@ -1,0 +1,1247 @@
+{
+  "schema_version": 1,
+  "experiment": "pat_lambda0_two_rate_v1",
+  "status": "complete",
+  "created_at": "2026-09-23T05:29:56.158155+00:00",
+  "protocol": {
+    "path": "evidence/pat_lambda0_two_rate_protocol_v1.json",
+    "sha256": "7faf4633aa229a4a12b6ec1b83a8a98177abcafdf579f833629cae5d5af6008e"
+  },
+  "candidate": {
+    "path": "evidence/pat_lambda0_two_rate_candidate_v1.json",
+    "sha256": "1a74a495f0ed71981b159b87c13ff48eb99b5652340e874656163fdfcd7a3d2e"
+  },
+  "runner": {
+    "path": "code/ai_damas_project_v2/scripts/run_pat_lambda0_two_rate.py",
+    "sha256": "efdd5ef4bb8c80a82776a396f3b506d42de3dd3a032aeaf0e040fe9b0f819492"
+  },
+  "git_ignored_outputs": {
+    "root": "code/ai_damas_project_v2/outputs/pat_lambda0_two_rate_v1",
+    "files": [
+      {
+        "path": "code/ai_damas_project_v2/outputs/pat_lambda0_two_rate_v1/selection_round_0.json",
+        "sha256": "b139abd870b6718fe8805e9306f1cf6a86d14726849bd51dc94167eac83e2eb1"
+      },
+      {
+        "path": "code/ai_damas_project_v2/outputs/pat_lambda0_two_rate_v1/evaluation_manifest.json",
+        "sha256": "9efe90624af8b102d55e9163ad56ef7f4ba12c6eb57961dda9e5b8a154482280"
+      },
+      {
+        "path": "code/ai_damas_project_v2/outputs/pat_lambda0_two_rate_v1/evaluation_compact.json",
+        "sha256": "c710b3d23b30e1ac3bddd355f77eb1d39949bbab350bae5cb65784894824af24"
+      }
+    ]
+  },
+  "development": {
+    "rounds": 1,
+    "status": "locked_before_evaluation",
+    "boundaries": [],
+    "v1_equivalence": {
+      "status": "exact",
+      "compared_trials": 972
+    },
+    "selected": {
+      "legacy": {
+        "scalar": [
+          0.002,
+          0.002
+        ],
+        "two_block": [
+          0.1,
+          0.002
+        ]
+      },
+      "power_coherence": {
+        "scalar": [
+          0.05,
+          0.05
+        ],
+        "two_block": [
+          0.1,
+          0.02
+        ]
+      }
+    },
+    "selection_restricted_to_v1_grid_identical": true,
+    "weighted_development_scores": {
+      "legacy": {
+        "scalar": 0.022007554585191737,
+        "two_block": 0.010020983516167484
+      },
+      "power_coherence": {
+        "scalar": 0.012383412757319297,
+        "two_block": 0.011111320811728045
+      }
+    }
+  },
+  "evaluation": {
+    "policies": {
+      "legacy": {
+        "scalar_v1_lock": [
+          0.002,
+          0.002
+        ],
+        "scalar": [
+          0.002,
+          0.002
+        ],
+        "two_block": [
+          0.1,
+          0.002
+        ]
+      },
+      "power_coherence": {
+        "scalar_v1_lock": [
+          0.05,
+          0.05
+        ],
+        "scalar": [
+          0.05,
+          0.05
+        ],
+        "two_block": [
+          0.1,
+          0.02
+        ]
+      }
+    },
+    "replay_of_v1_one_rate_lock": {
+      "status": "exact",
+      "rows": 576,
+      "maps": 2016
+    },
+    "primary": [
+      {
+        "origin": "legacy_trained",
+        "metric": "csm_error",
+        "updates": 80,
+        "mean_relative_reduction_percent": -4.940351570248477,
+        "ci95": [
+          -8.106767752808556,
+          -1.7739353876883972
+        ],
+        "exact_sign_flip_p": 0.03125,
+        "favorable_seeds": 2,
+        "reading": "Conventional lower"
+      },
+      {
+        "origin": "power_coherence_trained",
+        "metric": "csm_error",
+        "updates": 80,
+        "mean_relative_reduction_percent": -5.296300652636402,
+        "ci95": [
+          -9.281603275925772,
+          -1.3109980293470325
+        ],
+        "exact_sign_flip_p": 0.03125,
+        "favorable_seeds": 2,
+        "reading": "Conventional lower"
+      },
+      {
+        "origin": "deterministic",
+        "metric": "csm_error",
+        "updates": 80,
+        "mean_relative_reduction_percent": -16.054329923297665,
+        "ci95": [
+          -18.393470341712597,
+          -13.715189504882733
+        ],
+        "exact_sign_flip_p": 0.0078125,
+        "favorable_seeds": 0,
+        "reading": "Conventional lower"
+      }
+    ],
+    "secondary_pooled": {
+      "PC_two_rate_vs_Conventional_two_rate": {
+        "20": {
+          "legacy_trained": {
+            "csm_error": {
+              "unit": "percent",
+              "mean": -33.8,
+              "ci95": [
+                -45.18,
+                -22.42
+              ],
+              "favorable_seeds": 0,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "shape_l1": {
+              "unit": "percent",
+              "mean": 20.49,
+              "ci95": [
+                19.53,
+                21.46
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "fp_m20": {
+              "unit": "percent",
+              "mean": 26.78,
+              "ci95": [
+                24.27,
+                29.28
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "recall_m20": {
+              "unit": "percentage_points",
+              "mean": -3.56,
+              "ci95": [
+                -4.5,
+                -2.63
+              ],
+              "favorable_seeds": 0,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "iou_m20": {
+              "unit": "percentage_points",
+              "mean": 6.87,
+              "ci95": [
+                6.38,
+                7.36
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            }
+          },
+          "power_coherence_trained": {
+            "csm_error": {
+              "unit": "percent",
+              "mean": -33.93,
+              "ci95": [
+                -44.09,
+                -23.78
+              ],
+              "favorable_seeds": 0,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "shape_l1": {
+              "unit": "percent",
+              "mean": 20.57,
+              "ci95": [
+                19.71,
+                21.43
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "fp_m20": {
+              "unit": "percent",
+              "mean": 26.22,
+              "ci95": [
+                23.43,
+                29.01
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "recall_m20": {
+              "unit": "percentage_points",
+              "mean": -3.39,
+              "ci95": [
+                -4.22,
+                -2.55
+              ],
+              "favorable_seeds": 0,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "iou_m20": {
+              "unit": "percentage_points",
+              "mean": 6.8,
+              "ci95": [
+                6.21,
+                7.4
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            }
+          },
+          "deterministic": {
+            "csm_error": {
+              "unit": "percent",
+              "mean": -11.8,
+              "ci95": [
+                -12.57,
+                -11.04
+              ],
+              "favorable_seeds": 0,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "shape_l1": {
+              "unit": "percent",
+              "mean": 11.4,
+              "ci95": [
+                10.44,
+                12.35
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "fp_m20": {
+              "unit": "percent",
+              "mean": 11.55,
+              "ci95": [
+                11.36,
+                11.75
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "recall_m20": {
+              "unit": "percentage_points",
+              "mean": -0.31,
+              "ci95": [
+                -0.4,
+                -0.22
+              ],
+              "favorable_seeds": 0,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "iou_m20": {
+              "unit": "percentage_points",
+              "mean": 8.5,
+              "ci95": [
+                8.36,
+                8.64
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            }
+          }
+        },
+        "80": {
+          "legacy_trained": {
+            "csm_error": {
+              "unit": "percent",
+              "mean": -4.94,
+              "ci95": [
+                -8.11,
+                -1.77
+              ],
+              "favorable_seeds": 2,
+              "exact_sign_flip_p": 0.03125
+            },
+            "shape_l1": {
+              "unit": "percent",
+              "mean": 30.01,
+              "ci95": [
+                28.78,
+                31.25
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "fp_m20": {
+              "unit": "percent",
+              "mean": 38.4,
+              "ci95": [
+                35.42,
+                41.38
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "recall_m20": {
+              "unit": "percentage_points",
+              "mean": -2.39,
+              "ci95": [
+                -3.24,
+                -1.54
+              ],
+              "favorable_seeds": 0,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "iou_m20": {
+              "unit": "percentage_points",
+              "mean": 11.66,
+              "ci95": [
+                10.97,
+                12.35
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            }
+          },
+          "power_coherence_trained": {
+            "csm_error": {
+              "unit": "percent",
+              "mean": -5.3,
+              "ci95": [
+                -9.28,
+                -1.31
+              ],
+              "favorable_seeds": 2,
+              "exact_sign_flip_p": 0.03125
+            },
+            "shape_l1": {
+              "unit": "percent",
+              "mean": 29.58,
+              "ci95": [
+                28.3,
+                30.86
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "fp_m20": {
+              "unit": "percent",
+              "mean": 37.7,
+              "ci95": [
+                34.3,
+                41.11
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "recall_m20": {
+              "unit": "percentage_points",
+              "mean": -2.51,
+              "ci95": [
+                -3.34,
+                -1.69
+              ],
+              "favorable_seeds": 0,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "iou_m20": {
+              "unit": "percentage_points",
+              "mean": 11.28,
+              "ci95": [
+                10.64,
+                11.91
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            }
+          },
+          "deterministic": {
+            "csm_error": {
+              "unit": "percent",
+              "mean": -16.05,
+              "ci95": [
+                -18.39,
+                -13.72
+              ],
+              "favorable_seeds": 0,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "shape_l1": {
+              "unit": "percent",
+              "mean": 26.5,
+              "ci95": [
+                25.77,
+                27.23
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "fp_m20": {
+              "unit": "percent",
+              "mean": 23.38,
+              "ci95": [
+                22.67,
+                24.08
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "recall_m20": {
+              "unit": "percentage_points",
+              "mean": 0.41,
+              "ci95": [
+                0.23,
+                0.59
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "iou_m20": {
+              "unit": "percentage_points",
+              "mean": 14.58,
+              "ci95": [
+                14.07,
+                15.09
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            }
+          }
+        }
+      },
+      "PC_one_rate_vs_Conventional_one_rate": {
+        "20": {
+          "legacy_trained": {
+            "csm_error": {
+              "unit": "percent",
+              "mean": 16.1,
+              "ci95": [
+                7.83,
+                24.37
+              ],
+              "favorable_seeds": 7,
+              "exact_sign_flip_p": 0.015625
+            },
+            "shape_l1": {
+              "unit": "percent",
+              "mean": 22.64,
+              "ci95": [
+                21.82,
+                23.46
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "fp_m20": {
+              "unit": "percent",
+              "mean": 41.13,
+              "ci95": [
+                38.68,
+                43.57
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "recall_m20": {
+              "unit": "percentage_points",
+              "mean": -7.34,
+              "ci95": [
+                -8.46,
+                -6.22
+              ],
+              "favorable_seeds": 0,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "iou_m20": {
+              "unit": "percentage_points",
+              "mean": 15.33,
+              "ci95": [
+                14.0,
+                16.66
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            }
+          },
+          "power_coherence_trained": {
+            "csm_error": {
+              "unit": "percent",
+              "mean": 16.55,
+              "ci95": [
+                10.18,
+                22.92
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "shape_l1": {
+              "unit": "percent",
+              "mean": 22.35,
+              "ci95": [
+                21.13,
+                23.58
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "fp_m20": {
+              "unit": "percent",
+              "mean": 41.17,
+              "ci95": [
+                38.8,
+                43.54
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "recall_m20": {
+              "unit": "percentage_points",
+              "mean": -7.44,
+              "ci95": [
+                -8.44,
+                -6.45
+              ],
+              "favorable_seeds": 0,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "iou_m20": {
+              "unit": "percentage_points",
+              "mean": 15.18,
+              "ci95": [
+                13.57,
+                16.78
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            }
+          },
+          "deterministic": {
+            "csm_error": {
+              "unit": "percent",
+              "mean": 10.18,
+              "ci95": [
+                9.58,
+                10.78
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "shape_l1": {
+              "unit": "percent",
+              "mean": 11.07,
+              "ci95": [
+                10.92,
+                11.22
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "fp_m20": {
+              "unit": "percent",
+              "mean": 5.37,
+              "ci95": [
+                5.09,
+                5.66
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "recall_m20": {
+              "unit": "percentage_points",
+              "mean": -0.12,
+              "ci95": [
+                -0.15,
+                -0.1
+              ],
+              "favorable_seeds": 0,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "iou_m20": {
+              "unit": "percentage_points",
+              "mean": 4.19,
+              "ci95": [
+                3.97,
+                4.42
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            }
+          }
+        },
+        "80": {
+          "legacy_trained": {
+            "csm_error": {
+              "unit": "percent",
+              "mean": 36.5,
+              "ci95": [
+                33.62,
+                39.38
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "shape_l1": {
+              "unit": "percent",
+              "mean": 34.59,
+              "ci95": [
+                33.46,
+                35.73
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "fp_m20": {
+              "unit": "percent",
+              "mean": 54.75,
+              "ci95": [
+                52.42,
+                57.08
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "recall_m20": {
+              "unit": "percentage_points",
+              "mean": -7.92,
+              "ci95": [
+                -8.97,
+                -6.87
+              ],
+              "favorable_seeds": 0,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "iou_m20": {
+              "unit": "percentage_points",
+              "mean": 23.35,
+              "ci95": [
+                21.96,
+                24.74
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            }
+          },
+          "power_coherence_trained": {
+            "csm_error": {
+              "unit": "percent",
+              "mean": 40.74,
+              "ci95": [
+                37.22,
+                44.26
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "shape_l1": {
+              "unit": "percent",
+              "mean": 34.62,
+              "ci95": [
+                33.11,
+                36.14
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "fp_m20": {
+              "unit": "percent",
+              "mean": 55.24,
+              "ci95": [
+                52.89,
+                57.6
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "recall_m20": {
+              "unit": "percentage_points",
+              "mean": -8.13,
+              "ci95": [
+                -9.17,
+                -7.09
+              ],
+              "favorable_seeds": 0,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "iou_m20": {
+              "unit": "percentage_points",
+              "mean": 23.5,
+              "ci95": [
+                21.63,
+                25.37
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            }
+          },
+          "deterministic": {
+            "csm_error": {
+              "unit": "percent",
+              "mean": 32.29,
+              "ci95": [
+                29.32,
+                35.26
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "shape_l1": {
+              "unit": "percent",
+              "mean": 14.52,
+              "ci95": [
+                14.07,
+                14.96
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "fp_m20": {
+              "unit": "percent",
+              "mean": 12.11,
+              "ci95": [
+                11.49,
+                12.74
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "recall_m20": {
+              "unit": "percentage_points",
+              "mean": -0.23,
+              "ci95": [
+                -0.26,
+                -0.19
+              ],
+              "favorable_seeds": 0,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "iou_m20": {
+              "unit": "percentage_points",
+              "mean": 9.41,
+              "ci95": [
+                8.91,
+                9.91
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            }
+          }
+        }
+      },
+      "PC_one_rate_vs_Conventional_two_rate": {
+        "20": {
+          "legacy_trained": {
+            "csm_error": {
+              "unit": "percent",
+              "mean": -17.34,
+              "ci95": [
+                -27.45,
+                -7.22
+              ],
+              "favorable_seeds": 0,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "shape_l1": {
+              "unit": "percent",
+              "mean": 14.33,
+              "ci95": [
+                12.35,
+                16.32
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "fp_m20": {
+              "unit": "percent",
+              "mean": 12.77,
+              "ci95": [
+                9.52,
+                16.02
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "recall_m20": {
+              "unit": "percentage_points",
+              "mean": -3.45,
+              "ci95": [
+                -4.69,
+                -2.22
+              ],
+              "favorable_seeds": 0,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "iou_m20": {
+              "unit": "percentage_points",
+              "mean": 2.91,
+              "ci95": [
+                2.26,
+                3.56
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            }
+          },
+          "power_coherence_trained": {
+            "csm_error": {
+              "unit": "percent",
+              "mean": -18.36,
+              "ci95": [
+                -26.3,
+                -10.42
+              ],
+              "favorable_seeds": 0,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "shape_l1": {
+              "unit": "percent",
+              "mean": 14.09,
+              "ci95": [
+                12.16,
+                16.03
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "fp_m20": {
+              "unit": "percent",
+              "mean": 11.91,
+              "ci95": [
+                8.29,
+                15.53
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "recall_m20": {
+              "unit": "percentage_points",
+              "mean": -3.29,
+              "ci95": [
+                -4.39,
+                -2.2
+              ],
+              "favorable_seeds": 0,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "iou_m20": {
+              "unit": "percentage_points",
+              "mean": 2.72,
+              "ci95": [
+                2.05,
+                3.38
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            }
+          },
+          "deterministic": {
+            "csm_error": {
+              "unit": "percent",
+              "mean": 1.92,
+              "ci95": [
+                1.19,
+                2.66
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "shape_l1": {
+              "unit": "percent",
+              "mean": -2.7,
+              "ci95": [
+                -3.72,
+                -1.68
+              ],
+              "favorable_seeds": 0,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "fp_m20": {
+              "unit": "percent",
+              "mean": 0.38,
+              "ci95": [
+                0.16,
+                0.6
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "recall_m20": {
+              "unit": "percentage_points",
+              "mean": 0.12,
+              "ci95": [
+                0.08,
+                0.15
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "iou_m20": {
+              "unit": "percentage_points",
+              "mean": 0.28,
+              "ci95": [
+                0.12,
+                0.45
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            }
+          }
+        },
+        "80": {
+          "legacy_trained": {
+            "csm_error": {
+              "unit": "percent",
+              "mean": -11.86,
+              "ci95": [
+                -15.78,
+                -7.93
+              ],
+              "favorable_seeds": 0,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "shape_l1": {
+              "unit": "percent",
+              "mean": 24.28,
+              "ci95": [
+                22.02,
+                26.54
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "fp_m20": {
+              "unit": "percent",
+              "mean": 28.58,
+              "ci95": [
+                23.45,
+                33.71
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "recall_m20": {
+              "unit": "percentage_points",
+              "mean": -3.32,
+              "ci95": [
+                -4.8,
+                -1.83
+              ],
+              "favorable_seeds": 0,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "iou_m20": {
+              "unit": "percentage_points",
+              "mean": 8.31,
+              "ci95": [
+                7.29,
+                9.32
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            }
+          },
+          "power_coherence_trained": {
+            "csm_error": {
+              "unit": "percent",
+              "mean": -8.33,
+              "ci95": [
+                -15.63,
+                -1.03
+              ],
+              "favorable_seeds": 1,
+              "exact_sign_flip_p": 0.0234375
+            },
+            "shape_l1": {
+              "unit": "percent",
+              "mean": 23.94,
+              "ci95": [
+                21.44,
+                26.44
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "fp_m20": {
+              "unit": "percent",
+              "mean": 28.48,
+              "ci95": [
+                23.79,
+                33.18
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "recall_m20": {
+              "unit": "percentage_points",
+              "mean": -3.35,
+              "ci95": [
+                -4.77,
+                -1.93
+              ],
+              "favorable_seeds": 0,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "iou_m20": {
+              "unit": "percentage_points",
+              "mean": 8.15,
+              "ci95": [
+                7.33,
+                8.98
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            }
+          },
+          "deterministic": {
+            "csm_error": {
+              "unit": "percent",
+              "mean": -24.64,
+              "ci95": [
+                -27.58,
+                -21.7
+              ],
+              "favorable_seeds": 0,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "shape_l1": {
+              "unit": "percent",
+              "mean": 12.55,
+              "ci95": [
+                11.4,
+                13.7
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "fp_m20": {
+              "unit": "percent",
+              "mean": -10.97,
+              "ci95": [
+                -12.6,
+                -9.33
+              ],
+              "favorable_seeds": 0,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "recall_m20": {
+              "unit": "percentage_points",
+              "mean": 1.87,
+              "ci95": [
+                1.6,
+                2.13
+              ],
+              "favorable_seeds": 8,
+              "exact_sign_flip_p": 0.0078125
+            },
+            "iou_m20": {
+              "unit": "percentage_points",
+              "mean": -5.8,
+              "ci95": [
+                -6.56,
+                -5.03
+              ],
+              "favorable_seeds": 0,
+              "exact_sign_flip_p": 0.0078125
+            }
+          }
+        }
+      }
+    },
+    "two_rate_vs_one_rate_within_parameterization_csm": {
+      "legacy": {
+        "20": {
+          "legacy_trained": {
+            "unit": "percent",
+            "mean": 28.56,
+            "ci95": [
+              27.1,
+              30.03
+            ],
+            "favorable_seeds": 8,
+            "exact_sign_flip_p": 0.0078125
+          },
+          "power_coherence_trained": {
+            "unit": "percent",
+            "mean": 29.52,
+            "ci95": [
+              27.72,
+              31.32
+            ],
+            "favorable_seeds": 8,
+            "exact_sign_flip_p": 0.0078125
+          },
+          "deterministic": {
+            "unit": "percent",
+            "mean": 8.41,
+            "ci95": [
+              7.56,
+              9.26
+            ],
+            "favorable_seeds": 8,
+            "exact_sign_flip_p": 0.0078125
+          }
+        },
+        "80": {
+          "legacy_trained": {
+            "unit": "percent",
+            "mean": 43.23,
+            "ci95": [
+              41.55,
+              44.91
+            ],
+            "favorable_seeds": 8,
+            "exact_sign_flip_p": 0.0078125
+          },
+          "power_coherence_trained": {
+            "unit": "percent",
+            "mean": 45.25,
+            "ci95": [
+              43.94,
+              46.55
+            ],
+            "favorable_seeds": 8,
+            "exact_sign_flip_p": 0.0078125
+          },
+          "deterministic": {
+            "unit": "percent",
+            "mean": 45.63,
+            "ci95": [
+              42.84,
+              48.42
+            ],
+            "favorable_seeds": 8,
+            "exact_sign_flip_p": 0.0078125
+          }
+        }
+      },
+      "power_coherence": {
+        "20": {
+          "legacy_trained": {
+            "unit": "percent",
+            "mean": -14.12,
+            "ci95": [
+              -18.22,
+              -10.02
+            ],
+            "favorable_seeds": 0,
+            "exact_sign_flip_p": 0.0078125
+          },
+          "power_coherence_trained": {
+            "unit": "percent",
+            "mean": -13.12,
+            "ci95": [
+              -16.51,
+              -9.73
+            ],
+            "favorable_seeds": 0,
+            "exact_sign_flip_p": 0.0078125
+          },
+          "deterministic": {
+            "unit": "percent",
+            "mean": -14.0,
+            "ci95": [
+              -14.96,
+              -13.04
+            ],
+            "favorable_seeds": 0,
+            "exact_sign_flip_p": 0.0078125
+          }
+        },
+        "80": {
+          "legacy_trained": {
+            "unit": "percent",
+            "mean": 6.07,
+            "ci95": [
+              2.37,
+              9.77
+            ],
+            "favorable_seeds": 8,
+            "exact_sign_flip_p": 0.0078125
+          },
+          "power_coherence_trained": {
+            "unit": "percent",
+            "mean": 2.43,
+            "ci95": [
+              -3.03,
+              7.9
+            ],
+            "favorable_seeds": 5,
+            "exact_sign_flip_p": 0.34375
+          },
+          "deterministic": {
+            "unit": "percent",
+            "mean": 6.87,
+            "ci95": [
+              5.98,
+              7.76
+            ],
+            "favorable_seeds": 8,
+            "exact_sign_flip_p": 0.0078125
+          }
+        }
+      }
+    },
+    "sign_convention": "Positive values favor the candidate (PC in PC-vs-Conventional contrasts, two-rate in within-parameterization contrasts). Relative effects are within-seed percent reductions; recall and IoU are absolute percentage points. Eight paired evaluation seeds; exact two-sided sign-flip p is descriptive and unadjusted."
+  },
+  "reading": "Pre-declared primary endpoint: with separately tuned power and factor rates, Conventional reaches a lower 80-update CSM misfit than PC for all three initializations. The shared-rate advantage of PC at lambda=0 is reproduced exactly. Pre-declared spatial secondary endpoints favor PC in the two-rate comparison: lower shape error, fewer false-positive pixels and higher IoU for every initialization, with slightly lower recall for the CNN initializations."
+}

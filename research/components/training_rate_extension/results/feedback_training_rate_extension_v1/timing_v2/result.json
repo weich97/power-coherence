@@ -1,0 +1,9 @@
+{
+  "complete": true,
+  "protocol_sha256": "d04084f640aa8e47a8f1910eb6ac6cb6afae2c01fc666fcfc37e0153fee648b1",
+  "timing_protocol_sha256": "461794711aa608479b5b5090345776d8e7ad6fc047bb5e8bc5b71065266eab6b",
+  "rows": 336,
+  "timings_sha256": "1393959321d2421ae56930706c13ed7b88880c17b421180762ba6f3fa8d5aaa2",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "torch": "2.12.1+cu130"
+}

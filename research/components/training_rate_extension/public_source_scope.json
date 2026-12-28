@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "reason": "Unused source outside the import closure of all packaged experiment scripts. Frozen protocol bytes and scientific implementations are unchanged. Only source-scope validation is adapted for this public subset.",
+  "omitted_sources": {
+    "code/ai_damas_project_v2/src/aero_loc_ml/io_real.py": "79aa12c9bfa2278bd648858cb58bf4c00a943654a9ce86be05985e05a312f194",
+    "code/ai_damas_project_v2/src/aero_loc_ml/labview_calibration_audit.py": "c552bc8f32c379bf86bfda86d94a01881f9f0ae52a53da230a320c5704bb5a3b",
+    "code/ai_damas_project_v2/src/aero_loc_ml/labview_pairwise.py": "5f02608e9504cb4785a789e17205a012bb542313ad41264c932174aa7751888f",
+    "code/ai_damas_project_v2/src/aero_loc_ml/labview_vi_string_audit.py": "f676667cf5928ff464eb49f76a189bcb43c38c7d17d89c5c4e5a14837cb9c58e",
+    "code/ai_damas_project_v2/src/aero_loc_ml/legacy_octave.py": "7aa07fc9545bd56008ea5b6d0c936203ba634e1737eccfa4d3d93c21e33dd860",
+    "code/ai_damas_project_v2/src/aero_loc_ml/measured_adaptation.py": "ecdb128b58a5824a5967f97e1b748b1db81ebe5d9a572615be3810a3aa5ef526",
+    "code/ai_damas_project_v2/src/aero_loc_ml/pat_covariance_diagnostics.py": "f70f0ebe1df94c413758d63972ac3b64e8e473d84554bb5c5b7cd0405da11efd",
+    "code/ai_damas_project_v2/src/aero_loc_ml/physical_known_source_acquisition.py": "ea21e758875b5e25c0710d00d691a46ec8d018ca76c917766cddb7bc474286d7",
+    "code/ai_damas_project_v2/src/aero_loc_ml/projective_cache_provenance.py": "71945a1afbfa962164cdf53b87893aacde93426356633cee2410afcd6d785e8c",
+    "code/ai_damas_project_v2/src/aero_loc_ml/projective_fresh_stream_contract.py": "655fb2e3f261052c7185b155bbc2ffa3eb56eed4c72fc144a29812e14c26b529",
+    "code/ai_damas_project_v2/src/aero_loc_ml/projective_joint_identity.py": "b4d921fc1b1894b3f25969e5150cc3df68616009e9f64989a3f8393ed280481d",
+    "code/ai_damas_project_v2/src/aero_loc_ml/projective_physical_k_reference.py": "eccca30f0d083ed9e7a64e73c754039412746af7957042c675512d65b8df2e93",
+    "code/ai_damas_project_v2/src/aero_loc_ml/projective_quotient_reference.py": "5110b2b19619fc2552378ff536f7bebc61f467477666287b045eba3df6a43bb1",
+    "code/ai_damas_project_v2/src/ai_damas/__init__.py": "aca1c12ce21f62e81bd39018eb2e148cb29cae37ad7921cf2b88e5702a88d20b",
+    "code/ai_damas_project_v2/src/ai_damas/assistants.py": "26461b1e9d04e484f2fdefdcac4660e8ec83721e50b0b4c3bd85f5e01b13a7cf",
+    "code/ai_damas_project_v2/src/ai_damas/directivity.py": "94dbd8b575100b2f65793045fbe9e0f3d9e1c97d9e864da9ea727d3296a0f624",
+    "code/ai_damas_project_v2/src/ai_damas/experts.py": "7ac74ae9a9ba0332f5cc4fcc178fc5605ca93460e7c080a9fdb2c58e0a2bdae7",
+    "code/ai_damas_project_v2/src/ai_damas/forward.py": "1cb6d8d6faef81b162238adb3c541f3f040c19cde9f74102fa53780dcf7cd28b",
+    "code/ai_damas_project_v2/src/ai_damas/geometry.py": "ac0ca4f5a926253361fa6ec54f4b116ce7eae7bf615d6263de144a2c96102208",
+    "code/ai_damas_project_v2/src/ai_damas/io_real.py": "23a4bc194c13ef03681945fb9e911ba91f1794273599c70fa64190997c99bc51",
+    "code/ai_damas_project_v2/src/ai_damas/labview_pairwise.py": "c42c5c24c0157da376d5881c59ab604231be881b2a59e7b64856346bbfcf10c0",
+    "code/ai_damas_project_v2/src/ai_damas/legacy_octave.py": "f01502201f478d072a25e0b0e0b0fb2908da6026dcba95803aa13d663d030892",
+    "code/ai_damas_project_v2/src/ai_damas/measured_adaptation.py": "cf3c509226b35f751700cc3f74d62509b86ceaa9ab83cf933993d82cb2a8a19b",
+    "code/ai_damas_project_v2/src/ai_damas/measured_csm_fit.py": "376b98ff4348b0c0456268ee01b1651a6e20cc446fa85a28b01a476ac9a7c3d2",
+    "code/ai_damas_project_v2/src/ai_damas/sources.py": "604b4d035704b4f5277205df63022cc486c741a2756ae363cff06d5ed01e0412",
+    "code/ai_damas_project_v2/src/ai_damas/training.py": "c4269175c3dd1dbc1bd019d88c4c59b95914b2238d7880424e323f00b7bbaa04",
+    "code/ai_damas_project_v2/src/ai_damas/unrolled.py": "96571f91531724c445c3a681fcd73e36ae1015058564b69a3f219af9b7299f93",
+    "code/ai_damas_project_v2/src/ai_damas/wind_turbine.py": "161de9f957ac967e043d3982f3938497d4dcad81a5133ceb8bd0605b8cab0b7a"
+  },
+  "protocols": {
+    "evidence/feedback_gpu_protocol_v1.json": "11f3d1594fd92cf455181fcf3e9c3eb10536776afd1f05a97b00424dabfc50ca",
+    "evidence/feedback_training_rate_extension_v1.json": "d04084f640aa8e47a8f1910eb6ac6cb6afae2c01fc666fcfc37e0153fee648b1"
+  },
+  "validation_helper": {
+    "path": "code/ai_damas_project_v2/scripts/feedback_gpu_common.py",
+    "original_sha256": "16c4f9febbbdf2a9c773ca99130435584b5ba62dd71a0f9ac4fd197ab87a7a88",
+    "public_sha256": "07176921d60ad22a6b94b70ab580ecfabe7a118f69840ffcc97ccd9e8e7d6834"
+  }
+}

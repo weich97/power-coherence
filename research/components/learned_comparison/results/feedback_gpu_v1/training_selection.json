@@ -1,0 +1,38 @@
+{
+  "protocol_sha256": "11f3d1594fd92cf455181fcf3e9c3eb10536776afd1f05a97b00424dabfc50ca",
+  "selected_rates": {
+    "legacy/analytic": 0.003,
+    "legacy/finite_snapshot": 0.003,
+    "power_coherence/analytic": 0.003,
+    "power_coherence/finite_snapshot": 0.003,
+    "damas_fista/analytic": 0.0003,
+    "damas_fista/finite_snapshot": 0.0003
+  },
+  "mean_shape_l1": {
+    "legacy/analytic/0.0003": 0.7043949965801504,
+    "legacy/analytic/0.001": 0.5926806495214502,
+    "legacy/analytic/0.0015": 0.5293227390179204,
+    "legacy/analytic/0.003": 0.43284616541738313,
+    "legacy/finite_snapshot/0.0003": 0.6872935811471608,
+    "legacy/finite_snapshot/0.001": 0.6032318676718407,
+    "legacy/finite_snapshot/0.0015": 0.5320188527305921,
+    "legacy/finite_snapshot/0.003": 0.4450627639889717,
+    "power_coherence/analytic/0.0003": 0.6924826817380058,
+    "power_coherence/analytic/0.001": 0.5984967914927337,
+    "power_coherence/analytic/0.0015": 0.5355123232325746,
+    "power_coherence/analytic/0.003": 0.44248211399341625,
+    "power_coherence/finite_snapshot/0.0003": 0.6747368836982383,
+    "power_coherence/finite_snapshot/0.001": 0.5973885974122418,
+    "power_coherence/finite_snapshot/0.0015": 0.5456262020290725,
+    "power_coherence/finite_snapshot/0.003": 0.4371457011956308,
+    "damas_fista/analytic/0.0003": 0.6024137973828675,
+    "damas_fista/analytic/0.001": 0.6376912479288342,
+    "damas_fista/analytic/0.0015": 0.6681292025127932,
+    "damas_fista/analytic/0.003": 0.7201376307386688,
+    "damas_fista/finite_snapshot/0.0003": 0.6038148631546225,
+    "damas_fista/finite_snapshot/0.001": 0.6390899220368522,
+    "damas_fista/finite_snapshot/0.0015": 0.6702549731471419,
+    "damas_fista/finite_snapshot/0.003": 0.7201507860434938
+  },
+  "evaluation_used": false
+}

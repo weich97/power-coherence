@@ -1,0 +1,27 @@
+{
+  "training_protocol_sha256": "11f3d1594fd92cf455181fcf3e9c3eb10536776afd1f05a97b00424dabfc50ca",
+  "source_sha256": "e735b334ca82b1e4c534019e8ef479fec7267ae8fcb0ae3923e9e3283a293ed9",
+  "evaluation_seeds": [
+    2063,
+    2069,
+    2081,
+    2083,
+    2087,
+    2089,
+    2099,
+    2111
+  ],
+  "dataset": "circular",
+  "family": "point",
+  "batch_size": 16,
+  "warmups": 1,
+  "repetitions": 3,
+  "order": "Model key sorted, initial then Conventional then PC, independently per seed.",
+  "includes": "Feature construction, CNN or DAMAS-FISTA inference, matched state conversion where applicable, 80 Adam updates, final map and CSM.",
+  "excludes": "Training, observation synthesis, disk/host transfers, geometry-only external PSF/ATA/eigenspectrum precomputation, ground-truth metrics.",
+  "memory": "Per-pipeline peak allocated bytes minus allocated baseline. One model resident at a time.",
+  "timing": "perf_counter bounded by cuda.synchronize. Abort if another GPU compute process is visible.",
+  "input_replay": "Regenerate raw point observations from the registered seed outside timing. Verify normalized observation digest and tensors exactly. Normalize once and retain original normalized-frequency precision.",
+  "replaces": "v1 input replay failed because saved normalized CSM was normalized again and normalized frequency was reconstructed from rounded Hz. Frozen experiment and tolerances unchanged.",
+  "scope": "Implementation-specific batched inference on this GPU. Not architectural or cross-device complexity."
+}

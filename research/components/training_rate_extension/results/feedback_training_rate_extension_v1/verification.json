@@ -1,0 +1,25 @@
+{
+  "development_fits": 36,
+  "failed_development_fits": 11,
+  "selection_reconstructed": true,
+  "selected_rates": {
+    "legacy/analytic": 0.003,
+    "legacy/finite_snapshot": 0.003,
+    "power_coherence/analytic": 0.003,
+    "power_coherence/finite_snapshot": 0.003,
+    "damas_fista/analytic": 0.0003,
+    "damas_fista/finite_snapshot": 0.0003
+  },
+  "excluded_candidates": [
+    "legacy/analytic/0.01",
+    "legacy/finite_snapshot/0.01",
+    "power_coherence/analytic/0.01",
+    "power_coherence/finite_snapshot/0.01"
+  ],
+  "passed": true,
+  "evaluation_models_trained": 0,
+  "evaluation_models_reused": 48,
+  "endpoint_observation_rows": 19712,
+  "timing_rows": 336,
+  "protocol_sha256": "d04084f640aa8e47a8f1910eb6ac6cb6afae2c01fc666fcfc37e0153fee648b1"
+}

@@ -1,0 +1,7 @@
+{
+  "observations": 1536,
+  "max_full_residual_difference_numpy_steering": 9.79021061775498e-07,
+  "max_original_metric_replay_difference": 0.0,
+  "scope": "separate NumPy steering and residual implementation, not a third-party audit",
+  "correction_protocol_sha256": "2e8e88a90ca54f35f87b457915e1db76e385b205d013b36f840d42f85912513f"
+}

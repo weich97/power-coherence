@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "experiment": "projective_anchor_weight_sweep_same_s0_v1",
+  "status": "draft_unexecuted",
+  "paper_evidence_eligible": false,
+  "created_at": "2026-09-05",
+  "revision_of": {
+    "superseded_frozen_protocol_sha256": "6d009c0ac5594fbad4e6f2fc83621d71d7cd82b8dd4c5c68bcd5d6c64214b890",
+    "trigger": "The frozen development lock script referenced a trained-state digest field that the runner did not emit, so the lock could not be created; no development or confirmatory outcome was used for selection or interpretation. The runner now records the trained-state digest of every initializer origin and the result validator requires it.",
+    "scientific_payload_changes": "none; anchor weights, streams, seeds, grid, objective, rank, budget, and reporting are identical",
+    "result_reuse": "none; the three development jobs are rerun from training initialization under the new protocol and the superseded outputs are moved aside unread for selection"
+  },
+  "objective": "Determine whether the finite-budget advantage of power--coherence coordinates over conventional diagonal-plus-low-rank coordinates depends on the map anchor by repeating the same-S0, rank-six, 80-update Adam comparison at five anchor weights including lambda = 0 and the published lambda = 0.05, with the initial physical covariance, initial power map, anchor target, and evaluation streams fixed across all anchor weights.",
+  "scientific_scope": "The sweep answers whether the advantage requires the anchor and how its CSM term, anchor divergence, and spatial metrics change with anchor strength. A persistent advantage at lambda = 0 does not prove better conditioning, and a reversal at lambda = 0 does not prove that the anchor pathway is the causal source; the decomposition and one-step displacement diagnostics are descriptive. Rank six, Adam, and 80 updates delimit the claim.",
+  "source_family_oracle_used": false,
+  "conditioning_contract": "observable_only_v1",
+  "source_families": [
+    "point",
+    "line",
+    "arc",
+    "coherent_line",
+    "coherent_arc",
+    "turbine_blade"
+  ],
+  "anchor_weight_sweep": [
+    0.0,
+    0.0125,
+    0.05,
+    0.2,
+    0.8
+  ],
+  "anchor_weight_keys": [
+    "0",
+    "0.0125",
+    "0.05",
+    "0.2",
+    "0.8"
+  ],
+  "displacement_updates": [
+    1,
+    2,
+    5,
+    10,
+    20,
+    40,
+    80
+  ],
+  "training_seed_shift": 2110000,
+  "confirmatory_seeds": [
+    17,
+    23,
+    41,
+    59,
+    83,
+    101,
+    131,
+    167
+  ],
+  "comparison_contract": {
+    "origins": [
+      "legacy_trained",
+      "power_coherence_trained"
+    ],
+    "representations": [
+      "legacy",
+      "power_coherence"
+    ],
+    "optimizer": "adam",
+    "updates": 80,
+    "rank": 6,
+    "projective_gauge": "trace(S)=1",
+    "same_s0_rule": "Within every initializer-origin, source-family, observation, geometry, and anchor-weight cell, map one trace-normalized S0 exactly into both coordinate systems; the anchor target diag(S0)/trace(S0) is computed once per observation and shared by every anchor weight.",
+    "anchor_target": "diag(S0)/trace(S0)",
+    "objective": "best_scaled_relative_CSM_error(C,HSH*) + lambda*D(diag(S)/trace(S),diag(S0)/trace(S0))",
+    "anchor_weight": 0.05,
+    "anchor_weight_role": "reference value used only for cache-compatible argument construction and for the same-S0 objective invariant; the swept weights are listed in anchor_weight_sweep",
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "adam_epsilon": 1e-08,
+    "learning_rate_policy": "One Adam step size per anchor weight and coordinate system, selected on the development seeds only and held fixed for both confirmatory geometries; confirmatory results never influence selection.",
+    "execution_order": "Alternate the coordinate order by seed, stream, origin, and source family."
+  },
+  "development": {
+    "seeds": [
+      7,
+      11,
+      13
+    ],
+    "stream": {
+      "name": "anchor_sweep_development_circular",
+      "geometry": "circular",
+      "eval_seed_shift": 2610000,
+      "eval_per_case": 4
+    },
+    "step_size_candidates": [
+      0.0001,
+      0.0002,
+      0.0005,
+      0.001,
+      0.002,
+      0.005,
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.5,
+      1.0
+    ],
+    "selection_update": 80,
+    "selection_rule": "For each anchor weight and representation, select the candidate with the lowest mean 80-update objective at that anchor weight, averaged equally over the three development seeds, both initializer origins, and all six source families; break an exact tie toward the smaller step size.",
+    "equal_search_budget": "Both coordinate systems receive the identical thirteen-candidate grid, data, initial physical states, objective, rank, and 80-update budget at every anchor weight.",
+    "boundary_rule": "If a selected step size is the smallest or largest candidate for any anchor weight, do not run confirmation; widen the grid under a new frozen protocol without reusing results.",
+    "initializer_rule": "Development seeds retrain both native initializers deterministically with the identical training configuration and training seed shift used for the frozen caches."
+  },
+  "confirmatory_streams": [
+    {
+      "name": "anchor_sweep_fresh_circular",
+      "geometry": "circular",
+      "eval_seed_shift": 2510000,
+      "eval_per_case": 16
+    },
+    {
+      "name": "anchor_sweep_fresh_spiral",
+      "geometry": "spiral",
+      "eval_seed_shift": 2520000,
+      "eval_per_case": 16
+    }
+  ],
+  "freshness_contract": {
+    "registry_scan": "at validation time, every evidence/*.json file not belonging to this experiment is scanned for eval_seed_shift, train_seed_shift, and training_seed_shift values; none may equal a development or confirmatory shift of this protocol",
+    "rule": "Development and confirmatory shifts are new; no previously exposed stream is reused, so the lambda = 0.05 cell is a fresh-stream replication of the published comparison, not the same observations."
+  },
+  "trained_state_cache": {
+    "manifest_path": "evidence/projective_rank6_trained_state_cache_manifest.json",
+    "manifest_sha256": "884c02ba27d18688729735f795c058e401b351147561cb2422fcec63144a5c0e",
+    "source_protocol_sha256": "8c002ebb921d749ae2d8d31c93d2ed751b6e6d570b217836a763389b6d5be31e",
+    "cache_experiment": "projective_optimizer_budget_trained_state_cache",
+    "training_seed_shift": 2110000,
+    "rule": "Confirmatory initializers are the read-only rank-six trained states of the optimizer-budget experiment, verified by SHA-256 against the manifest; they are never rebuilt."
+  },
+  "same_s0_tolerances": {
+    "covariance": 5e-06,
+    "anchor": 5e-06,
+    "csm": 5e-06,
+    "objective": 5e-06
+  },
+  "reporting_contract": {
+    "primary_endpoint": "terminal_common_objective_at_each_anchor_weight",
+    "primary_estimand": "For each anchor weight and confirmatory seed, average the terminal objective equally over the two initializer origins, two geometries, and six source families, then compute (legacy-power_coherence)/legacy; report the eight seed-wise values, their mean, a two-sided 95% Student-t interval, wins, and the exact two-sided sign-flip p value.",
+    "secondary_endpoints": [
+      "terminal CSM term",
+      "terminal unweighted anchor divergence D",
+      "terminal weighted anchor term lambda*D",
+      "terminal shape-L1",
+      "terminal FP-pix at -20 dB"
+    ],
+    "replication_check": "The lambda = 0.05 cell is compared descriptively with the published primary estimate (25.8%, CI 23.3--28.3%) and the optimizer-budget replay (25.8%, CI 23.4--28.2%); it is a fresh-stream replication, not a pooled estimate.",
+    "mechanism_diagnostics": "Report mean trajectories of the CSM term and anchor divergence per anchor weight and coordinate system, and the physical displacement of the unit-trace covariance and of the normalized diagonal from the common initial state at updates 1, 2, 5, 10, 20, 40, and 80. These are descriptive; they do not identify a causal mechanism.",
+    "decision_language": "Report every anchor weight, seed, origin, geometry, and family; state whether the advantage persists, shrinks, or reverses at lambda = 0 without pooling across anchor weights."
+  },
+  "prohibited_actions": [
+    "using source-family labels as model inputs",
+    "starting paired coordinate arms from different physical covariances or anchor targets",
+    "changing rank, update count, optimizer, observations, or initial states between anchor weights",
+    "selecting step sizes with confirmatory seeds or after reading any confirmatory result",
+    "dropping non-finite runs, seeds, families, origins, geometries, or anchor weights",
+    "pooling the lambda = 0.05 replication with the published estimate",
+    "interpreting the lambda = 0 outcome as a causal proof about the anchor pathway or conditioning"
+  ],
+  "training_config": {
+    "steps": 2400,
+    "batch_size": 8,
+    "learning_rate": 0.0015,
+    "csm_weight": 0.8,
+    "gradient_clip": 1.0,
+    "train_refine_steps": 3,
+    "eval_refine_steps": 80,
+    "refine_lr": 0.05,
+    "grid_nx": 21,
+    "grid_ny": 17,
+    "scan_width": 1.2,
+    "scan_height": 0.9,
+    "scan_distance": 1.4,
+    "n_mics": 32,
+    "array_radius": 0.45,
+    "speed_of_sound": 343.0,
+    "frequencies": "1200,2200,3400",
+    "frequency_jitter": 0.08,
+    "noise_min": 1e-05,
+    "noise_max": 0.002,
+    "channels": 40,
+    "head_channels": 32,
+    "rank": 6
+  },
+  "torch_num_threads": 1,
+  "output_contract": {
+    "root": "code/ai_damas_project_v2/outputs/projective_anchor_weight_sweep_v1",
+    "development_lock": "evidence/projective_anchor_weight_sweep_development_lock.json",
+    "strict_compact": "evidence/projective_anchor_weight_sweep_compact.json",
+    "rendered_tables": [
+      "paper/tables/projective_anchor_weight_sweep.tex",
+      "arxiv_report/tables/projective_anchor_weight_sweep.tex"
+    ]
+  },
+  "estimated_resources": {
+    "development": "Three one-thread CPU processes; each retrains two initializers and evaluates five anchor weights times thirteen step sizes times two coordinates on a four-observation stream.",
+    "confirmation": "Eight one-thread CPU processes reading the frozen caches; each evaluates five anchor weights times two coordinates on two sixteen-observation streams with per-update records.",
+    "concurrency_rule": "No more than four concurrent processes; verify memory headroom before adding more."
+  },
+  "implementation_files": []
+}

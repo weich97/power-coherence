@@ -1,0 +1,7 @@
+# Reference environment for the synthetic Figure 2 benchmark.
+numpy==2.4.6
+torch==2.12.1
+matplotlib==3.11.0
+Pillow==12.3.0
+scipy==1.18.0
+pytest==9.1.1

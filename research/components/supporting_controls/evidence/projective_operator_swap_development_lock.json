@@ -1,0 +1,348 @@
+{
+  "schema_version": 1,
+  "experiment": "projective_operator_swap_control_v1",
+  "status": "locked_before_confirmatory_results",
+  "paper_evidence_eligible": false,
+  "protocol_sha256": "17cb9241c753898da71bb73dc9ced0bf8d5256061c6c6af1ef9c97dfed8213b3",
+  "operators": [
+    "gaussian",
+    "fourier"
+  ],
+  "anchor_weight_keys": [
+    "0",
+    "0.05"
+  ],
+  "development_seeds": [
+    7,
+    11,
+    13
+  ],
+  "selection_update": 80,
+  "step_size_candidates": [
+    0.0001,
+    0.0002,
+    0.0005,
+    0.001,
+    0.002,
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    0.5,
+    1.0
+  ],
+  "selection_rule": "For each operator, anchor weight, and representation, select the candidate with the lowest mean 80-update objective averaged equally over the three development seeds and all six source families; break an exact tie toward the smaller step size.",
+  "selected_step_size": {
+    "gaussian": {
+      "0": {
+        "legacy": 0.005,
+        "power_coherence": 0.05
+      },
+      "0.05": {
+        "legacy": 0.005,
+        "power_coherence": 0.05
+      }
+    },
+    "fourier": {
+      "0": {
+        "legacy": 0.005,
+        "power_coherence": 0.05
+      },
+      "0.05": {
+        "legacy": 0.002,
+        "power_coherence": 0.05
+      }
+    }
+  },
+  "selection_summary": {
+    "gaussian": {
+      "0": {
+        "legacy": {
+          "candidate_terminal_objective_mean": {
+            "0.0001": 0.21884881311820614,
+            "0.0002": 0.18513720285975271,
+            "0.0005": 0.14098932169791725,
+            "0.001": 0.1372954863537517,
+            "0.002": 0.13320784663988483,
+            "0.005": 0.12546393704704112,
+            "0.01": 0.24006853625178337,
+            "0.02": 0.24576658610668448,
+            "0.05": 0.24880801079173884,
+            "0.1": 0.25600542769663864,
+            "0.2": 0.2771507264632318,
+            "0.5": 0.35783782104651135,
+            "1": 0.4504965028415124
+          },
+          "selected": 0.005,
+          "observation_count_per_candidate": 18
+        },
+        "power_coherence": {
+          "candidate_terminal_objective_mean": {
+            "0.0001": 0.43329524662759566,
+            "0.0002": 0.4158458974626329,
+            "0.0005": 0.36631086965401966,
+            "0.001": 0.29172460900412667,
+            "0.002": 0.21489308339854082,
+            "0.005": 0.14538130515979397,
+            "0.01": 0.11717151871158017,
+            "0.02": 0.07606529408238,
+            "0.05": 0.02818152794821395,
+            "0.1": 0.0328461203413705,
+            "0.2": 0.14077999463511837,
+            "0.5": 0.24656907334509823,
+            "1": 0.24997972262402376
+          },
+          "selected": 0.05,
+          "observation_count_per_candidate": 18
+        }
+      },
+      "0.05": {
+        "legacy": {
+          "candidate_terminal_objective_mean": {
+            "0.0001": 0.22041530244880253,
+            "0.0002": 0.18522123309473196,
+            "0.0005": 0.14260435125066173,
+            "0.001": 0.13913258222035235,
+            "0.002": 0.13579772914656335,
+            "0.005": 0.13104600800822178,
+            "0.01": 0.24668283139665922,
+            "0.02": 0.24619308227880132,
+            "0.05": 0.24987512475086582,
+            "0.1": 0.25898861088272596,
+            "0.2": 0.28425558946198887,
+            "0.5": 0.3696977725873391,
+            "1": 0.46410664833254284
+          },
+          "selected": 0.005,
+          "observation_count_per_candidate": 18
+        },
+        "power_coherence": {
+          "candidate_terminal_objective_mean": {
+            "0.0001": 0.43352513015270233,
+            "0.0002": 0.41630206174320644,
+            "0.0005": 0.3674052208662033,
+            "0.001": 0.29364585214191014,
+            "0.002": 0.21763393614027235,
+            "0.005": 0.14967544676942957,
+            "0.01": 0.12615469977673557,
+            "0.02": 0.09989816529883279,
+            "0.05": 0.07254518744432265,
+            "0.1": 0.07800784670851296,
+            "0.2": 0.24301865520990557,
+            "0.5": 0.24854479409340355,
+            "1": 0.2551158260967996
+          },
+          "selected": 0.05,
+          "observation_count_per_candidate": 18
+        }
+      }
+    },
+    "fourier": {
+      "0": {
+        "legacy": {
+          "candidate_terminal_objective_mean": {
+            "0.0001": 0.2348805879139238,
+            "0.0002": 0.21622222465359503,
+            "0.0005": 0.16814498701650235,
+            "0.001": 0.14409370021894574,
+            "0.002": 0.13606093337552416,
+            "0.005": 0.13394720350495642,
+            "0.01": 0.2504410991031263,
+            "0.02": 0.2431504863521291,
+            "0.05": 0.24543820368126035,
+            "0.1": 0.2549271934355299,
+            "0.2": 0.29578132968809867,
+            "0.5": 0.4207980887343486,
+            "1": 0.4949838930947913
+          },
+          "selected": 0.005,
+          "observation_count_per_candidate": 18
+        },
+        "power_coherence": {
+          "candidate_terminal_objective_mean": {
+            "0.0001": 0.438943808277448,
+            "0.0002": 0.4184381721748246,
+            "0.0005": 0.35927328798506,
+            "0.001": 0.28119248193171287,
+            "0.002": 0.2328622294589877,
+            "0.005": 0.19476170661962694,
+            "0.01": 0.1449915791551272,
+            "0.02": 0.08764135040756729,
+            "0.05": 0.033122533880588084,
+            "0.1": 0.034846013153178826,
+            "0.2": 0.12777972505945298,
+            "0.5": 0.24413928275720942,
+            "1": 0.2496055919263098
+          },
+          "selected": 0.05,
+          "observation_count_per_candidate": 18
+        }
+      },
+      "0.05": {
+        "legacy": {
+          "candidate_terminal_objective_mean": {
+            "0.0001": 0.2360261920839548,
+            "0.0002": 0.21710844627685016,
+            "0.0005": 0.16940831900056866,
+            "0.001": 0.14614267295433414,
+            "0.002": 0.13936111625904837,
+            "0.005": 0.14027025478167665,
+            "0.01": 0.24706098473527366,
+            "0.02": 0.24351423864977229,
+            "0.05": 0.2463219353618721,
+            "0.1": 0.257243023150497,
+            "0.2": 0.3003645601371924,
+            "0.5": 0.4275720657573806,
+            "1": 0.5035358241034879
+          },
+          "selected": 0.002,
+          "observation_count_per_candidate": 18
+        },
+        "power_coherence": {
+          "candidate_terminal_objective_mean": {
+            "0.0001": 0.43917369428608155,
+            "0.0002": 0.41889819254477817,
+            "0.0005": 0.3603999743031131,
+            "0.001": 0.28314245823356843,
+            "0.002": 0.23524506183134186,
+            "0.005": 0.19806691341929966,
+            "0.01": 0.15343795261449283,
+            "0.02": 0.11162442698453863,
+            "0.05": 0.07536428918441136,
+            "0.1": 0.08111045002523395,
+            "0.2": 0.2421713602832622,
+            "0.5": 0.24752337785644662,
+            "1": 0.25537907766799134
+          },
+          "selected": 0.05,
+          "observation_count_per_candidate": 18
+        }
+      }
+    }
+  },
+  "input_results": [
+    {
+      "seed": 7,
+      "relative_path": "development/seed_7/result.json",
+      "sha256": "14c618051253ea43bb80e9717f6abe2f3a1e20bc76da4ef8beed44562431adf2",
+      "bytes": 3306242,
+      "operator_sha256_by_stream": {
+        "operator_swap_development_gaussian": "06db9e239027924fa799a2ed3a7251135b16e42ebf77b4efdd04e9b3bcd3d824",
+        "operator_swap_development_fourier": "b5939dc5ec8f3aa6bf34ded246fafd7288f2b3b213fe7ec416a2c180165b3862"
+      },
+      "observation_sha256_by_stream_family": {
+        "operator_swap_development_gaussian/point": "2f024504b1b143577cf4d5e6d868d5f7a7926158f4286293e25b76ff502b08e3",
+        "operator_swap_development_gaussian/line": "cd8961f016524b196de7d6f27ccaf403deabc0a662392afcac0d480c6cef1094",
+        "operator_swap_development_gaussian/arc": "b2c97dac0627ca018fe262b99a4d68ce82e7ca6dfa360c37e0e435a6573c2e72",
+        "operator_swap_development_gaussian/coherent_line": "d881cc2be8bc3a9269f689250cb1fe30729efb2cb61b97c0758ed66fb2fc3b19",
+        "operator_swap_development_gaussian/coherent_arc": "c1547241e393ab18b2e29318d9dd5a20ff2cf7e1a0ae20e4c1c00872ef36a09c",
+        "operator_swap_development_gaussian/turbine_blade": "a6d783f8ca781caf34edee1aecc5a0604f27e1a4b167c0c513d17b33da5e8388",
+        "operator_swap_development_fourier/point": "8d179949202e0c817333f7820b0835c8f0df786c69b71c0dc1b6e91405a11750",
+        "operator_swap_development_fourier/line": "3a71acbb277185cfb6940e9a0ed9d93affcc7886bcd07d2b865a6a2b33a6ecff",
+        "operator_swap_development_fourier/arc": "eb01b5a661933d0412874e491efd31440766b3f7f617c8f7a21745094e62af76",
+        "operator_swap_development_fourier/coherent_line": "da983656e55e1d278c0f60a60fb3ad9dfec375a5675c03ec77fc69e911a30e42",
+        "operator_swap_development_fourier/coherent_arc": "8f77f50cd679fb693f9a69bb965107de8788ac1f6a77720ccb3711b529cb50ae",
+        "operator_swap_development_fourier/turbine_blade": "9e3f266dae4910a6d7bb8b01ae53e08467c4f8a4ea84e78df2c19815815fbab1"
+      }
+    },
+    {
+      "seed": 11,
+      "relative_path": "development/seed_11/result.json",
+      "sha256": "dd094291e4be71372125f17d77a14820ff002ec829f14f1ce2b43525fbd4c236",
+      "bytes": 3304761,
+      "operator_sha256_by_stream": {
+        "operator_swap_development_gaussian": "89a4082e11ff77398df52e26dadfad6737f81ad7f81bf73b1de319b01002a379",
+        "operator_swap_development_fourier": "f9117a45965a090634f3089e367c225514159ddd2f905bdcddfd1c03e1b851e0"
+      },
+      "observation_sha256_by_stream_family": {
+        "operator_swap_development_gaussian/point": "8cda67a76cf54a5e98f33292c58d4f0ec6d63935e8a753cb40ea475932605545",
+        "operator_swap_development_gaussian/line": "ea3e1308de16fa5dd1755001bd107ff45821ddcd77453cec0373ea567ad6fa25",
+        "operator_swap_development_gaussian/arc": "96bf39f2a59c263f60f2de45b84c9a7155ee4cb7d053524c18f6794a57ced075",
+        "operator_swap_development_gaussian/coherent_line": "52552d29f822b7ff40138c7b68b4e1f3a2c27ddef27a9c0e1c6d69f477a11255",
+        "operator_swap_development_gaussian/coherent_arc": "688f7b1ccc169b97249d1edb415c8a9520f281b73038740f3ee8a616d68f213c",
+        "operator_swap_development_gaussian/turbine_blade": "3208ce7a6c61b287ac962b2c7ab63f2424f24af7dc5dd2a96c97bb33abb8b396",
+        "operator_swap_development_fourier/point": "34ef18ae8c71ff229d4b97a74517aee2726ed3e013a15fa4184cfd7223dab3b8",
+        "operator_swap_development_fourier/line": "1eba18f2992d5ff4384b2f05999e2b9e3e258b40790b264dd080351879899fa2",
+        "operator_swap_development_fourier/arc": "cb84380b0b7bb8f1c880eee786dc4ea93eb8b89a82232b23c88ebc55265416d9",
+        "operator_swap_development_fourier/coherent_line": "86b05359240686329b3af69944b439a2d56bb921110cebf01b51f9a8da7b0d8e",
+        "operator_swap_development_fourier/coherent_arc": "91f4ded4239df62e98b795d73b6f7ac7fa58f022f3cee04b43086dbea8b76157",
+        "operator_swap_development_fourier/turbine_blade": "bf6605f4b6c950045f53cf6429869efa14ebca5e58079ba9943a462d4a190486"
+      }
+    },
+    {
+      "seed": 13,
+      "relative_path": "development/seed_13/result.json",
+      "sha256": "7da77c7227614f05098760f9e79b239e0d80c5a80355ca04f2ea3fab2f6a4008",
+      "bytes": 3305584,
+      "operator_sha256_by_stream": {
+        "operator_swap_development_gaussian": "1b7b0556a61b3431f62b8a7782fa8b6062827f937b455230c5479f0a91fb61cd",
+        "operator_swap_development_fourier": "7ffa187e3e94313cba61df54adb63ec86a47c95ff01ccfcf57f8cc96f4421c7a"
+      },
+      "observation_sha256_by_stream_family": {
+        "operator_swap_development_gaussian/point": "ab29fa4919137fa6576935b9e764792eff33327232076ba5e54fb72fa617a7d2",
+        "operator_swap_development_gaussian/line": "ef224d27ce55d1683e7fd28883492ee3899d572043f67749fe95952983c86a12",
+        "operator_swap_development_gaussian/arc": "b9b1541d5883613d7a5fc1e3c53f6b6710f52436328f995c79a2644f8e8d7d1a",
+        "operator_swap_development_gaussian/coherent_line": "242609e71b1ad0b9d92311b52722fdefe045c4209ec0dba1807ae07e728121e5",
+        "operator_swap_development_gaussian/coherent_arc": "0838882a246f200eac27ea774f8e4ef4b779df07717c9396dc304313d4fa9dff",
+        "operator_swap_development_gaussian/turbine_blade": "8213646796823baa402cc0488c80e3405e802ba255fbb062454ffee1747da718",
+        "operator_swap_development_fourier/point": "7e72bedb9f82724d2fad21319e4330064b1ddf85ee0702bed62f3f9342ade2f3",
+        "operator_swap_development_fourier/line": "19c7ae2d5c4174e9a329f146aec39d20ffd15c1bdaf04c75d3036833b09f6292",
+        "operator_swap_development_fourier/arc": "6b02d543920e5dd25b88922f7717fb6b2ce997508a49cc9e7602ff806645b19e",
+        "operator_swap_development_fourier/coherent_line": "08aa4fc93c77e0dcda1c9127f4bcdefa8bd438c76910a2399e5d30b2c14369b5",
+        "operator_swap_development_fourier/coherent_arc": "6c80c3a89b91558b87fe32074a2bf62dc58c8acfd493ed359a04b8721a3b6a4c",
+        "operator_swap_development_fourier/turbine_blade": "136cb5b6389b51e9af5cf9c5e89c56f4301837d86ca12fb19b92bf951b042f75"
+      }
+    }
+  ],
+  "observation_identity_sha256_by_seed_stream_family": {
+    "seed_7/operator_swap_development_gaussian/point": "2f024504b1b143577cf4d5e6d868d5f7a7926158f4286293e25b76ff502b08e3",
+    "seed_7/operator_swap_development_gaussian/line": "cd8961f016524b196de7d6f27ccaf403deabc0a662392afcac0d480c6cef1094",
+    "seed_7/operator_swap_development_gaussian/arc": "b2c97dac0627ca018fe262b99a4d68ce82e7ca6dfa360c37e0e435a6573c2e72",
+    "seed_7/operator_swap_development_gaussian/coherent_line": "d881cc2be8bc3a9269f689250cb1fe30729efb2cb61b97c0758ed66fb2fc3b19",
+    "seed_7/operator_swap_development_gaussian/coherent_arc": "c1547241e393ab18b2e29318d9dd5a20ff2cf7e1a0ae20e4c1c00872ef36a09c",
+    "seed_7/operator_swap_development_gaussian/turbine_blade": "a6d783f8ca781caf34edee1aecc5a0604f27e1a4b167c0c513d17b33da5e8388",
+    "seed_7/operator_swap_development_fourier/point": "8d179949202e0c817333f7820b0835c8f0df786c69b71c0dc1b6e91405a11750",
+    "seed_7/operator_swap_development_fourier/line": "3a71acbb277185cfb6940e9a0ed9d93affcc7886bcd07d2b865a6a2b33a6ecff",
+    "seed_7/operator_swap_development_fourier/arc": "eb01b5a661933d0412874e491efd31440766b3f7f617c8f7a21745094e62af76",
+    "seed_7/operator_swap_development_fourier/coherent_line": "da983656e55e1d278c0f60a60fb3ad9dfec375a5675c03ec77fc69e911a30e42",
+    "seed_7/operator_swap_development_fourier/coherent_arc": "8f77f50cd679fb693f9a69bb965107de8788ac1f6a77720ccb3711b529cb50ae",
+    "seed_7/operator_swap_development_fourier/turbine_blade": "9e3f266dae4910a6d7bb8b01ae53e08467c4f8a4ea84e78df2c19815815fbab1",
+    "seed_11/operator_swap_development_gaussian/point": "8cda67a76cf54a5e98f33292c58d4f0ec6d63935e8a753cb40ea475932605545",
+    "seed_11/operator_swap_development_gaussian/line": "ea3e1308de16fa5dd1755001bd107ff45821ddcd77453cec0373ea567ad6fa25",
+    "seed_11/operator_swap_development_gaussian/arc": "96bf39f2a59c263f60f2de45b84c9a7155ee4cb7d053524c18f6794a57ced075",
+    "seed_11/operator_swap_development_gaussian/coherent_line": "52552d29f822b7ff40138c7b68b4e1f3a2c27ddef27a9c0e1c6d69f477a11255",
+    "seed_11/operator_swap_development_gaussian/coherent_arc": "688f7b1ccc169b97249d1edb415c8a9520f281b73038740f3ee8a616d68f213c",
+    "seed_11/operator_swap_development_gaussian/turbine_blade": "3208ce7a6c61b287ac962b2c7ab63f2424f24af7dc5dd2a96c97bb33abb8b396",
+    "seed_11/operator_swap_development_fourier/point": "34ef18ae8c71ff229d4b97a74517aee2726ed3e013a15fa4184cfd7223dab3b8",
+    "seed_11/operator_swap_development_fourier/line": "1eba18f2992d5ff4384b2f05999e2b9e3e258b40790b264dd080351879899fa2",
+    "seed_11/operator_swap_development_fourier/arc": "cb84380b0b7bb8f1c880eee786dc4ea93eb8b89a82232b23c88ebc55265416d9",
+    "seed_11/operator_swap_development_fourier/coherent_line": "86b05359240686329b3af69944b439a2d56bb921110cebf01b51f9a8da7b0d8e",
+    "seed_11/operator_swap_development_fourier/coherent_arc": "91f4ded4239df62e98b795d73b6f7ac7fa58f022f3cee04b43086dbea8b76157",
+    "seed_11/operator_swap_development_fourier/turbine_blade": "bf6605f4b6c950045f53cf6429869efa14ebca5e58079ba9943a462d4a190486",
+    "seed_13/operator_swap_development_gaussian/point": "ab29fa4919137fa6576935b9e764792eff33327232076ba5e54fb72fa617a7d2",
+    "seed_13/operator_swap_development_gaussian/line": "ef224d27ce55d1683e7fd28883492ee3899d572043f67749fe95952983c86a12",
+    "seed_13/operator_swap_development_gaussian/arc": "b9b1541d5883613d7a5fc1e3c53f6b6710f52436328f995c79a2644f8e8d7d1a",
+    "seed_13/operator_swap_development_gaussian/coherent_line": "242609e71b1ad0b9d92311b52722fdefe045c4209ec0dba1807ae07e728121e5",
+    "seed_13/operator_swap_development_gaussian/coherent_arc": "0838882a246f200eac27ea774f8e4ef4b779df07717c9396dc304313d4fa9dff",
+    "seed_13/operator_swap_development_gaussian/turbine_blade": "8213646796823baa402cc0488c80e3405e802ba255fbb062454ffee1747da718",
+    "seed_13/operator_swap_development_fourier/point": "7e72bedb9f82724d2fad21319e4330064b1ddf85ee0702bed62f3f9342ade2f3",
+    "seed_13/operator_swap_development_fourier/line": "19c7ae2d5c4174e9a329f146aec39d20ffd15c1bdaf04c75d3036833b09f6292",
+    "seed_13/operator_swap_development_fourier/arc": "6b02d543920e5dd25b88922f7717fb6b2ce997508a49cc9e7602ff806645b19e",
+    "seed_13/operator_swap_development_fourier/coherent_line": "08aa4fc93c77e0dcda1c9127f4bcdefa8bd438c76910a2399e5d30b2c14369b5",
+    "seed_13/operator_swap_development_fourier/coherent_arc": "6c80c3a89b91558b87fe32074a2bf62dc58c8acfd493ed359a04b8721a3b6a4c",
+    "seed_13/operator_swap_development_fourier/turbine_blade": "136cb5b6389b51e9af5cf9c5e89c56f4301837d86ca12fb19b92bf951b042f75"
+  },
+  "confirmatory_results_absent_when_locked": true,
+  "runtime_versions": {
+    "python": "3.12.10",
+    "numpy": "2.4.6",
+    "torch": "2.12.1+cpu"
+  },
+  "projective_equivalence": {
+    "legacy_to_power_coherence": "For strictly positive q in S_l=diag(q)+LL*, t=trace(S_l), set p_i=(q_i+||L_i||^2)/t and Z_i=L_i/sqrt(q_i); then S_PC(p,Z)=S_l/t.",
+    "power_coherence_to_legacy": "For S_PC=diag(d)+WW*, c=sum_i d_i, set q=d/c and L=W/sqrt(c); then diag(q)+LL*=S_PC/c.",
+    "consequence": "With a fitted positive CSM scale, both rank-r constructions parameterize the same projective covariance family in the strictly positive diagonal-residual interior and have the same closure; a controlled difference is an optimization-coordinate effect, not a representational-capacity effect."
+  }
+}

@@ -1,0 +1,17 @@
+# Research component licenses
+
+Original software in `code/`, `components/` and the two entry-point scripts
+`run_experiments.py` and `summarize_timings.py` is licensed under the MIT License
+in `LICENSES/MIT.txt`, except where a file carries its own notice.
+
+Original documentation and synthetic/Acoular numerical results are licensed under
+CC BY 4.0, as specified in `LICENSES/CC-BY-4.0.txt`. Attribute this material to the
+authors of the accompanying paper.
+
+Synthetic model states and measurement-derived summaries are supplied for
+scholarly review and reproduction only and are excluded from these grants.
+No rights in underlying third-party measurements are granted.
+
+Component licenses and file-specific notices remain controlling. DAMAS-FISTA-Net
+retains its upstream MIT license, copyright and attribution. Python dependencies
+retain their own licenses. See `THIRD_PARTY_NOTICES.md`.

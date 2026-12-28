@@ -1,0 +1,11 @@
+{
+  "source_checkpoint_sha256": "de073433d40cf40c5e7d1de0dc418638dafbb81f19a2f2cf96bc50b847a8dd48",
+  "model_state_sha256": "ae73d36eb07821cdeef4cb1cbaefa6757d6f22a37bcb151a9da3646e7e51b6ae",
+  "packaged_checkpoint_sha256": "380591e7f816d2133a887852bf447bcad9e1a3fa1dc8bb2e871c591bb35bb103",
+  "changed_argument_fields": [
+    "input",
+    "out",
+    "damas_dir"
+  ],
+  "model_tensors_unchanged": true
+}

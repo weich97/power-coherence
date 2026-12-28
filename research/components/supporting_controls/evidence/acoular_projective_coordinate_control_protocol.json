@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "status": "frozen_before_results",
+  "created_at": "2026-08-08",
+  "objective": "Test the finite-step optimization effect of conventional versus power--coherence covariance coordinates under an independently implemented Acoular observation generator while holding the physical initial covariance and objective fixed.",
+  "scientific_scope": "The two coordinate systems describe the same projective covariance family. This experiment tests coordinate-dependent optimization under simulator shift, not covariance expressiveness or deployment on measured data.",
+  "source_family_oracle_used": false,
+  "conditioning_contract": "observable_only_v1",
+  "seeds": [
+    17,
+    23,
+    41,
+    59,
+    83,
+    101,
+    131,
+    167
+  ],
+  "training_seed_shift": 2110000,
+  "comparison_contract": {
+    "origins": [
+      "legacy_trained",
+      "power_coherence_trained"
+    ],
+    "origin_policy": "Train both observable-only initializer origins on the internal training stream. Within each origin, map one trace-normalized complex S0 exactly into both coordinate systems and retain both results.",
+    "representations": [
+      "legacy",
+      "power_coherence"
+    ],
+    "projective_gauge": "trace(S)=1",
+    "same_s0_rule": "The paired coordinate arms must agree on the complete trace-normalized complex source covariance before refinement.",
+    "anchor_target": "diag(S0)/trace(S0)",
+    "objective": "best_scaled_relative_CSM_error(C,HSH*) + lambda*D(diag(S)/trace(S),diag(S0)/trace(S0))",
+    "anchor_weight": 0.05,
+    "rank": 6,
+    "steps": 80,
+    "optimizer": "Adam",
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "adam_epsilon": 1e-08,
+    "same_s0_tolerances": {
+      "initial_covariance": 5e-06,
+      "initial_anchor": 5e-06,
+      "initial_csm": 5e-06,
+      "initial_objective": 5e-06
+    },
+    "equal_rank_required": true,
+    "equal_update_count_required": true,
+    "equal_physical_objective_required": true
+  },
+  "imported_tuning": {
+    "selection_stream": "Internal circular development stream only; no Acoular observation contributed to selection.",
+    "lock_path": "evidence/projective_parameterization_tuning_lock.json",
+    "lock_sha256": "95036f7fa233025669b1ae844f65353107b1e88ff032acb2419e3b54737e8a77",
+    "source_protocol_sha256": "344b3bc686c8ebdce306eded1108164879eef4e2652e7d71a84f8e38d485943d",
+    "candidate_budget_per_representation": 8,
+    "selected_step_size": {
+      "legacy": 0.002,
+      "power_coherence": 0.05
+    }
+  },
+  "acoular_stream": {
+    "version": "26.04",
+    "eval_seed_shift": 2320000,
+    "eval_per_case": 8,
+    "cases": [
+      "points3",
+      "coherent_pair"
+    ],
+    "generator": "Acoular time-domain fractional-delay point sources with spherical spreading, finite-duration signals, uncorrelated microphone noise, and Welch CSM estimation",
+    "generator_config": {
+      "fs": 12800.0,
+      "block": 1024,
+      "duration_s": 10.0,
+      "noise_frac": 0.05
+    },
+    "inversion_operator": "The benchmark steering model is used by both coordinate arms, so the cross-simulator forward mismatch is shared.",
+    "source_locations": "Grid-snapped sources drawn by the existing Acoular cross-simulator generator.",
+    "source_labels_available_only_for_metrics": true
+  },
+  "reporting_contract": {
+    "paired_unit": "training/evaluation seed",
+    "primary_endpoint": "terminal_common_objective",
+    "primary_estimand": "Within each seed, average the terminal common objective equally across both initializer origins and both Acoular source classes, then compute (conventional-power_coherence)/conventional.",
+    "required_secondary_endpoints": [
+      "terminal_best_scaled_csm_error",
+      "terminal_shape_l1",
+      "terminal_fp_m20"
+    ],
+    "statistics": "Report all eight seed-wise paired values, the mean, a two-sided 95% Student-t interval, and the exact two-sided sign-flip p value. Retain origin- and class-specific summaries.",
+    "practical_margin": 0.05,
+    "decision_rule": "A power--coherence advantage exceeds the practical margin only if the entire 95% interval for relative objective reduction lies above +0.05; the symmetric rule applies to a conventional-coordinate advantage; equivalence requires the whole interval inside [-0.05,+0.05].",
+    "map_interpretation": "Shape-L1 and FP-pix use Acoular's known synthetic source positions only as evaluation targets. They are not model inputs, and failure must be reported without claiming localization transfer."
+  },
+  "training_config": {
+    "steps": 2400,
+    "batch_size": 8,
+    "learning_rate": 0.0015,
+    "csm_weight": 0.8,
+    "gradient_clip": 1.0,
+    "train_refine_steps": 3,
+    "eval_refine_steps": 80,
+    "refine_lr": 0.05,
+    "grid_nx": 21,
+    "grid_ny": 17,
+    "scan_width": 1.2,
+    "scan_height": 0.9,
+    "scan_distance": 1.4,
+    "n_mics": 32,
+    "array_radius": 0.45,
+    "speed_of_sound": 343.0,
+    "frequencies": "1200,2200,3400",
+    "frequency_jitter": 0.08,
+    "noise_min": 1e-05,
+    "noise_max": 0.002,
+    "channels": 40,
+    "head_channels": 32,
+    "rank": 6
+  },
+  "torch_num_threads": 1,
+  "results_absent_at_freeze": {
+    "checked_path": "code/ai_damas_project_v2/outputs/acoular_projective_coordinate_control",
+    "path_existed": false,
+    "result_json_count": 0
+  },
+  "implementation_files": [
+    {
+      "path": "code/ai_damas_project_v2/scripts/run_acoular_projective_coordinate_control.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "732db17abec60e05bdc61457c033cf180fc52d4aa55b5da9812677082dae74f9"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/aggregate_acoular_projective_coordinate_control.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "a34f7d510fea1789055e3851ad7ca3c58d7de2a15b44be61ecb5a8c47dc02e43"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/run_crosssim_acoular.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "7c4b94fae158ad72fba55025015b921c8ba6aab9847492cbbe9c908f9681a31a"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/run_projective_parameterization_control.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "30d8f139da0c9f986d3bf581e4da05422c7fd9e5a1990056593313d388ffee42"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/run_power_coherence_smoke.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "3f396a0355273098e5a4d23ef6f17820286d8c395d877bcbf31a0515bc37f6a3"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/projective_covariance_control.py",
+      "hash_mode": "text_lf_v1",
+      "sha256": "e8d9b510675f6531b13df2ca65b63230b50c0efefe28771a18b360a8f3cb3b42"
+    }
+  ],
+  "prohibited_actions": [
+    "using Acoular source kind as a model input",
+    "starting the paired coordinate arms from different physical covariances",
+    "changing rank, objective, iteration count, seed, source class, or imported step size after reading Acoular results",
+    "claiming covariance expressiveness from a difference between projectively equivalent coordinate systems",
+    "claiming measured-data localization from this simulator-only control"
+  ],
+  "anonymous_release_lineage": "Repository commit identity removed for double-blind review; implementation file content hashes remain binding."
+}

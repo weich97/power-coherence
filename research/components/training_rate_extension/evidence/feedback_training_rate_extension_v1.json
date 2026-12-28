@@ -1,0 +1,502 @@
+{
+  "status": "frozen_before_development",
+  "created_at": "2026-09-21",
+  "output_root": "results/feedback_training_rate_extension_v1",
+  "training_config": {
+    "steps": 2400,
+    "batch_size": 8,
+    "learning_rate": 0.0015,
+    "csm_weight": 0.8,
+    "gradient_clip": 1.0,
+    "train_refine_steps": 3,
+    "eval_refine_steps": 80,
+    "refine_lr": 0.05,
+    "grid_nx": 21,
+    "grid_ny": 17,
+    "scan_width": 1.2,
+    "scan_height": 0.9,
+    "scan_distance": 1.4,
+    "n_mics": 32,
+    "array_radius": 0.45,
+    "speed_of_sound": 343.0,
+    "frequencies": "1200,2200,3400",
+    "frequency_jitter": 0.08,
+    "noise_min": 1e-05,
+    "noise_max": 0.002,
+    "channels": 40,
+    "head_channels": 32,
+    "rank": 6
+  },
+  "development_seeds": [
+    2029,
+    2039,
+    2053
+  ],
+  "evaluation_seeds": [
+    2063,
+    2069,
+    2081,
+    2083,
+    2087,
+    2089,
+    2099,
+    2111
+  ],
+  "training_rates": [
+    0.0001,
+    0.0003,
+    0.001,
+    0.0015,
+    0.003,
+    0.01
+  ],
+  "snapshot_count": 256,
+  "development_per_family": 8,
+  "evaluation_per_family": 16,
+  "streams": {
+    "training": 8120000,
+    "snapshots": 8130000,
+    "development": 8140000,
+    "evaluation_circular": 8160000,
+    "evaluation_spiral": 8170000,
+    "acoular": 8180000
+  },
+  "refinement": {
+    "updates": [
+      0,
+      80
+    ],
+    "anchor_weight": 0.05,
+    "step_sizes": {
+      "legacy": 0.002,
+      "power_coherence": 0.05
+    },
+    "selection": "Imported previous internal development rates, not retuned on new evaluation"
+  },
+  "external": {
+    "name": "DAMAS-FISTA-Net",
+    "source": "https://github.com/HauLiang/DAMAS-FISTA-Net",
+    "commit": "bd74ab0e4fda2c37e3ef13fefd1fb0fbab1678c4",
+    "layers": 5,
+    "adaptation": "Grid-sized mapping layer and geometry-specific steering/PSF. Original forward retained.",
+    "loss": "Original sum squared map error; unit-sum targets",
+    "optimizer": "Adam, weight_decay=0.01"
+  },
+  "selection": "Mean initial-map shape-L1 equally over six families and three development seeds, separately for each model/domain. Tie: smaller rate.",
+  "finite_snapshot": "256 iid proper complex Gaussian microphone snapshots with analytic covariance. Not an Acoular time-domain training set.",
+  "comparison": "Paired fresh synthetic seeds. Same scenes and initial weights across analytic/finite domains; only CSM sampling differs.",
+  "acoular": {
+    "version": "26.04",
+    "cases": [
+      "points3",
+      "coherent_pair"
+    ],
+    "per_case": 8,
+    "fs": 12800.0,
+    "block": 1024,
+    "duration_s": 10.0,
+    "noise_frac": 0.05
+  },
+  "evaluation": {
+    "datasets": [
+      "circular",
+      "acoular"
+    ],
+    "endpoints": [
+      0,
+      80
+    ],
+    "same_initial_tolerance": 2e-05,
+    "primary": "Paired seed means of shape-L1. Also report FP-pix, Recall, IoU and best-scaled full CSM residual.",
+    "external_csm": "Diagonal map-induced CSM only, not an inferred coherent covariance.",
+    "maps": "All evaluation maps saved. Representative scene is nearest the median PC shape-L1 of the first evaluation seed, per family, without conditioning on improvement."
+  },
+  "timing": "GPU synchronized inference, sequential comparison only. Concurrent training times are not inference efficiency evidence.",
+  "no_measured_data": true,
+  "no_source_family_oracle": true,
+  "bindings": [
+    {
+      "path": "code/ai_damas_project_v2/scripts/dispatch_feedback_gpu.py",
+      "sha256": "19a57cccd3773677435eaf2fe551a341eff066552737ec1cf7b2b66186ba8530"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/evaluate_feedback_gpu.py",
+      "sha256": "5d1adaacf61240e874ecc52709b7ac4d3abf87b84898356c4028fe40e7aad39b"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/feedback_gpu_common.py",
+      "sha256": "16c4f9febbbdf2a9c773ca99130435584b5ba62dd71a0f9ac4fd197ab87a7a88"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/preflight_feedback_gpu.py",
+      "sha256": "432a04490db0f2f8017ef21f55b171bf52b366b8755874d9675e456f17a5a580"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/prepare_feedback_gpu.py",
+      "sha256": "938341e80eeeb5ffd93226aaaa4a2d1571c3fd2db3fedf92f3fe51e4e1517b0b"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/run_crosssim_acoular.py",
+      "sha256": "7c4b94fae158ad72fba55025015b921c8ba6aab9847492cbbe9c908f9681a31a"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/run_feedback_gpu.py",
+      "sha256": "6fccb5aec4c8f9d1b5c5b4b3bc8e8a3ae082a0b3cc72440e80c3c79350e249d1"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/run_power_coherence_smoke.py",
+      "sha256": "3f396a0355273098e5a4d23ef6f17820286d8c395d877bcbf31a0515bc37f6a3"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/train_submission_synthetic_benchmark.py",
+      "sha256": "e7619d05c3b10b891d97f3effad3121664c9c88bc584a520bf1a305f8873ad23"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/__init__.py",
+      "sha256": "beec6e3149690ff3e1452e64b26aa0647ab9732613a4866bf5c9befe26294eb0"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/assistants.py",
+      "sha256": "293820bc4f6e57af0ce2afc694873c1282b79f180a993ce7cded53a5c9db1159"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/directivity.py",
+      "sha256": "9c72f544f126f2492c4407f93be8d7ba44bb11e99521c6f59295382ecc62d6dd"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/experts.py",
+      "sha256": "bc87855083c5f47e6e9c2f1da67cd0a119f77bf2b6d15c3351980d735b404aff"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/forward.py",
+      "sha256": "cac15621a3ae2ef3f94696c1ff7b04d91b00ee6609c4a196aeecd5ad3cd6c3b9"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/geometry.py",
+      "sha256": "5f334ed1aec8fdf4073c1e37d9d41bc37b4153aa089c8155e5a9b9260e4ddee3"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/io_real.py",
+      "sha256": "79aa12c9bfa2278bd648858cb58bf4c00a943654a9ce86be05985e05a312f194"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/labview_calibration_audit.py",
+      "sha256": "c552bc8f32c379bf86bfda86d94a01881f9f0ae52a53da230a320c5704bb5a3b"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/labview_pairwise.py",
+      "sha256": "5f02608e9504cb4785a789e17205a012bb542313ad41264c932174aa7751888f"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/labview_vi_string_audit.py",
+      "sha256": "f676667cf5928ff464eb49f76a189bcb43c38c7d17d89c5c4e5a14837cb9c58e"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/legacy_octave.py",
+      "sha256": "7aa07fc9545bd56008ea5b6d0c936203ba634e1737eccfa4d3d93c21e33dd860"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/measured_adaptation.py",
+      "sha256": "ecdb128b58a5824a5967f97e1b748b1db81ebe5d9a572615be3810a3aa5ef526"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/measured_csm_fit.py",
+      "sha256": "2c78fd15f578ad87fc5d071a83fdfb3187b1358a8397bedbf1bcc3f11e142713"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/pat_covariance_diagnostics.py",
+      "sha256": "f70f0ebe1df94c413758d63972ac3b64e8e473d84554bb5c5b7cd0405da11efd"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/pat_refinement_controls.py",
+      "sha256": "b2e35108152fa6df3e2eb2d82e62e652f3d10786bc5c40dc5c5e97c007fcfb4e"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/physical_known_source_acquisition.py",
+      "sha256": "ea21e758875b5e25c0710d00d691a46ec8d018ca76c917766cddb7bc474286d7"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/power_coherence.py",
+      "sha256": "8035586b9389490df28cf1d9be1db33c7f6edd07526cd9bbcfb971cd84d93776"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/projective_cache_provenance.py",
+      "sha256": "71945a1afbfa962164cdf53b87893aacde93426356633cee2410afcd6d785e8c"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/projective_covariance_control.py",
+      "sha256": "e8d9b510675f6531b13df2ca65b63230b50c0efefe28771a18b360a8f3cb3b42"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/projective_fresh_stream_contract.py",
+      "sha256": "655fb2e3f261052c7185b155bbc2ffa3eb56eed4c72fc144a29812e14c26b529"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/projective_joint_identity.py",
+      "sha256": "b4d921fc1b1894b3f25969e5150cc3df68616009e9f64989a3f8393ed280481d"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/projective_physical_k_reference.py",
+      "sha256": "eccca30f0d083ed9e7a64e73c754039412746af7957042c675512d65b8df2e93"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/projective_quotient_reference.py",
+      "sha256": "5110b2b19619fc2552378ff536f7bebc61f467477666287b045eba3df6a43bb1"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/refiner_aware.py",
+      "sha256": "846b3c4f7935c1d6a6542d65a21c34e23958bf4c0f1aadef68de4abc307323f7"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/sources.py",
+      "sha256": "b4379e01595bbbc08adfaa14605c30ab5ceefbb39fe499370585e8e33fcd81c9"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/training.py",
+      "sha256": "62b3a50182d6b70e47f5bc9b365f35290bfe45891552e4df289f9ef4f6848b2f"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/unrolled.py",
+      "sha256": "371a309a116094498a15cbf33bf4b6c337653c4248a7bf54c37ea97aa9deef0f"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/aero_loc_ml/wind_turbine.py",
+      "sha256": "a4ab386ae38b6192fa9b46222ff1ad0708c5cec76cb597b5ef33e7625755f285"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/ai_damas/__init__.py",
+      "sha256": "aca1c12ce21f62e81bd39018eb2e148cb29cae37ad7921cf2b88e5702a88d20b"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/ai_damas/assistants.py",
+      "sha256": "26461b1e9d04e484f2fdefdcac4660e8ec83721e50b0b4c3bd85f5e01b13a7cf"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/ai_damas/directivity.py",
+      "sha256": "94dbd8b575100b2f65793045fbe9e0f3d9e1c97d9e864da9ea727d3296a0f624"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/ai_damas/experts.py",
+      "sha256": "7ac74ae9a9ba0332f5cc4fcc178fc5605ca93460e7c080a9fdb2c58e0a2bdae7"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/ai_damas/forward.py",
+      "sha256": "1cb6d8d6faef81b162238adb3c541f3f040c19cde9f74102fa53780dcf7cd28b"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/ai_damas/geometry.py",
+      "sha256": "ac0ca4f5a926253361fa6ec54f4b116ce7eae7bf615d6263de144a2c96102208"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/ai_damas/io_real.py",
+      "sha256": "23a4bc194c13ef03681945fb9e911ba91f1794273599c70fa64190997c99bc51"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/ai_damas/labview_pairwise.py",
+      "sha256": "c42c5c24c0157da376d5881c59ab604231be881b2a59e7b64856346bbfcf10c0"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/ai_damas/legacy_octave.py",
+      "sha256": "f01502201f478d072a25e0b0e0b0fb2908da6026dcba95803aa13d663d030892"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/ai_damas/measured_adaptation.py",
+      "sha256": "cf3c509226b35f751700cc3f74d62509b86ceaa9ab83cf933993d82cb2a8a19b"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/ai_damas/measured_csm_fit.py",
+      "sha256": "376b98ff4348b0c0456268ee01b1651a6e20cc446fa85a28b01a476ac9a7c3d2"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/ai_damas/sources.py",
+      "sha256": "604b4d035704b4f5277205df63022cc486c741a2756ae363cff06d5ed01e0412"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/ai_damas/training.py",
+      "sha256": "c4269175c3dd1dbc1bd019d88c4c59b95914b2238d7880424e323f00b7bbaa04"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/ai_damas/unrolled.py",
+      "sha256": "96571f91531724c445c3a681fcd73e36ae1015058564b69a3f219af9b7299f93"
+    },
+    {
+      "path": "code/ai_damas_project_v2/src/ai_damas/wind_turbine.py",
+      "sha256": "161de9f957ac967e043d3982f3938497d4dcad81a5133ceb8bd0605b8cab0b7a"
+    },
+    {
+      "path": "code/ai_damas_project_v2/third_party/damas_fista_net/LICENSE",
+      "sha256": "e330ad2a403ea345e4248b6b0847f6430d16f5410d79ca3aed155093972b9afe"
+    },
+    {
+      "path": "code/ai_damas_project_v2/third_party/damas_fista_net/PROVENANCE.md",
+      "sha256": "70c63d52b63b1f88a42dc69062a7d4d9216335efd0050478d12f6597fe490cdd"
+    },
+    {
+      "path": "code/ai_damas_project_v2/third_party/damas_fista_net/upstream.py",
+      "sha256": "bb5bb4bf0dc02132e30b3333ac484788444f4f6dc565166cdf9a316ec6d92b33"
+    },
+    {
+      "path": "evidence/projective_optimizer_budget_protocol_v2.json",
+      "sha256": "8c002ebb921d749ae2d8d31c93d2ed751b6e6d570b217836a763389b6d5be31e"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/extend_feedback_training_rates.py",
+      "sha256": "62592ea321b37738de262bd1ed31d2a37980d1db3ecf4f5185e8167918f91805"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/time_training_rate_extension.py",
+      "sha256": "70aeab8b3b62fa923f6d5e9e4ea6529e9b5f045af774e5ce7d71a1c4b603b11d"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/time_feedback_gpu_v2.py",
+      "sha256": "e735b334ca82b1e4c534019e8ef479fec7267ae8fcb0ae3923e9e3283a293ed9"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/summarize_feedback_gpu.py",
+      "sha256": "1fe83dd221160a62aa1ac2c93224e3b9a39d35d190ae63ff0c8ff3895d2a2f01"
+    }
+  ],
+  "preflight_sha256": "ec91b878c88bc50be9fa209c3076df0d79ef50fc64f41845ada5836f220476d2",
+  "extension": {
+    "original_protocol": "evidence/feedback_gpu_protocol_v1.json",
+    "original_protocol_sha256": "11f3d1594fd92cf455181fcf3e9c3eb10536776afd1f05a97b00424dabfc50ca",
+    "original_output_root": "results/feedback_gpu_v1",
+    "new_rates": [
+      0.0001,
+      0.01
+    ],
+    "required_torch": "2.12.1+cu130",
+    "required_numpy": "2.4.6",
+    "scope": "Symmetric training-rate extension for all three models and both training distributions. No extra optimizer, architecture or loss tuning.",
+    "selection": "Original development-only mean shape-L1 and tie-breaking retained. At most this one extension. No test-based expansion.",
+    "failure_policy": "Any nonfinite loss, gradient, parameter or validation metric disqualifies that model/domain/rate across all development seeds. Keep failures, never average a successful subset. Other exceptions abort. Selected evaluation training failures abort.",
+    "evaluation_scope": "Same already-exposed eight evaluation seeds. Descriptive follow-up, not a fresh independent confirmation. Reuse unchanged selected checkpoints by hash and rerun all endpoints on this GPU.",
+    "reuse_check": "Exact old observation hashes at every saved training checkpoint; initial-loss preflight. A mismatch stops the extension, never silently combines incompatible scores.",
+    "reuse_bindings": [
+      {
+        "path": "results/feedback_gpu_v1/development/seed_2029/result.json",
+        "sha256": "8c3875409a82bb18f99893e29a5ce043c4efab2a5b0652c6053e594b0a8665da"
+      },
+      {
+        "path": "results/feedback_gpu_v1/development/seed_2029/progress.jsonl",
+        "sha256": "cc8f365d5cf03cc83abe4a9a7e956a8cd25f9c1ec54f50282e7d1e5a13b60313"
+      },
+      {
+        "path": "results/feedback_gpu_v1/development/seed_2039/result.json",
+        "sha256": "dddb46b5f34128feb039312e16a1ef3c9a120ab5482ddbfd5417cf436394e19c"
+      },
+      {
+        "path": "results/feedback_gpu_v1/development/seed_2039/progress.jsonl",
+        "sha256": "071369505c28e7012a0c0a6b20b2bbecf865486cbad8ea04339ab61df0f58f99"
+      },
+      {
+        "path": "results/feedback_gpu_v1/development/seed_2053/result.json",
+        "sha256": "e1238ada5a5d0808a706aa920d82174bb939c356ae9683e8fba6a06ec699b5a4"
+      },
+      {
+        "path": "results/feedback_gpu_v1/development/seed_2053/progress.jsonl",
+        "sha256": "1ef2c732b6d69527245eb3db579418b65327a2a4235e02f4cbfc22dc65e52213"
+      },
+      {
+        "path": "results/feedback_gpu_v1/evaluation/seed_2063/result.json",
+        "sha256": "d903fd0b2f7699498953d6964d550a6ac00c9bb0e2eae89699f177099dd9cd80"
+      },
+      {
+        "path": "results/feedback_gpu_v1/evaluation/seed_2063/progress.jsonl",
+        "sha256": "9089694e2096aa7e3264f59f5c7b8e53b64e62dfca8487611a909880e39fcf99"
+      },
+      {
+        "path": "results/feedback_gpu_v1/evaluation/seed_2063/models.pt",
+        "sha256": "97497c0452afba5ba2bfe60aa4ce93d4ec6f1d2ab7f2e18ee1cf0369733084b9"
+      },
+      {
+        "path": "results/feedback_gpu_v1/evaluation/seed_2069/result.json",
+        "sha256": "867849a238609793ee1445b0aa09a0eae49f5998cf2551e33acefd842cec8dd5"
+      },
+      {
+        "path": "results/feedback_gpu_v1/evaluation/seed_2069/progress.jsonl",
+        "sha256": "16d70ab2af2b1868f54b8ca76ea83e51ae368bd532ab9c336c2525751826c26d"
+      },
+      {
+        "path": "results/feedback_gpu_v1/evaluation/seed_2069/models.pt",
+        "sha256": "21c94797945f9641fd426cf6d9a6510804958ac0ce720a9d94a83bdd33e50231"
+      },
+      {
+        "path": "results/feedback_gpu_v1/evaluation/seed_2081/result.json",
+        "sha256": "b9a04e00c7d6ebf135a94331e410a4d59765645aa84563d2b0c195e12955f029"
+      },
+      {
+        "path": "results/feedback_gpu_v1/evaluation/seed_2081/progress.jsonl",
+        "sha256": "5fa41ac420febedeaedd4cf3ca58d3fde4862c30d08d405d565283c3848fd466"
+      },
+      {
+        "path": "results/feedback_gpu_v1/evaluation/seed_2081/models.pt",
+        "sha256": "ac7b9169ec5e619cca88350f5450a5fe6efb9d0a391a27a02728ed3dda44f734"
+      },
+      {
+        "path": "results/feedback_gpu_v1/evaluation/seed_2083/result.json",
+        "sha256": "7b2212f04d40d66b0871ac518c74ec1f28ab43fb29c468ddc5db1e8a0f79e4e3"
+      },
+      {
+        "path": "results/feedback_gpu_v1/evaluation/seed_2083/progress.jsonl",
+        "sha256": "83eb618cd83ae84425436d549287306d75b7ee5ed86f84a98ed8791c432076cb"
+      },
+      {
+        "path": "results/feedback_gpu_v1/evaluation/seed_2083/models.pt",
+        "sha256": "8e074414d41917faba8691002d328711ae57b9bc98aa2681836ba1f15ac95c8e"
+      },
+      {
+        "path": "results/feedback_gpu_v1/evaluation/seed_2087/result.json",
+        "sha256": "3821f47b056c8af8394a7dff89077c7bd0032d9f0250e07752dc57332e712360"
+      },
+      {
+        "path": "results/feedback_gpu_v1/evaluation/seed_2087/progress.jsonl",
+        "sha256": "a0b3f01d7bf3155a4f64728e76591a51fd9a112ae9eb0d66ef0e97eb95bdbe71"
+      },
+      {
+        "path": "results/feedback_gpu_v1/evaluation/seed_2087/models.pt",
+        "sha256": "f9db287cfcb325a1d2c436df9a0a1a1dbed2afe88f0265b9306deb3941ae42cb"
+      },
+      {
+        "path": "results/feedback_gpu_v1/evaluation/seed_2089/result.json",
+        "sha256": "44e4a632563585071912a37fd0a84a725836bd368c5b9023f4cee65d0943f4f0"
+      },
+      {
+        "path": "results/feedback_gpu_v1/evaluation/seed_2089/progress.jsonl",
+        "sha256": "2f5b18b97fe5876403d0619a9c433e1edbefc7b25b2324f817338d22fef34dd4"
+      },
+      {
+        "path": "results/feedback_gpu_v1/evaluation/seed_2089/models.pt",
+        "sha256": "047ad782b6e3f52f0c4f2d92ba6627e2d05b0b8a302c8fbe6bad2c068cb32e30"
+      },
+      {
+        "path": "results/feedback_gpu_v1/evaluation/seed_2099/result.json",
+        "sha256": "641b663621aa1160619adfb599acc9238f1a488a9dc976dadc55ab941d5c6d31"
+      },
+      {
+        "path": "results/feedback_gpu_v1/evaluation/seed_2099/progress.jsonl",
+        "sha256": "829695856229835f13d6cd3e93b19dc90f9d0c7d1e3e7605cea4b9976ce50cf8"
+      },
+      {
+        "path": "results/feedback_gpu_v1/evaluation/seed_2099/models.pt",
+        "sha256": "9fbccd7e60da28d10303231e54c6d09c26382ba4bf830387412251631214441b"
+      },
+      {
+        "path": "results/feedback_gpu_v1/evaluation/seed_2111/result.json",
+        "sha256": "b5fe76c16597d0174ecab35c1e5f56c8c363af4dc099c1a0386fb87110f44792"
+      },
+      {
+        "path": "results/feedback_gpu_v1/evaluation/seed_2111/progress.jsonl",
+        "sha256": "8a7085347be9056fe8c373e4163c96998ad16af063a9e5fe0e9e0608222d49c0"
+      },
+      {
+        "path": "results/feedback_gpu_v1/evaluation/seed_2111/models.pt",
+        "sha256": "cfcaeae4cb264e1970819838b8a564086fc167a91dbc0c1a88fd9e4da2d959c8"
+      },
+      {
+        "path": "evidence/feedback_gpu_protocol_v1.json",
+        "sha256": "11f3d1594fd92cf455181fcf3e9c3eb10536776afd1f05a97b00424dabfc50ca"
+      }
+    ]
+  }
+}

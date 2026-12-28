@@ -1,0 +1,8 @@
+acoular==26.4
+matplotlib==3.11.0
+numba==0.67.0
+numpy==2.4.6
+scipy==1.18.1
+tables==3.11.1
+torch @ https://download-r2.pytorch.org/whl/cu130/torch-2.12.1%2Bcu130-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=4bafc356fbb622e2756179406825c3a56c17b401196435a1487c5b40c657706c
+traits==7.1.0

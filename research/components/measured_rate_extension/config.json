@@ -1,0 +1,82 @@
+{
+  "epsilon_grid": [
+    0.001,
+    0.003,
+    0.01,
+    0.03,
+    0.1
+  ],
+  "repairs": [
+    "current_eigenvalue_clipping",
+    "fixed_diagonal_correlation_projection"
+  ],
+  "origins": [
+    "deterministic_bfdr",
+    "learned_adapted"
+  ],
+  "origin_seeds": {
+    "deterministic_bfdr": [
+      91
+    ],
+    "learned_adapted": [
+      91,
+      92,
+      93
+    ]
+  },
+  "learning_rate_grid": [
+    0.0005,
+    0.001,
+    0.002,
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    0.5,
+    0.75,
+    1.0,
+    2.0,
+    5.0
+  ],
+  "selection": {
+    "rows": "The original 59 training-frequency indices from the source protocol, with exact index-list equality checked.",
+    "updates": 80,
+    "unit": "epsilon by objective by parameterization",
+    "aggregation": "Mean 59 rows within each origin/seed/correction cell. Average three learned seeds within the learned origin. Weight deterministic and learned origins equally. Weight both PSD corrections equally.",
+    "metric": "The corresponding optimized objective, not localization or source-map metrics.",
+    "tie": "Smaller rate on exact ties.",
+    "failure": "Any numerical failure makes that candidate ineligible across the whole required panel. Retain all failures. Never average only successful rows.",
+    "boundary": "Stop at this fixed grid ending at 5. Retain any boundary optimum without further expansion."
+  },
+  "evaluation": {
+    "rows": "Original 16 residual-frequency indices only, unchanged.",
+    "updates": [
+      0,
+      20,
+      80,
+      320
+    ],
+    "rate": "The single 80-update selected rate for each epsilon/objective/parameterization is reused at every budget.",
+    "exposure": "Descriptive follow-up on the already exposed original16frequency rows, not independent confirmation.",
+    "metrics": [
+      "optimized_objective",
+      "offdiagonal_csm",
+      "sqrt_sparsity",
+      "total_variation",
+      "weighted_sparsity",
+      "weighted_tv",
+      "hard_support_violation"
+    ],
+    "statistics": "Ratio of weighted means under the historical equal-origin/equal-correction aggregation. No IID frequency confidence interval or seed-level p-value. Retain all epsilon/origin/correction cells."
+  },
+  "source_hashes": {
+    "full_protocol": "7fea52d9b22b3f322c4b33636ae111caf9cc93837859bd1f529a47e8b7a36159",
+    "full_compact": "0422cceeadc14b5df99883f4d3d7f8e443edb8a367911a70f85bfb6e9c263ef3",
+    "csm_only_protocol": "636c19f792e4f6476685b5db6ec416ecb06e33933aa19a0e84fa7a78de161f19",
+    "csm_only_compact": "a71ae15da2d55dcdc941e452fad2c1a888f3874d3734f451bad968da889136b7",
+    "development_lock": "3e5f55714cacf74930f41a7ea158c4fb38c2092d856f74cbb66131f3dd0445d1",
+    "scope": "Finite 14-rate full-objective extension and unchanged 10-rate CSM-only panel. Descriptive evaluation on previously exposed rows."
+  }
+}

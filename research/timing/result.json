@@ -1,0 +1,238 @@
+{
+  "status": "complete",
+  "protocol_sha256": "7cd53a3fd354cd66052ccd0d7cac61ca8c20b84e88ecf87770dd7fdf008ab070",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "processor": "Intel64 Family 6 Model 85 Stepping 7, GenuineIntel",
+  "python": "3.12.10",
+  "torch": "2.12.1+cpu",
+  "numpy": "2.4.6",
+  "threads": 1,
+  "seed": 17,
+  "raw_sha256": "2b9d66ec85f260786742ea03456c73a9d863c85cc09a04af17e097f40050d66c",
+  "summaries": [
+    {
+      "study": "block_rates",
+      "origin": "legacy_trained",
+      "representation": "legacy",
+      "strategy": "scalar",
+      "medians": {
+        "whole_call_seconds": 1.4265756999993755,
+        "refinement_0_seconds": 0.03437455000312184,
+        "refinement_20_seconds": 0.3924241999957303,
+        "refinement_80_seconds": 1.4206037000003562,
+        "initialization_seconds": 0.006841600003099302,
+        "conversion_seconds": 0.17248900000413414
+      },
+      "n_batches": 36
+    },
+    {
+      "study": "block_rates",
+      "origin": "legacy_trained",
+      "representation": "legacy",
+      "strategy": "two_block",
+      "medians": {
+        "whole_call_seconds": 1.4138969499981613,
+        "refinement_0_seconds": 0.03403059999982361,
+        "refinement_20_seconds": 0.38698610000210465,
+        "refinement_80_seconds": 1.407704149998608,
+        "initialization_seconds": 0.006841600003099302,
+        "conversion_seconds": 0.17248900000413414
+      },
+      "n_batches": 36
+    },
+    {
+      "study": "block_rates",
+      "origin": "legacy_trained",
+      "representation": "power_coherence",
+      "strategy": "scalar",
+      "medians": {
+        "whole_call_seconds": 1.5322277499981283,
+        "refinement_0_seconds": 0.03406254999572411,
+        "refinement_20_seconds": 0.41665890000149375,
+        "refinement_80_seconds": 1.5257565499996417,
+        "initialization_seconds": 0.006841600003099302,
+        "conversion_seconds": 0.17248900000413414
+      },
+      "n_batches": 36
+    },
+    {
+      "study": "block_rates",
+      "origin": "legacy_trained",
+      "representation": "power_coherence",
+      "strategy": "two_block",
+      "medians": {
+        "whole_call_seconds": 1.5396739999996498,
+        "refinement_0_seconds": 0.03439670000443584,
+        "refinement_20_seconds": 0.41592459999446874,
+        "refinement_80_seconds": 1.5318570999988879,
+        "initialization_seconds": 0.006841600003099302,
+        "conversion_seconds": 0.17248900000413414
+      },
+      "n_batches": 36
+    },
+    {
+      "study": "block_rates",
+      "origin": "power_coherence_trained",
+      "representation": "legacy",
+      "strategy": "scalar",
+      "medians": {
+        "whole_call_seconds": 1.3885575000022072,
+        "refinement_0_seconds": 0.03407750000042142,
+        "refinement_20_seconds": 0.3867033499991521,
+        "refinement_80_seconds": 1.382223349999549,
+        "initialization_seconds": 0.006861650002974784,
+        "conversion_seconds": 0.17091794999942067
+      },
+      "n_batches": 36
+    },
+    {
+      "study": "block_rates",
+      "origin": "power_coherence_trained",
+      "representation": "legacy",
+      "strategy": "two_block",
+      "medians": {
+        "whole_call_seconds": 1.3862066000001505,
+        "refinement_0_seconds": 0.034191200000350364,
+        "refinement_20_seconds": 0.38419495000198367,
+        "refinement_80_seconds": 1.3801177999994252,
+        "initialization_seconds": 0.006861650002974784,
+        "conversion_seconds": 0.17091794999942067
+      },
+      "n_batches": 36
+    },
+    {
+      "study": "block_rates",
+      "origin": "power_coherence_trained",
+      "representation": "power_coherence",
+      "strategy": "scalar",
+      "medians": {
+        "whole_call_seconds": 1.5346329999993031,
+        "refinement_0_seconds": 0.03425249999781954,
+        "refinement_20_seconds": 0.4187869999987015,
+        "refinement_80_seconds": 1.5279665000016394,
+        "initialization_seconds": 0.006861650002974784,
+        "conversion_seconds": 0.17091794999942067
+      },
+      "n_batches": 36
+    },
+    {
+      "study": "block_rates",
+      "origin": "power_coherence_trained",
+      "representation": "power_coherence",
+      "strategy": "two_block",
+      "medians": {
+        "whole_call_seconds": 1.5324642000014137,
+        "refinement_0_seconds": 0.03414245000021765,
+        "refinement_20_seconds": 0.41929225000421866,
+        "refinement_80_seconds": 1.5259431500016944,
+        "initialization_seconds": 0.006861650002974784,
+        "conversion_seconds": 0.17091794999942067
+      },
+      "n_batches": 36
+    },
+    {
+      "study": "initialization",
+      "origin": "deterministic",
+      "representation": "legacy",
+      "strategy": "scalar",
+      "medians": {
+        "whole_call_seconds": 1.4351449999994657,
+        "refinement_0_seconds": 0.03462259999650996,
+        "refinement_20_seconds": 0.3980862999960664,
+        "refinement_80_seconds": 1.4288824000032037,
+        "initialization_seconds": 0.39384720000089146,
+        "conversion_seconds": 0.1765906000000541
+      },
+      "n_batches": 36
+    },
+    {
+      "study": "initialization",
+      "origin": "deterministic",
+      "representation": "power_coherence",
+      "strategy": "scalar",
+      "medians": {
+        "whole_call_seconds": 1.5722430499990878,
+        "refinement_0_seconds": 0.03489235000233748,
+        "refinement_20_seconds": 0.4262509499967564,
+        "refinement_80_seconds": 1.5653760499990312,
+        "initialization_seconds": 0.39384720000089146,
+        "conversion_seconds": 0.1765906000000541
+      },
+      "n_batches": 36
+    },
+    {
+      "study": "initialization",
+      "origin": "legacy_trained",
+      "representation": "legacy",
+      "strategy": "scalar",
+      "medians": {
+        "whole_call_seconds": 1.4191121500007284,
+        "refinement_0_seconds": 0.03415629999653902,
+        "refinement_20_seconds": 0.3940470500019728,
+        "refinement_80_seconds": 1.4127383999984886,
+        "initialization_seconds": 0.00689060000149766,
+        "conversion_seconds": 0.17169515000205138
+      },
+      "n_batches": 36
+    },
+    {
+      "study": "initialization",
+      "origin": "legacy_trained",
+      "representation": "power_coherence",
+      "strategy": "scalar",
+      "medians": {
+        "whole_call_seconds": 1.5347953000018606,
+        "refinement_0_seconds": 0.03457364999849233,
+        "refinement_20_seconds": 0.41808785000102944,
+        "refinement_80_seconds": 1.5282207500022196,
+        "initialization_seconds": 0.00689060000149766,
+        "conversion_seconds": 0.17169515000205138
+      },
+      "n_batches": 36
+    },
+    {
+      "study": "initialization",
+      "origin": "power_coherence_trained",
+      "representation": "legacy",
+      "strategy": "scalar",
+      "medians": {
+        "whole_call_seconds": 1.4083732500039332,
+        "refinement_0_seconds": 0.034127800001442665,
+        "refinement_20_seconds": 0.39967164999688976,
+        "refinement_80_seconds": 1.4013110000014422,
+        "initialization_seconds": 0.006860749999759719,
+        "conversion_seconds": 0.1704452499980107
+      },
+      "n_batches": 36
+    },
+    {
+      "study": "initialization",
+      "origin": "power_coherence_trained",
+      "representation": "power_coherence",
+      "strategy": "scalar",
+      "medians": {
+        "whole_call_seconds": 1.5449202500021784,
+        "refinement_0_seconds": 0.0342074500003946,
+        "refinement_20_seconds": 0.41987254999912693,
+        "refinement_80_seconds": 1.5385563500021817,
+        "initialization_seconds": 0.006860749999759719,
+        "conversion_seconds": 0.1704452499980107
+      },
+      "n_batches": 36
+    },
+    {
+      "study": "lowrank",
+      "origin": "random",
+      "representation": "lowrank",
+      "strategy": "scalar",
+      "medians": {
+        "whole_call_seconds": 1.3126943499992194
+      },
+      "n_batches": 36
+    }
+  ],
+  "scope": "One fixed seed for host-dependent latency. No timing confidence interval across research seeds.",
+  "refinement_timing": "Internal elapsed times at 0,20,80 include endpoint diagnostics, exclude CNN initialization and training. Whole-call time also retained.",
+  "lowrank_timing": "Sequential per-observation pure-low-rank baseline, including its existing output construction. No batching-equivalence claim.",
+  "source_protocol_sha256": "e9cbaae1708aa2b8eec718a4db5ff0a63a13cc87e76e0011d2318135f2a26919"
+}

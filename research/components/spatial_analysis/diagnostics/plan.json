@@ -1,0 +1,74 @@
+{
+  "status": "frozen_before_component_replay",
+  "interpretation": "Post-hoc descriptive diagnostic of previously observed outcomes, not an independent experiment.",
+  "created_at": "2026-09-23T08:06:08.364700+00:00",
+  "seeds": [
+    17,
+    23,
+    41,
+    59,
+    83,
+    101,
+    131,
+    167
+  ],
+  "origins": [
+    "legacy_trained",
+    "power_coherence_trained",
+    "deterministic"
+  ],
+  "families": [
+    "point",
+    "line",
+    "arc",
+    "coherent_line",
+    "coherent_arc",
+    "turbine_blade"
+  ],
+  "streams": [
+    {
+      "name": "pat_evaluation_circular",
+      "geometry": "circular",
+      "eval_seed_shift": 9420000,
+      "eval_per_case": 16
+    },
+    {
+      "name": "pat_evaluation_spiral",
+      "geometry": "spiral",
+      "eval_seed_shift": 9430000,
+      "eval_per_case": 16
+    }
+  ],
+  "updates": [
+    0,
+    20,
+    80
+  ],
+  "reported_components_at": [
+    0,
+    80
+  ],
+  "policies": {
+    "legacy": [
+      0.1,
+      0.002
+    ],
+    "power_coherence": [
+      0.1,
+      0.02
+    ]
+  },
+  "truth_mask": "Existing per-map peak-minus-20-dB rule with 1e-12 floor.",
+  "definition": "Unit-trace diagonal residual and low-rank diagonal; sum equals reported covariance power map.",
+  "endpoint_rule": "All replayed metrics and maps must match their frozen endpoint exactly.",
+  "support_statistic": "Power mass outside reference support, not the false-positive pixel fraction.",
+  "all_conditions_retained": true,
+  "no_training_or_selection": true,
+  "bindings": {
+    "evidence\\pat_lambda0_two_rate_protocol_v1.json": "7faf4633aa229a4a12b6ec1b83a8a98177abcafdf579f833629cae5d5af6008e",
+    "code\\ai_damas_project_v2\\outputs\\pat_lambda0_two_rate_v1\\evaluation_manifest.json": "9efe90624af8b102d55e9163ad56ef7f4ba12c6eb57961dda9e5b8a154482280",
+    "code\\ai_damas_project_v2\\outputs\\pat_lambda0_two_rate_v1\\evaluation_compact.json": "c710b3d23b30e1ac3bddd355f77eb1d39949bbab350bae5cb65784894824af24"
+  },
+  "runner_sha256": "8890f0bbbdb05818c6d25aa0c450965b1895feb8f145efb18df1e53306165d24",
+  "plan_sha256": "4ebc2fd8595907e31e308b17e238d24e01d82821d929130eb19f3f4def8a684f"
+}

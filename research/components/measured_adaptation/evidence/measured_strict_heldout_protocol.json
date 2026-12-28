@@ -1,0 +1,485 @@
+{
+  "schema_version": 1,
+  "protocol_id": "measured_proxy_strict_heldout_union22_v1",
+  "created_utc": "2026-08-14T13:30:00Z",
+  "status": "frozen_before_results",
+  "result_state_at_freeze": "not_run",
+  "paper_evidence_eligible": false,
+  "output_root_existed_at_freeze": false,
+  "output_root": "code/ai_damas_project_v2/outputs/measured_strict_heldout_union22",
+  "purpose": "Evaluate measured adaptation, residual fitting, and known-position injection recovery without allowing any measured test row to enter adaptation or learned-schedule training.",
+  "scientific_scope": "A fixed proxy-CSM export and synthetic known-position injections on measured backgrounds; no measured-source ground truth is available.",
+  "source_family_oracle_used": false,
+  "seeds": [91, 92, 93],
+  "presentation_seed": 91,
+  "repair_methods": [
+    "current_eigenvalue_clipping",
+    "fixed_diagonal_correlation_projection"
+  ],
+  "split": {
+    "definition": "The test union is the disjoint union of the historical stride-5 residual rows and one preselected injection row per band; measured training uses only its exact complement.",
+    "unique_row_count": 81,
+    "membership_count": 85,
+    "band_membership_counts": {
+      "315": 4,
+      "800": 10,
+      "1000": 12,
+      "1250": 15,
+      "1600": 21,
+      "2000": 23
+    },
+    "row_manifest_sha256": "cd888f1b32952dbfc2e89ac739e2548f554d6150b067100d93deafe729168c2e",
+    "split_index_manifest_sha256": "2dd1cbb15278cd5537562ae7ded141368e6e824799e6e3276408d6951fe97d3f",
+    "residual_test_dataset_indices": [4, 9, 14, 19, 24, 29, 34, 39, 44, 49, 54, 59, 64, 69, 74, 79],
+    "injection_test_rows": [
+      {"band_hz": 315.0, "dataset_index": 2, "raw_frequency_index": 16, "frequency_hz": 320.0},
+      {"band_hz": 800.0, "dataset_index": 8, "raw_frequency_index": 40, "frequency_hz": 800.0},
+      {"band_hz": 1000.0, "dataset_index": 18, "raw_frequency_index": 50, "frequency_hz": 1000.0},
+      {"band_hz": 1250.0, "dataset_index": 30, "raw_frequency_index": 62, "frequency_hz": 1240.0},
+      {"band_hz": 1600.0, "dataset_index": 48, "raw_frequency_index": 80, "frequency_hz": 1600.0},
+      {"band_hz": 2000.0, "dataset_index": 68, "raw_frequency_index": 100, "frequency_hz": 2000.0}
+    ],
+    "test_union_dataset_indices": [2, 4, 8, 9, 14, 18, 19, 24, 29, 30, 34, 39, 44, 48, 49, 54, 59, 64, 68, 69, 74, 79],
+    "train_dataset_indices": [0, 1, 3, 5, 6, 7, 10, 11, 12, 13, 15, 16, 17, 20, 21, 22, 23, 25, 26, 27, 28, 31, 32, 33, 35, 36, 37, 38, 40, 41, 42, 43, 45, 46, 47, 50, 51, 52, 53, 55, 56, 57, 58, 60, 61, 62, 63, 65, 66, 67, 70, 71, 72, 73, 75, 76, 77, 78, 80],
+    "expected_train_count": 59,
+    "expected_residual_test_count": 16,
+    "expected_injection_test_count": 6,
+    "expected_test_union_count": 22,
+    "no_frequency_row_overlap_between_train_and_test": true,
+    "no_band_transductive_anchor": true
+  },
+  "private_proxy_input": {
+    "role": "current_clipping_proxy_csm",
+    "path": "code/ai_damas_project_v2/outputs/labview_pairwise/wind_labview_psd_csm.npz",
+    "bytes": 6483056,
+    "hash_mode": "raw_v1",
+    "sha256": "9be47265da39374249f34187fac6313f14f8941e17ece30fd4580621690f1bf1"
+  },
+  "synthetic_checkpoint": {
+    "role": "single_shared_synthetic_initializer",
+    "path": "code/ai_damas_project_v2/outputs/turbine_s2r_regen/synthetic_pretrained.pt",
+    "bytes": 379477,
+    "hash_mode": "raw_v1",
+    "sha256": "de073433d40cf40c5e7d1de0dc418638dafbb81f19a2f2cf96bc50b847a8dd48"
+  },
+  "upstream_protocols": [
+    {
+      "role": "psd_repair",
+      "path": "evidence/labview_psd_projection_method_control_protocol.json",
+      "bytes": 7700,
+      "hash_mode": "raw_v1",
+      "sha256": "3b5dfbc219bc7b76b252c09d590567e531b732382ceddf79911d8eed2d99bb83"
+    },
+    {
+      "role": "psd_repair_completed_compact",
+      "path": "evidence/labview_psd_projection_method_control_compact.json",
+      "bytes": 32353,
+      "hash_mode": "raw_v1",
+      "sha256": "ef53384ee3443eac3be148d7eab1f0e9086c4ebff9ca42aa8d86c35345acde87"
+    },
+    {
+      "role": "absolute_difference_readout",
+      "path": "evidence/measured_absolute_difference_readout_protocol.json",
+      "bytes": 8531,
+      "hash_mode": "raw_v1",
+      "sha256": "dbaf3b9a63e815aa48ea984c01fcedd723c2722f748d43dd20786f7a05c2bb25"
+    },
+    {
+      "role": "offgrid_propagation_mismatch",
+      "path": "evidence/injected_source_mismatch_control_protocol.json",
+      "bytes": 12995,
+      "hash_mode": "raw_v1",
+      "sha256": "f93666d97ba25e03a79633bbc9676957b395786131e80051d3ae5f16c2ce12f1"
+    }
+  ],
+  "mismatch_protocol": {
+    "path": "evidence/injected_source_mismatch_control_protocol.json",
+    "sha256": "f93666d97ba25e03a79633bbc9676957b395786131e80051d3ae5f16c2ce12f1"
+  },
+  "psd_repair_protocol": {
+    "path": "evidence/labview_psd_projection_method_control_protocol.json",
+    "sha256": "3b5dfbc219bc7b76b252c09d590567e531b732382ceddf79911d8eed2d99bb83"
+  },
+  "current_clipping_input_parity_contract": {
+    "completed_compact": "evidence/labview_psd_projection_method_control_compact.json",
+    "completed_compact_sha256": "ef53384ee3443eac3be148d7eab1f0e9086c4ebff9ca42aa8d86c35345acde87",
+    "psd_protocol_sha256": "3b5dfbc219bc7b76b252c09d590567e531b732382ceddf79911d8eed2d99bb83",
+    "paper_artifact_sha256": "9be47265da39374249f34187fac6313f14f8941e17ece30fd4580621690f1bf1",
+    "current_arm_paper_artifact_parity": true,
+    "verified_unique_band_union_rows": 81
+  },
+  "training": {
+    "measured_finetune_steps": 300,
+    "schedule_training_updates": 30,
+    "schedule_batch_size": 4,
+    "schedule_training_lr": 0.02,
+    "refinement_steps": 80,
+    "initial_step_size": 0.05,
+    "optimizer": "adam",
+    "rank": 16,
+    "channels": 32,
+    "unrolled_anchor_mode": "none",
+    "unrolled_anchor_weight": 0.0,
+    "nonlearned_seed": 91,
+    "synthetic_checkpoint_args": {
+      "centers": "315,800,1000,1250,1600,2000",
+      "grid_nx": 51,
+      "grid_ny": 51,
+      "speed_of_sound": 344.0,
+      "steering_mode": "legacy_green",
+      "rank": 16,
+      "channels": 32,
+      "global_feature_channels": 16,
+      "eigenmap_channels": 3,
+      "eigenmap_mode": "complex",
+      "condition_mode": "frequency_xy",
+      "global_feature_mode": "csm_offdiag",
+      "gate_floor": 0.2,
+      "loss_matrix": "offdiag",
+      "train_scale_mode": "nonnegative",
+      "real_batch_size": 8,
+      "finetune_lr": 0.0008,
+      "weight_decay": 0.00001,
+      "real_csm_weight": 1.0,
+      "rotor_weight": 0.08,
+      "sparsity_weight": 0.015,
+      "tv_weight": 0.04,
+      "grad_clip": 1.0,
+      "low_rank_cf_steps": 80,
+      "low_rank_cf_restarts": 8,
+      "low_rank_cf_jitter": 0.2,
+      "low_rank_cf_lr": 0.05,
+      "refine_csm_weight": 1.0,
+      "refine_rotor_weight": 1.0,
+      "refine_sparsity_weight": 0.03,
+      "refine_tv_weight": 0.02,
+      "refine_anchor_mode": "row",
+      "refine_anchor_weight": 0.0,
+      "unrolled_csm_weight": 1.0,
+      "unrolled_rotor_weight": 1.0,
+      "unrolled_sparsity_weight": 0.03,
+      "unrolled_tv_weight": 0.02,
+      "unrolled_adam_beta1": 0.9,
+      "unrolled_adam_beta2": 0.999,
+      "unrolled_adam_eps": 1e-8,
+      "sparse_cf_iter": 40
+    }
+  },
+  "measured_baselines": {
+    "bf_dr": {
+      "diagonal_removed": true
+    },
+    "clean_sc": {
+      "iterations": 12,
+      "loop_gain": 0.6,
+      "diagonal_removed": true
+    },
+    "sparse_cf": {
+      "iterations": 80,
+      "sparsity": 0.0,
+      "offdiagonal_objective": true
+    },
+    "low_rank_cf": {
+      "rank": 16,
+      "steps": 80,
+      "restarts": 8,
+      "learning_rate": 0.05,
+      "jitter": 0.2
+    },
+    "checkpoint_override_note": "The shared synthetic checkpoint records sparse_cf_iter=40. The strict measured chain overrides it to 80 before every residual and injection evaluation so the executed baseline matches the paper baseline specification; no learned state depends on this evaluation-only setting."
+  },
+  "measured_feature_contract": {
+    "condition_mode": "frequency_xy",
+    "frequency_transform": "log10_hz",
+    "frequency_standardization_rows": "59_train_rows_only",
+    "frequency_log10_mean": 3.1205823367621575,
+    "frequency_log10_std": 0.19860831581314287,
+    "xy_standardization": "fixed_scan_grid_only",
+    "eigenmap_normalization": "within_observation_only",
+    "global_csm_feature_normalization": "within_observation_only",
+    "held_out_rows_contribute_to_feature_statistics": false,
+    "injected_and_background_features_share_training_only_statistics": true
+  },
+  "learned_refiner_contract": {
+    "anchor_mode": "none",
+    "anchor_weight": 0.0,
+    "rank": 16,
+    "optimizer": "adam",
+    "steps": 80
+  },
+  "shared_refinement_objective_contract": {
+    "covariance_parameterization": "S=L L* with rank 16",
+    "csm_objective": "relative Frobenius residual on the off-diagonal CSM after a per-observation nonnegative least-squares scale fit",
+    "csm_weight": 1.0,
+    "source_power": "p_i=sum_r |L_ir|^2, normalized to unit sum inside each observation for spatial regularization",
+    "rotor_outside_weight": 1.0,
+    "sqrt_sparsity_weight": 0.03,
+    "total_variation_weight": 0.02,
+    "anchor_mode": "none",
+    "anchor_weight": 0.0,
+    "hard_support": "multiply L by the rotor mask before refinement and after every update",
+    "optimizer": {"name": "adam", "beta1": 0.9, "beta2": 0.999, "epsilon": 1e-8},
+    "learned_refiner": {
+      "steps": 80,
+      "initial_step_size": 0.05,
+      "step_sizes": "80 positive seed-specific learned schedule values",
+      "initialization": "one seed-specific real-adapted learned factor",
+      "restarts": 1
+    },
+    "low_rank_cf": {
+      "steps": 80,
+      "fixed_step_size": 0.05,
+      "initialization": "BF-DR normalized power with deterministic random phases",
+      "restarts": 8,
+      "restart_jitter": 0.2,
+      "restart_selection": "minimum final best-scaled off-diagonal CSM residual"
+    },
+    "comparison_boundary": "the two refiners share the covariance objective, spatial regularizers, hard support, Adam coefficients, rank, and step budget; they differ in initialization, fixed versus learned step schedule, and restart policy"
+  },
+  "residual_methods": [
+    "BF-DR",
+    "CLEAN-SC",
+    "Sparse-CF",
+    "LowRank-CF",
+    "Synthetic-only ML",
+    "Real-adapted ML",
+    "Real-adapted ML+Unrolled"
+  ],
+  "injection_methods": [
+    "BF-DR residual-linear",
+    "Sparse-CF absolute increment",
+    "Refined learned covariance absolute increment",
+    "Innovation-BF (LowRank-CF bg)",
+    "Innovation-BF (ML+Unrolled bg)"
+  ],
+  "readouts": {
+    "common_absolute_scale": "within-method paired physical scale, with the unrepaired Hermitian proxy mean autopower at the injected frequency used only as a shared positive reference denominator",
+    "cross_method_magnitude_comparison": "forbidden; only peak locations and within-method paired increments are compared",
+    "bf_dr": "argmax Re[h* offdiag(C_injected-C_background) h] without pre-argmax clipping",
+    "bf_dr_rationale": "Diagonal-removed conventional beamforming is linear in the CSM, so applying it once to the measured increment is the exact incremental readout.",
+    "sparse_cf": "argmax of (x_sparse(C_injected)-x_sparse(C_background))/p_reference using native nonnegative maps and identical solver settings",
+    "sparse_cf_rationale": "Sparse-CF is nonlinear because of its nonnegative L1-constrained fit; subtracting its two native solutions preserves the method's own absolute source-power units without falsely treating the solver as a linear operator.",
+    "refined_covariance": "argmax of (alpha_injected diag(L_injected L_injected*)-alpha_background diag(L_background L_background*))/p_reference, with each nonnegative alpha fitted to the corresponding off-diagonal observed CSM",
+    "refined_covariance_rationale": "The learned refiner uses a best-scaled covariance objective, so raw factor amplitude is a projective gauge. Nonnegative off-diagonal least-squares scale restoration maps each fitted covariance back to observation units before subtraction.",
+    "innovation": "argmax of the historical nonnegative BF-DR(C_injected-alpha_background H S_background H*) after nonnegative off-diagonal least-squares background scale alignment",
+    "innovation_edge_case": "the historical clamp-to-zero semantics are retained; pre-clamp all-nonpositive maps and post-clamp maximum ties are counted before interpretation",
+    "normalization_forbidden": "No background or injected spatial map may be independently divided by its sum, maximum, norm, or fitted map-only scale before subtraction."
+  },
+  "injection_scaling": {
+    "reference": "unrepaired_hermitian_proxy_csm_per_frequency",
+    "reference_autopower": "real(trace(C_raw))/n_microphones",
+    "rank_one_trace_gain": "relative_level * reference_autopower",
+    "same_absolute_trace_gain_across_repairs": true,
+    "level_labels_db": [0, -6, -12],
+    "relative_power_levels": [1.0, 0.25, 0.0625]
+  },
+  "numerical_tolerances": {
+    "maximum_stored_trace_gain_relative_error": 0.00002,
+    "maximum_delta_csm_rebuild_relative_error": 1e-7,
+    "learned_covariance_scale_must_be_nonnegative": true,
+    "all_results_must_be_finite": true
+  },
+  "execution_plan": {
+    "local_private_execution_only": true,
+    "cpu_threads_per_process": 1,
+    "seed_parallelism_allowed": true,
+    "repair_parallelism_allowed_after_seed_training": true,
+    "records_per_repair": 1620,
+    "records_per_seed": 3240,
+    "combined_records": 9720,
+    "records_formula_per_repair": "2 conditions x 3 levels x 9 positions x 6 held-out rows x 5 methods",
+    "estimated_training_seconds_per_seed": [405, 500],
+    "estimated_injection_seconds_per_repair": [635, 700],
+    "estimated_elapsed_minutes_three_parallel_seeds": [20, 25]
+  },
+  "seed_dependence_contract": {
+    "fixed_label": "fixed_nonlearned",
+    "learned_label": "learned_seed_specific",
+    "fixed_residual_methods": [
+      "BF-DR",
+      "CLEAN-SC",
+      "Sparse-CF",
+      "LowRank-CF",
+      "Synthetic-only ML"
+    ],
+    "fixed_injection_methods": [
+      "BF-DR residual-linear",
+      "Sparse-CF absolute increment",
+      "Innovation-BF (LowRank-CF bg)"
+    ],
+    "fixed_row_reporting": {
+      "n_unique_evaluations": 1,
+      "n_repeated_identity_checks": 3,
+      "forbidden_fields": ["n_seeds", "seed_mean", "seed_min", "seed_max"]
+    },
+    "learned_row_reporting": {
+      "n_seeds": 3,
+      "report_seed_mean_min_max": true
+    },
+    "synthetic_only_note": "Synthetic-only ML is operationally fixed in this measured chain because all three measured-training seeds reuse one identical frozen synthetic checkpoint; fixed_nonlearned here means non-varying with measured-training seed, not that the checkpoint contains no learned weights."
+  },
+  "residual_reporting_contract": {
+    "primary_endpoint": {
+      "subset": "residual_test",
+      "role": "primary_row_weighted_proxy_csm_residual_endpoint",
+      "aggregation": "row_weighted_micro_average_across_16_unique_frequency_rows",
+      "frequency_range_hz": [720.0, 2220.0],
+      "nominal_band_membership_counts": {"315": 0, "800": 2, "1000": 3, "1250": 3, "1600": 4, "2000": 5},
+      "nominal_band_membership_total": 17,
+      "description_boundary": "five_nonempty_nominal_bands; not a six-band or 315-Hz residual endpoint"
+    },
+    "secondary_endpoint": {
+      "subset": "injection_test",
+      "role": "secondary_band_balanced_proxy_csm_residual_endpoint",
+      "aggregation": "equal_weight_micro_average_across_one_predeclared_row_per_nominal_band",
+      "frequency_range_hz": [320.0, 2000.0],
+      "nominal_band_membership_counts": {"315": 1, "800": 1, "1000": 1, "1250": 1, "1600": 1, "2000": 1},
+      "nominal_band_membership_total": 6,
+      "description_boundary": "secondary descriptive endpoint; the same six rows are reserved for injection testing"
+    },
+    "dataset_indices_by_nominal_band": {
+      "residual_test": {"315": [], "800": [4, 9], "1000": [14, 19, 24], "1250": [24, 29, 34], "1600": [39, 44, 49, 54], "2000": [59, 64, 69, 74, 79]},
+      "injection_test": {"315": [2], "800": [8], "1000": [18], "1250": [30], "1600": [48], "2000": [68]}
+    },
+    "per_band_reporting": "report the membership count and method mean for every nonempty nominal-band cell; a row in two bands contributes to both disclosed band means",
+    "endpoint_selection": "both endpoints and all nonempty per-band summaries are reported without post-result selection"
+  },
+  "relationship_to_prior_exposure": {
+    "evaluation_kind": "retrospective_leakage_controlled_rerun_with_strict_train_test_separation",
+    "not_claimed": "untouched, blind, independent, or fresh-case confirmatory test stream",
+    "historically_observed_elements": [
+      "the stride-5 residual-row family and related depth/learning-rate diagnostics",
+      "the six nominal frequency bands and the known-position injection grid",
+      "the nine positions, two propagation conditions, three relative levels, and two PSD-repair choices",
+      "the 80-step, learning-rate-0.05 low-rank refinement budget",
+      "the 1.5-diagonal-grid-pitch success threshold and the five absolute or innovation readouts"
+    ],
+    "fresh_elements": [
+      "new measured-adaptation stochastic repeats for seeds 91, 92, and 93 under the frozen union-22 split",
+      "new outputs produced only after this strict protocol is independently frozen"
+    ],
+    "claim_boundary": "the rerun tests whether the current implementation prevents measured-row and feature-statistic transduction; it does not restore independent test-set selection validity"
+  },
+  "selection_provenance": {
+    "residual_rows": "historical stride-5 dataset indices 4,9,...,79, fixed before this rerun",
+    "injection_rows": "inherit the six previously frozen resolved rows without reselection: 315->320, 800->800, 1000->1000, 1250->1240, 1600->1600, and 2000->2000 Hz",
+    "solver_hyperparameters": "inherited from the prior development chain and frozen without retuning on this rerun",
+    "post_result_case_selection": false
+  },
+  "repair_interpretation_contract": {
+    "measured_adaptation_training_repair": "current_eigenvalue_clipping",
+    "measured_adaptation_training_rows": "the same 59 training rows only",
+    "checkpoint_application": "the identical seed-specific adapted-model and schedule checkpoints are applied unchanged to both repair arms",
+    "fixed_diagonal_learned_arm_interpretation": "zero-shot preprocessing-shift sensitivity of a clipping-trained pipeline",
+    "not_claimed": "a comparison of two separately adapted repair-specific learned pipelines or a causal effect attributable only to the repair operator"
+  },
+  "primary_contrast_contract": {
+    "method_order": ["LowRank-CF", "Real-adapted ML+Unrolled"],
+    "signed_estimand": "Real-adapted ML+Unrolled minus LowRank-CF",
+    "metric": "offdiag_csm_error_mean",
+    "lower_is_better": true,
+    "primary_subset": "residual_test",
+    "primary_role": "16-row row-weighted 720--2220 Hz endpoint",
+    "secondary_subset": "injection_test",
+    "secondary_role": "six-row band-balanced descriptive endpoint",
+    "reporting": "report all three seed-specific absolute differences, relative-percent differences, and directions for both endpoints",
+    "inferential_statistics": "none; do not report a confidence interval or p-value for three stochastic repeats"
+  },
+  "injection_band_reporting_contract": {
+    "pooled_cell": "each repair-by-condition-by-method-by-level cell contains the fixed 6-band by 9-position factorial panel (n=54)",
+    "band_cell": "each repair-by-condition-by-method-by-level-by-band cell contains the same nine predeclared positions (n=9)",
+    "public_release": "release all six band-stratified mean, median, p90, and success-rate summaries alongside the pooled summaries",
+    "seed_semantics": "fixed methods are one unique evaluation repeated for identity checks; learned methods have three measured-training seeds",
+    "sampling_boundary": "n=54 and n=9 are finite factorial panel sizes, not IID sample sizes",
+    "inferential_statistics": "none; do not report confidence intervals or p-values over positions or bands",
+    "post_result_band_selection": false
+  },
+  "presentation": {
+    "seed": 91,
+    "repair_method": "current_eigenvalue_clipping",
+    "map_rows": "the six predeclared injection-test rows only",
+    "column_aggregation": "one_predeclared_held_out_frequency_row_no_band_sum",
+    "hard_rotor_mask_methods": ["LowRank-CF", "Real-adapted ML+Unrolled"],
+    "unmasked_methods": ["BF-DR", "Synthetic-only ML", "Real-adapted ML"],
+    "rotor_radius_m": 44.0,
+    "hub_height_m": 75.0,
+    "default_display_bands_hz": [315.0, 1000.0, 2000.0],
+    "renderer_reads_private_input": false,
+    "renderer_reads_checkpoint": false,
+    "current_paper_figures_replaced_only_after_formal_completion": true
+  },
+  "private_input_policy": {
+    "raw_pair_spectra_published": false,
+    "raw_or_repaired_csm_published": false,
+    "absolute_local_paths_published": false,
+    "per_case_injection_records_published": false,
+    "per_observation_scale_factors_published": false,
+    "derived_map_arrays_may_be_published": true
+  },
+  "public_release": {
+    "compact_json": "evidence/measured_strict_heldout_compact.json",
+    "table_tex": "paper/tables/measured_strict_heldout_injection.tex",
+    "map_data_npz": "evidence/measured_strict_heldout_maps_seed91.npz",
+    "map_figure_pdf": "paper/figures/measured_strict_heldout_maps.pdf",
+    "residual_figure_pdf": "paper/figures/measured_strict_heldout_residuals.pdf",
+    "contains_raw_csm": false,
+    "contains_absolute_paths": false
+  },
+  "reporting_boundaries": {
+    "allowed": [
+      "descriptive residual distributions on the fixed 16 held-out proxy-CSM rows",
+      "secondary descriptive band-balanced residual summaries on the six held-out injection-test rows",
+      "three-seed synthetic known-position injection recovery on the six held-out measured backgrounds",
+      "descriptive pooled and six-band-stratified recovery summaries on the fixed factorial injection panel",
+      "descriptive sensitivity to the two frozen PSD repairs and two frozen propagation conditions"
+    ],
+    "not_allowed": [
+      "measured-source ground-truth localization",
+      "background-free deployment",
+      "generalization beyond the fixed proxy export and array geometry",
+      "an untouched, blind, independent, or fresh-case confirmatory test claim",
+      "IID confidence intervals over the finite position-band panel",
+      "selection or deletion of a seed, band, position, level, condition, repair, or method after results"
+    ]
+  },
+  "freeze_gate": {
+    "independent_review_required_before_formal_execution": true,
+    "required_checks": [
+      "implementation hashes match",
+      "all three preflights report 59/16/6/22",
+      "formal output root is absent",
+      "focused strict-heldout tests pass",
+      "no experiment process or PID is active"
+    ]
+  },
+  "implementation_files": [
+    {"path": "code/ai_damas_project_v2/scripts/measured_strict_heldout_common.py", "hash_mode": "text_lf_v1", "sha256": "98762c53b333e565d5be351a26e9c1bbf87a3c69f39ba728a87759ffec4a3eb9"},
+    {"path": "code/ai_damas_project_v2/scripts/run_measured_strict_heldout_training.py", "hash_mode": "text_lf_v1", "sha256": "d569f99d1c5a7978dc9f8aee6d9283da86907245db4c871edfe42744d06a5119"},
+    {"path": "code/ai_damas_project_v2/scripts/run_measured_strict_heldout_injection.py", "hash_mode": "text_lf_v1", "sha256": "928caaffb0658191549ec3b62a58033ecca759af4a2c4d2a295dd5a1600dd76f"},
+    {"path": "code/ai_damas_project_v2/scripts/aggregate_measured_strict_heldout.py", "hash_mode": "text_lf_v1", "sha256": "8923d6a54b93ebfaf706698932ef44c03b014e5620a6093813a86866e0cdce3a"},
+    {"path": "code/ai_damas_project_v2/scripts/release_measured_strict_heldout.py", "hash_mode": "text_lf_v1", "sha256": "690ef0629ae85c2ddd893b2796ddf667cd8dec711096618544eb48e4ce8f9e42"},
+    {"path": "code/ai_damas_project_v2/scripts/build_measured_strict_heldout_map_data.py", "hash_mode": "text_lf_v1", "sha256": "b08eb22fdb55562293c3802750d8e3599e42f78ad633c56654acf5e2718b0ba0"},
+    {"path": "code/ai_damas_project_v2/scripts/render_measured_strict_heldout_public_assets.py", "hash_mode": "text_lf_v1", "sha256": "94832ad825da54bf3ddb95f6864d098ffca071f5a30bad4bf384c76d34666dfb"},
+    {"path": "code/ai_damas_project_v2/tests/test_measured_strict_heldout.py", "hash_mode": "text_lf_v1", "sha256": "2272be8c10cc1201dd93340c42040c69e4c5b24c690a15eef683db9eec1e5a3d"},
+    {"path": "code/ai_damas_project_v2/scripts/train_turbine_synthetic_to_real.py", "hash_mode": "text_lf_v1", "sha256": "358315846470c09921ffac5bf6cd250ed47daab595168db6f2fcaafe47f57bf5"},
+    {"path": "code/ai_damas_project_v2/scripts/train_measured_csm_adaptation.py", "hash_mode": "text_lf_v1", "sha256": "be1ca3721bd0a8b6c6cd3b1ad7829a650d29ed660d86994d1b955ee4bf2575e3"},
+    {"path": "code/ai_damas_project_v2/scripts/run_measured_absolute_difference_readout.py", "hash_mode": "text_lf_v1", "sha256": "f1c9ff921b57718a302dedebc323d6154cdd727b6f3cff9c5aafa2efd20f2ff8"},
+    {"path": "code/ai_damas_project_v2/scripts/run_labview_psd_repair_injection_control.py", "hash_mode": "text_lf_v1", "sha256": "7773d9aff7a3c0d367c682a561c68ac6cfc59a0e9bd49b78df97f5c6e2f79bcd"},
+    {"path": "code/ai_damas_project_v2/scripts/run_injected_source_mismatch_control.py", "hash_mode": "text_lf_v1", "sha256": "5322bd3fca5eef47edf0344ee7fb408d85b4ca127f2b3753392fd1e847239a76"},
+    {"path": "code/ai_damas_project_v2/scripts/run_labview_psd_projection_method_control.py", "hash_mode": "text_lf_v1", "sha256": "8544c581663587dbba45a8f4137adccf43c970dd984977802c9651dd398e78d4"},
+    {"path": "code/ai_damas_project_v2/scripts/run_injected_source_validation.py", "hash_mode": "text_lf_v1", "sha256": "28a3f7e6d29159238859b0c7aa4a7607e2186bce7d66fb07beaf86207dc7fd15"},
+    {"path": "code/ai_damas_project_v2/scripts/budget_arm_integrity.py", "hash_mode": "text_lf_v1", "sha256": "a5befd583bda07dc709c0c0fea59a3aa273313991e03f6d44977ff5e6d20381b"},
+    {"path": "code/ai_damas_project_v2/scripts/train_submission_synthetic_benchmark.py", "hash_mode": "text_lf_v1", "sha256": "9949b6fe577c78db6b01162b622d988c8e31f16db419a8b978b984969caca4bf"},
+    {"path": "code/ai_damas_project_v2/scripts/train_measured_unet_arm.py", "hash_mode": "text_lf_v1", "sha256": "a8a526fc46c449a62b61cf6bd4a6dc08f34ff00b55333c5fb3e3ac82c2283372"},
+    {"path": "code/ai_damas_project_v2/src/aero_loc_ml/forward.py", "hash_mode": "text_lf_v1", "sha256": "a7157b365e90ec5c2c90cae59222820aae592c1d57c5f69d0ee1ad19ca4aa27e"},
+    {"path": "code/ai_damas_project_v2/src/aero_loc_ml/legacy_octave.py", "hash_mode": "text_lf_v1", "sha256": "a7e0f2f79324a9b51422f963207071b474e1e5b49f9675a0dd8d0fa378692ed6"},
+    {"path": "code/ai_damas_project_v2/src/aero_loc_ml/measured_adaptation.py", "hash_mode": "text_lf_v1", "sha256": "435e35cc4f2fe79a00543b3c611fcf6ed705e7f5b72bc2afa3ee2c24fd3410b3"},
+    {"path": "code/ai_damas_project_v2/src/aero_loc_ml/measured_csm_fit.py", "hash_mode": "text_lf_v1", "sha256": "a5ad0f706a18e0cca1fb3b8dc35d0bd3bcf3f522847fe111a68652dd414a656c"},
+    {"path": "code/ai_damas_project_v2/src/aero_loc_ml/wind_turbine.py", "hash_mode": "text_lf_v1", "sha256": "bcc809dc5d27d77a4cbda36e752a4aa7f920fe5b44a9e996255b9c9b81ba9bc9"},
+    {"path": "code/ai_damas_project_v2/src/aero_loc_ml/geometry.py", "hash_mode": "text_lf_v1", "sha256": "759d0ff1d0e1d23d9210ad4115d7664c70a7e8de42248d103232832630788c75"},
+    {"path": "code/ai_damas_project_v2/src/aero_loc_ml/io_real.py", "hash_mode": "text_lf_v1", "sha256": "187c066a59a3310fb85e640af631541038549c9866180068d4d38e5e12388237"},
+    {"path": "code/ai_damas_project_v2/src/aero_loc_ml/sources.py", "hash_mode": "text_lf_v1", "sha256": "4f6d2cd4085618f2cb82d7f4ee95d24c31dfc77b1216bfb835e77d59c7218b40"},
+    {"path": "code/ai_damas_project_v2/src/aero_loc_ml/training.py", "hash_mode": "text_lf_v1", "sha256": "29624230eeecc537b6f2f5acc1490abbf6f98f0dcebc827cb8237b80f4be0f07"},
+    {"path": "code/ai_damas_project_v2/src/aero_loc_ml/unrolled.py", "hash_mode": "text_lf_v1", "sha256": "482f9f7ce4615c60a56d07ec8bcec37cfe01c75c5d326693d5d0e09254bbfc80"}
+  ]
+}

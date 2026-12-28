@@ -1,0 +1,51 @@
+{
+  "status": "frozen_before_evaluation",
+  "created_at": "2026-09-23T05:15:10.213906+00:00",
+  "final_round": 0,
+  "selection_status": "locked_before_evaluation",
+  "boundaries": [],
+  "policies": {
+    "legacy": {
+      "scalar_v1_lock": [
+        0.002,
+        0.002
+      ],
+      "scalar": [
+        0.002,
+        0.002
+      ],
+      "two_block": [
+        0.1,
+        0.002
+      ]
+    },
+    "power_coherence": {
+      "scalar_v1_lock": [
+        0.05,
+        0.05
+      ],
+      "scalar": [
+        0.05,
+        0.05
+      ],
+      "two_block": [
+        0.1,
+        0.02
+      ]
+    }
+  },
+  "bindings": [
+    {
+      "path": "evidence/pat_lambda0_two_rate_protocol_v1.json",
+      "sha256": "7faf4633aa229a4a12b6ec1b83a8a98177abcafdf579f833629cae5d5af6008e"
+    },
+    {
+      "path": "code/ai_damas_project_v2/scripts/run_pat_lambda0_two_rate.py",
+      "sha256": "efdd5ef4bb8c80a82776a396f3b506d42de3dd3a032aeaf0e040fe9b0f819492"
+    },
+    {
+      "path": "code/ai_damas_project_v2/outputs/pat_lambda0_two_rate_v1/selection_round_0.json",
+      "sha256": "b139abd870b6718fe8805e9306f1cf6a86d14726849bd51dc94167eac83e2eb1"
+    }
+  ]
+}
